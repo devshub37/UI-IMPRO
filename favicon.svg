@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+  <defs>
+    <linearGradient id="prism" x1="12" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E6F7FF"/>
+      <stop offset="76%" stop-color="#39D5FF"/>
+      <stop offset="100%" stop-color="#FF4FA3"/>
+    </linearGradient>
+  </defs>
+  <!-- 3-shard slanted optical prism emblem inspired by forged.build -->
+  <path d="M16 48L24.5 28L33 28L23 48H16Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M27.5 22L32.5 13H50L44 22H27.5Z" fill="url(#prism)"/>
+  <path d="M35.5 34L40 26.5H50.5L45 34H35.5Z" fill="#FFFFFF" fill-opacity="0.82"/>
+</svg>

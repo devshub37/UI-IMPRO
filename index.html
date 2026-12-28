@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Craft Prompt Pack — 50 Animated &amp; Interactable UI Demos + Prompts</title>
+  <meta name="description" content="Explore all 50 UI Craft Prompt Pack designs in a 3D vertical strand and editorial showcase — every design includes an animated demo, interactive live mode, and one-click copyable prompt.">
+  <link rel="canonical" href="https://uicraft.build/">
+
+  <!-- Open Graph & Twitter Share Metadata (R3.06) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UI Craft Prompt Pack — 50 Animated &amp; Interactable UI Demos">
+  <meta property="og:description" content="Every design displayed with a live animated demo, interactive mode, and one-click copyable AI agent prompt.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UI Craft Prompt Pack — 50 Animated UI Demos">
+  <meta name="twitter:description" content="3D strand showcase of all 50 UI rules with animated demos, interactive playgrounds, and copyable prompts.">
+  <meta name="twitter:image" content="/assets/og-image.png">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Complete Favicon Kit (R3.04) -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Geist & Geist Mono matching forged.build -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css?v=4">
+  <link rel="stylesheet" href="/css/base.css?v=4">
+  <link rel="stylesheet" href="/css/marketplace.css?v=4">
+  <link rel="stylesheet" href="/css/demos.css?v=4">
+  <link rel="stylesheet" href="/css/animated-demos.css?v=4">
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient drifting obsidian starfield canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Preloader (.fl chromatic spark hairline matching forged.build) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-track-wrap">
+      <div class="preloader-track">
+        <div class="preloader-aura"></div>
+        <div class="preloader-c1"></div>
+        <div class="preloader-c2"></div>
+        <div class="preloader-core"></div>
+        <div class="preloader-spark"></div>
+        <div class="preloader-pct"><span class="preloader-pct-num">0</span><span>%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Header Navigation (.strand-nav matching forged.build) -->
+  <header class="strand-nav" id="strand-nav">
+    <a href="#top" class="brand-link" id="brand-home-link" aria-label="UI Craft — home">
+      <svg class="brand-mark" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="navPrism" x1="12" y1="6" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="56%" stop-color="#E6F7FF"/>
+            <stop offset="82%" stop-color="#39D5FF"/>
+            <stop offset="100%" stop-color="#FF4FA3"/>
+          </linearGradient>
+        </defs>
+        <path d="M8 46L17 24H26L15 46H8Z" fill="#FFFFFF" fill-opacity="0.96"/>
+        <path d="M21 17L26.5 6H48L41.5 17H21Z" fill="url(#navPrism)"/>
+        <path d="M31 30L36 21.5H49L43 30H31Z" fill="#FFFFFF" fill-opacity="0.86"/>
+      </svg>
+      <span class="brand-word">craft</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <div class="nav-pill-track" id="nav-pill-track">
+        <span class="nav-glide-pill" id="nav-glide-pill" aria-hidden="true"></span>
+        <a href="#strand" class="nav-item is-active" data-nav="strand" aria-current="page">Strand</a>
+        <a href="#gallery" class="nav-item" data-nav="gallery">All 50</a>
+        <a href="#protocol" class="nav-item" data-nav="protocol">Protocol</a>
+      </div>
+      <button type="button" class="nav-pack-trigger" data-open-pack aria-label="Open custom prompt pack builder">
+        <span>Pack</span>
+        <span class="pack-count-badge is-zero" data-pack-count>0</span>
+      </button>
+    </nav>
+
+    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle menu">
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <!-- Mobile Full-Screen Navigation Drawer (R3.03) -->
+  <div class="mobile-drawer" id="mobile-drawer" inert role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-drawer-head">
+      <span class="eyebrow">UI Craft · Navigation</span>
+      <button type="button" class="btn-secondary" id="mobile-drawer-close" aria-label="Close menu">Close</button>
+    </div>
+    <nav class="mobile-drawer-links" aria-label="Mobile menu links">
+      <a href="#strand" class="mobile-drawer-link" data-nav="strand"><span>Strand</span><span class="mono">3D DECK</span></a>
+      <a href="#gallery" class="mobile-drawer-link" data-nav="gallery"><span>All 50</span><span class="mono">DEMOS</span></a>
+      <a href="#protocol" class="mobile-drawer-link" data-nav="protocol"><span>Protocol</span><span class="mono">SPEC</span></a>
+      <a href="#checklist" class="mobile-drawer-link" data-nav="checklist"><span>Checklist</span><span class="mono">REPORT</span></a>
+      <a href="#contact" class="mobile-drawer-link" data-nav="contact"><span>Contact</span><span class="mono">LINK</span></a>
+    </nav>
+    <button type="button" class="btn-primary" data-open-pack data-action style="width:100%;">
+      Open Custom Pack (<span data-pack-count>0</span>)
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- ═══ HOME VIEW: 3D STRAND HERO + 50-ROW ANIMATED EDITORIAL SHOWCASE ═══ -->
+    <div id="home-view">
+
+      <!-- 00 / FULL-VIEWPORT forged.build 3D VERTICAL STRAND (all 50 designs!) -->
+      <section class="strand-hero" id="strand" aria-label="Interactive 3D UI design strand">
+        <div class="wrap">
+          <div class="strand-layout">
+            <!-- Left: 3D vertical curved helix of ALL 50 UI designs -->
+            <div class="strand-stage-col">
+              <div class="strand-viewport" id="strand-viewport" aria-label="3D helix of 50 UI designs. Use Prev, Next, slider, or click a card."></div>
+
+              <div class="strand-nav-bar">
+                <button type="button" class="strand-btn" id="strand-prev" aria-label="Previous design">↑ Prev</button>
+                <span class="strand-counter" id="strand-counter">01 / 50</span>
+                <button type="button" class="strand-btn" id="strand-next" aria-label="Next design">Next ↓</button>
+              </div>
+
+              <label for="strand-scrub" class="sr-only">Scrub through all 50 UI designs</label>
+              <input id="strand-scrub" class="strand-scrub" type="range" min="0" max="49" value="0">
+
+              <div class="strand-quick-parts" role="group" aria-label="Jump to part inside strand">
+                <button type="button" class="filter-chip" data-strand-jump="0" aria-pressed="true">01 Flow</button>
+                <button type="button" class="filter-chip" data-strand-jump="10" aria-pressed="false">02 Conv</button>
+                <button type="button" class="filter-chip" data-strand-jump="20" aria-pressed="false">03 Fixlist</button>
+                <button type="button" class="filter-chip" data-strand-jump="40" aria-pressed="false">04 Motion</button>
+              </div>
+            </div>
+
+            <div class="hero-connector" aria-hidden="true"></div>
+
+            <!-- Right: Active design spotlight — Live animated + interactable demo & COPY PROMPT right in front -->
+            <div class="spotlight-panel">
+              <div class="spotlight-eyebrow eyebrow" id="spot-eyebrow"></div>
+              <h1 class="spotlight-title chroma-text" id="spot-title">UI Craft Prompt Pack</h1>
+              <blockquote class="spotlight-quote" id="spot-quote" hidden></blockquote>
+              <p class="spotlight-summary" id="spot-summary"></p>
+
+              <!-- Live dual-mode demo stage (Animate / Try live) -->
+              <div id="spot-demo-mount"></div>
+
+              <!-- Copy prompt right in front of the demo -->
+              <div class="spotlight-actions">
+                <button type="button" class="btn-primary" id="spot-copy-btn">Copy Prompt</button>
+                <button type="button" class="btn-secondary" id="spot-toggle-prompt" aria-expanded="false" aria-controls="spot-prompt-drawer">View prompt</button>
+                <button type="button" class="pack-toggle-pill" id="spot-pack-btn" aria-pressed="false">+ Pack</button>
+                <a href="#rule/R1.01" class="inspect-link" id="spot-detail-link">Spec ↗</a>
+              </div>
+
+              <div class="spotlight-prompt-drawer" id="spot-prompt-drawer" hidden>
+                <pre class="prompt-pre" id="spot-prompt-pre" style="max-height:220px;"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="strand-bottom-cue">
+            <span class="eyebrow">Wheel inside strand · ↑ ↓ keys · Click “Try live” on any demo to interact</span>
+            <a href="#gallery" class="eyebrow" style="color:var(--ink);text-decoration:none;">Scroll to view all 50 animated demos ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / ALL 50 DESIGNS — EDITORIAL ANIMATED + INTERACTABLE SHOWCASE -->
+      <section class="editorial-section" id="gallery" aria-labelledby="gallery-heading">
+        <div class="wrap">
+          <div class="section-meta">
+            <span class="section-meta-idx">01</span>
+            <span class="section-meta-label">All 50 Designs · Animated &amp; Interactable</span>
+          </div>
+          <h2 class="section-heading chroma-text" id="gallery-heading">Every design, live demo &amp; prompt</h2>
+          <p class="section-prose" style="margin-bottom:28px;">
+            Each rule plays its animated demo automatically right beside a one-click Copy Prompt button. Hit <strong>Try live</strong> on any stage (or click inside it) to interact directly with the working component.
+          </p>
+
+          <!-- Search + R4.04 Sliding Tab Pill Glide + Filters -->
+          <div class="market-toolbar">
+            <div class="market-toolbar-row">
+              <div class="search-field-wrap">
+                <label class="search-label" for="rule-search">Search 50 designs (typos &amp; synonyms supported)</label>
+                <div class="search-input-box">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                  </svg>
+                  <input id="rule-search" class="search-input" type="search" autocomplete="off" placeholder="Try “toggle”, “choclate”, “sticky”, “404”, “form”…">
+                  <button type="button" id="rule-search-clear" class="search-clear" aria-label="Clear search" hidden>×</button>
+                </div>
+                <p class="search-hint-line" id="search-hint-line" role="status"></p>
+              </div>
+              <div class="sort-group">
+                <label for="sort-select" class="eyebrow">Sort</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="default">Pack Order (R1→R4)</option>
+                  <option value="priority">Priority (P0→P2)</option>
+                  <option value="title">Title (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-tabs-scroll">
+              <div class="glide-tabs" id="part-glide-tabs" role="tablist" aria-label="Filter by part">
+                <span class="glide-pill" id="part-glide-pill" aria-hidden="true"></span>
+                <button type="button" role="tab" class="glide-tab" data-part="all" aria-selected="true">All (50)</button>
+                <button type="button" role="tab" class="glide-tab" data-part="1" aria-selected="false">01 Flow (10)</button>
+                <button type="button" role="tab" class="glide-tab" data-part="2" aria-selected="false">02 Conversion (10)</button>
+                <button type="button" role="tab" class="glide-tab" data-part="3" aria-selected="false">03 Fixlist (20)</button>
+                <button type="button" role="tab" class="glide-tab" data-part="4" aria-selected="false">04 Motion (10)</button>
+              </div>
+            </div>
+
+            <div class="secondary-filters">
+              <div class="priority-chips" role="group" aria-label="Filter by priority or saved status">
+                <button type="button" class="filter-chip" data-priority="P0" aria-pressed="false">P0 Blocking</button>
+                <button type="button" class="filter-chip" data-priority="P1" aria-pressed="false">P1 Clarity</button>
+                <button type="button" class="filter-chip" data-priority="P2" aria-pressed="false">P2 Motion</button>
+                <button type="button" class="filter-chip" id="saved-only-chip" aria-pressed="false">Saved (<span id="saved-filter-count">0</span>)</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <button type="button" class="btn-ghost" id="toggle-all-mode-btn" style="min-height:36px;">Switch all to Try live</button>
+                <span class="eyebrow" id="results-status" role="status">Showing 50 of 50 rules</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- R2.10 Recently Viewed Row (hidden when empty) -->
+          <div class="recently-viewed" id="recently-viewed" hidden>
+            <div class="recently-head">
+              <span class="eyebrow">Recently viewed</span>
+              <button type="button" class="btn-ghost" id="clear-recent-btn" style="min-height:36px;">Clear history</button>
+            </div>
+            <div class="recently-rail" id="recently-rail"></div>
+          </div>
+
+          <!-- All 50 Editorial Showcase Rows -->
+          <div class="showcase-list" id="showcase-list"></div>
+        </div>
+      </section>
+
+      <!-- 02 / OPERATING PROTOCOL & FOLLOW-UP PROMPTS -->
+      <section class="editorial-section" id="protocol" aria-labelledby="protocol-heading">
+        <div class="wrap">
+          <div class="section-meta">
+            <span class="section-meta-idx">02</span>
+            <span class="section-meta-label">Operating Protocol</span>
+          </div>
+          <h2 class="section-heading chroma-text" id="protocol-heading">How your coding agent runs the pack</h2>
+          <p class="section-prose" style="margin-bottom:28px;">
+            Hand the activation prompt below to Claude Code, Codex, Cursor, Windsurf or any agent that edits your repo. It audits first, implements in P0 → P1 → P2 order, and verifies every change in a real browser.
+          </p>
+
+          <div class="prompt-box" style="margin-bottom:32px;">
+            <div class="prompt-box-head">
+              <span class="eyebrow" style="color:var(--prism-cyan);">Activation Prompt · Copy Everything In Box</span>
+              <button type="button" class="copy-pill" id="copy-activation-btn">COPY</button>
+            </div>
+            <pre class="prompt-pre" id="activation-prompt-pre"></pre>
+          </div>
+
+          <div class="protocol-steps" id="workflow-steps"></div>
+          <div class="detail-two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:24px;" id="priorities-grid"></div>
+
+          <div class="detail-two-col" style="margin-bottom:48px;">
+            <div class="spec-panel">
+              <h3>Guardrails · Never break or dark-pattern</h3>
+              <ul class="spec-list" id="guardrails-list"></ul>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:24px;">
+              <div class="spec-panel">
+                <h3>Accessibility Baseline · WCAG 2.2 AA</h3>
+                <ul class="spec-list" id="a11y-list"></ul>
+              </div>
+              <div class="spec-panel">
+                <h3>Motion Baseline · Craft without slop</h3>
+                <ul class="spec-list" id="motion-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-meta" style="margin-top:56px;">
+            <span class="section-meta-idx">02.1</span>
+            <span class="section-meta-label">Follow-up Prompts</span>
+          </div>
+          <h3 class="section-heading" style="font-size:clamp(24px,3vw,34px);">Targeted passes &amp; reviews</h3>
+          <div class="followup-grid" id="followup-grid"></div>
+
+          <div class="section-meta" style="margin-top:56px;">
+            <span class="section-meta-idx">02.2</span>
+            <span class="section-meta-label">Stack Quick-Reference</span>
+          </div>
+          <div class="stack-grid" id="stack-grid"></div>
+        </div>
+      </section>
+
+      <!-- 03 / INTERACTIVE 50-RULE COMPLETION CHECKLIST -->
+      <section class="editorial-section" id="checklist" aria-labelledby="checklist-heading">
+        <div class="wrap">
+          <div class="section-meta">
+            <span class="section-meta-idx">03</span>
+            <span class="section-meta-label">Completion Checklist</span>
+          </div>
+          <h2 class="section-heading chroma-text" id="checklist-heading">Account for every rule</h2>
+          <p class="section-prose" style="margin-bottom:28px;">
+            Cycle each rule between Pending, Applied and N/A as you verify it in a real browser. Progress saves locally and exports as the pack’s exact Markdown completion report.
+          </p>
+
+          <div class="checklist-summary">
+            <div class="checklist-progress-wrap">
+              <div class="checklist-progress-label">
+                <span>50-rule report coverage</span>
+                <span id="checklist-count-label">0 applied · 0 N/A · 50 pending</span>
+              </div>
+              <progress class="craft-progress" id="checklist-progress" value="0" max="50"></progress>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <button type="button" class="btn-danger-quiet" id="reset-checklist-btn">Reset checklist</button>
+              <button type="button" class="btn-primary" id="copy-report-btn">Copy Markdown Report</button>
+            </div>
+          </div>
+
+          <div id="checklist-mount"></div>
+        </div>
+      </section>
+
+      <!-- 04 / SOURCES & CREDITS -->
+      <section class="editorial-section" id="sources" aria-labelledby="sources-heading">
+        <div class="wrap">
+          <div class="section-meta">
+            <span class="section-meta-idx">04</span>
+            <span class="section-meta-label">Sources &amp; Notes</span>
+          </div>
+          <h2 class="section-heading chroma-text" id="sources-heading">Four reels, fifty rules</h2>
+          <p class="section-prose" style="margin-bottom:20px;">
+            Credit for the source ideas belongs to the creators below. This showcase translates their reels and the UI Craft Prompt Pack v1.0 (compiled 24 Dec 2026) into animated, interactable demos and copyable agent prompts.
+          </p>
+          <div id="sources-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══ RULE DETAIL VIEW (mirrors forged.build /work/<slug>) ═══ -->
+    <div id="detail-view" class="detail-view" hidden></div>
+
+    <!-- ═══ IN-APP 404 STATE ═══ -->
+    <div id="notfound-view" class="notfound-view wrap" hidden>
+      <span class="eyebrow">Error · Route Not Found</span>
+      <div class="notfound-code" aria-hidden="true">404</div>
+      <h1 class="section-heading">We couldn’t find that rule.</h1>
+      <p class="section-prose">Search the 50 rules below or jump back to the 3D strand and full gallery.</p>
+      <form id="notfound-search-form" style="display:flex;flex-wrap:wrap;gap:10px;width:100%;max-width:460px;">
+        <label for="notfound-search-input" class="sr-only">Search UI Craft rules</label>
+        <input id="notfound-search-input" class="search-input" type="search" placeholder="Search rules (e.g. sticky, motion, 404)" style="flex:1;min-width:200px;">
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+        <a href="#gallery" class="btn-secondary">Back to all 50</a>
+        <a href="#strand" class="btn-ghost">Open 3D strand</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating wireframe prism mark matching forged.build final_step_46.png -->
+  <svg class="floating-prism" id="floating-prism" viewBox="0 0 130 104" fill="none" aria-hidden="true">
+    <path d="M12 92L31 46H52L30 92H12Z" stroke="rgba(255,255,255,0.42)" stroke-width="1"/>
+    <path d="M12 92L16 86L35 42L52 46" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>
+    <path d="M45 34L57 11H104L89 34H45Z" stroke="rgba(255,255,255,0.48)" stroke-width="1"/>
+    <path d="M45 34L52 28L62 7H104" stroke="rgba(57,213,255,0.34)" stroke-width="0.9"/>
+    <path d="M68 62L79 44H110L96 62H68Z" stroke="rgba(255,255,255,0.42)" stroke-width="1"/>
+    <path d="M96 62L110 44L104 49" stroke="rgba(255,79,163,0.36)" stroke-width="0.9"/>
+  </svg>
+
+  <!-- 05 / CONTACT & FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="section-meta">
+        <span class="section-meta-idx">05</span>
+        <span class="section-meta-label">Contact</span>
+      </div>
+      <h2 class="section-heading chroma-text" style="font-size:clamp(28px,3.6vw,42px);">Ship sharper interfaces.</h2>
+
+      <div class="contact-email-row">
+        <a href="mailto:hello@uicraft.build?subject=UI%20Craft%20Prompt%20Pack" class="contact-email-link">hello@uicraft.build</a>
+        <button type="button" class="copy-pill" id="copy-email-btn">COPY</button>
+      </div>
+
+      <div class="social-mono-row">
+        <a href="https://www.instagram.com/reel/DgWIRkYtR2T/" target="_blank" rel="noopener noreferrer">Part 1 Reel ↗</a>
+        <a href="https://www.instagram.com/reel/Dg5dwfkizu0/" target="_blank" rel="noopener noreferrer">Part 2 Reel ↗</a>
+        <a href="https://www.instagram.com/reel/DeW9Oahg7Fl/" target="_blank" rel="noopener noreferrer">Part 3 Reel ↗</a>
+        <a href="https://www.instagram.com/reel/Dg_YniKNg2k/" target="_blank" rel="noopener noreferrer">Part 4 Reel ↗</a>
+      </div>
+
+      <div class="section-meta" style="margin-top:44px;margin-bottom:8px;">
+        <span class="section-meta-idx">06</span>
+        <span class="section-meta-label">Next</span>
+      </div>
+      <a href="#top" class="next-rule-link" style="margin-bottom:8px;">
+        <span class="next-rule-title" style="font-size:clamp(28px,3.5vw,40px);">Back to the strand ↑</span>
+        <span class="eyebrow">TAP TO RETURN</span>
+      </a>
+
+      <div class="footer-bottom-bar">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#strand">Strand</a>
+          <a href="#gallery">All 50</a>
+          <a href="#protocol">Protocol</a>
+          <a href="#checklist">Checklist</a>
+          <a href="/404.html">404 Page</a>
+        </nav>
+        <span class="eyebrow">© <span id="copyright-year">2026</span> UI Craft Prompt Pack. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Custom Pack Action Bar (R2.01) -->
+  <div class="sticky-pack-bar" id="sticky-pack-bar" aria-hidden="true">
+    <div class="sticky-pack-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="part-dot part-dot--1"></span>
+        <span class="mono" style="font-size:13px;" id="sticky-pack-label">0 rules selected</span>
+      </div>
+      <div class="sticky-pack-actions">
+        <button type="button" class="btn-secondary" data-open-pack>Review pack</button>
+        <button type="button" class="btn-primary" id="sticky-copy-btn">Copy Combined Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native <dialog> Custom Pack Builder Drawer -->
+  <dialog class="pack-dialog" id="pack-dialog" aria-labelledby="pack-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">Custom Prompt Pack Builder</span>
+          <h2 id="pack-dialog-title">Selected rules (<span id="pack-dialog-count">0 rules</span>)</h2>
+        </div>
+        <button type="button" class="btn-secondary" id="pack-dialog-close" aria-label="Close pack builder">Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="pack-items-list" id="pack-items-list"></div>
+        <div class="dialog-controls-grid">
+          <div class="dialog-field">
+            <label for="pack-format-select">Prompt format</label>
+            <select id="pack-format-select">
+              <option value="full">Full Agent Spec (implement + verify)</option>
+              <option value="concise">Concise Rule List</option>
+              <option value="audit">Audit Only · No Edits Table</option>
+            </select>
+          </div>
+          <div class="dialog-field">
+            <label for="pack-stack-select">Target stack guidance</label>
+            <select id="pack-stack-select">
+              <option value="auto">Auto-detect existing stack</option>
+              <option value="react">React / Next.js</option>
+              <option value="tailwind">Tailwind / shadcn-style</option>
+              <option value="shopify">Shopify / Liquid</option>
+              <option value="plain">Plain HTML / CSS / JS</option>
+            </select>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-head"><span class="eyebrow">Live Prompt Preview</span></div>
+          <pre class="prompt-pre" id="pack-prompt-preview" style="max-height:280px;"></pre>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn-danger-quiet" id="pack-clear-btn">Clear pack</button>
+        <div class="dialog-foot-right">
+          <button type="button" class="btn-secondary" id="pack-download-btn">Download .md</button>
+          <button type="button" class="btn-primary" id="pack-copy-combined-btn">Copy Combined Prompt</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Dialog for Destructive Pack Clear (R1.07) -->
+  <dialog class="confirm-dialog" id="confirm-clear-dialog" aria-labelledby="confirm-clear-title">
+    <h2 id="confirm-clear-title" style="margin:0 0 10px;font-size:22px;font-weight:400;">Clear your custom pack?</h2>
+    <p style="margin:0 0 22px;color:var(--ink-body);font-size:15px;">This removes every selected rule from your bundle. You can undo right after clearing.</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;">
+      <button type="button" class="btn-secondary" id="confirm-clear-cancel">Keep rules</button>
+      <button type="button" class="btn-primary" id="confirm-clear-yes" style="background:var(--accent-danger);border-color:var(--accent-danger);color:#000;box-shadow:none;">Clear all</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js?v=4"></script>
+</body>
+</html>

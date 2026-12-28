@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — UI Craft Prompt Pack</title>
+  <meta name="description" content="This page does not exist. Return to the UI Craft Prompt Pack marketplace to browse all 50 interactive UI rules and copyable prompts.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=4">
+  <link rel="stylesheet" href="/css/base.css?v=4">
+  <link rel="stylesheet" href="/css/marketplace.css?v=4">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <header class="strand-nav">
+    <a href="/" class="brand-link" aria-label="UI Craft — home">
+      <svg class="brand-mark" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+        <path d="M8 46L17 24H26L15 46H8Z" fill="#FFFFFF"/>
+        <path d="M21 17L26.5 6H48L41.5 17H21Z" fill="#39D5FF"/>
+        <path d="M31 30L36 21.5H49L43 30H31Z" fill="#FFFFFF" fill-opacity="0.86"/>
+      </svg>
+      <span class="brand-word">craft</span>
+    </a>
+    <a href="/" class="btn-secondary">Catalog</a>
+  </header>
+
+  <main id="main-content" class="notfound-view wrap">
+    <span class="eyebrow">HTTP 404 · Not Found</span>
+    <div class="notfound-code" aria-hidden="true">404</div>
+    <h1 class="section-heading">That route isn’t in the pack.</h1>
+    <p class="section-prose">Search the 50 rules below or head straight back to the interactive marketplace to inspect live demos and copy prompts.</p>
+    <form action="/" method="get" style="display:flex;flex-wrap:wrap;gap:10px;width:100%;max-width:460px;">
+      <label for="nf-search" class="sr-only">Search UI Craft rules</label>
+      <input id="nf-search" name="q" class="search-input" type="search" placeholder="Search rules (e.g. sticky, motion, 404)" style="flex:1;min-width:200px;padding-left:18px;padding-right:18px;">
+      <button type="submit" class="btn-primary">Search</button>
+    </form>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;">
+      <a href="/#catalog" class="btn-secondary">Browse all 50 rules</a>
+      <a href="/#protocol" class="btn-ghost">Open protocol</a>
+      <a href="/#checklist" class="btn-ghost">50-rule checklist</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom-bar" style="margin-top:0;border-top:0;padding-top:0;">
+        <a href="/" class="eyebrow" style="text-decoration:none;">‹ Back to UI Craft</a>
+        <span class="eyebrow">© <span id="yr">2026</span> UI Craft Prompt Pack.</span>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent = String(new Date().getFullYear());</script>
+</body>
+</html>
