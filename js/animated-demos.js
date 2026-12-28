@@ -373,9 +373,9 @@ export function renderAnimatedDemo(rule, { compact = false } = {}) {
         <div class="ad-frame ad-anim-pulse-lime">
           <div class="ad-mini-top"><span>Open Graph preview</span><span style="color:var(--prism-lime)">1200×630</span></div>
           <div style="display:flex;gap:10px;align-items:center;">
-            <div style="width:66px;height:46px;border-radius:6px;background:linear-gradient(135deg,#0d1b24,#2b0d20);border:1px solid rgba(57,213,255,0.4);flex-shrink:0;"></div>
+            <div style="width:66px;height:46px;border-radius:6px;background:linear-gradient(135deg,#2a67ee,#7a3cf0);border:1px solid rgba(42,38,34,0.2);flex-shrink:0;"></div>
             <div>
-              <div style="font-size:12px;color:#fff;margin-bottom:2px;">UI Craft Prompt Pack</div>
+              <div style="font-size:12px;color:#2a2622;font-weight:700;margin-bottom:2px;">UI Craft Prompt Pack</div>
               <div class="ad-tag" style="font-size:9px;">og:title · og:image · canonical</div>
             </div>
           </div>
@@ -398,7 +398,7 @@ export function renderAnimatedDemo(rule, { compact = false } = {}) {
       root.innerHTML = `
         <div class="ad-frame ad-anim-pulse-cyan" style="text-align:center;">
           <div class="ad-mini-top"><span>/missing-route</span><span style="color:var(--prism-pink);">HTTP 404</span></div>
-          <div style="font-family:var(--font-mono);font-size:40px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.48);margin-bottom:6px;">404</div>
+          <div style="font-family:var(--font-mono);font-size:40px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #2a2622;margin-bottom:6px;">404</div>
           <div class="ad-tag" style="margin-bottom:8px;">Search + recovery links included</div>
           <span class="ad-pill ad-pill--white" style="height:26px;">Browse all 50</span>
         </div>`;

@@ -1,104 +1,83 @@
 /* ==========================================================================
    UI Craft Prompt Pack — Design Tokens
-   Modeled faithfully on forged.build: pure obsidian canvas, smoky glass,
-   specular hairlines, prismatic optical dispersion, Geist & Geist Mono.
+   Theme matched to digital-suvidha.vercel.app:
+   Warm tactile paper, ruled royal blue hero, crisp charcoal ink, pastel tints.
    ========================================================================== */
 
 :root {
-  /* Obsidian canvas & translucent glass layers */
-  --bg: #000000;
-  --bg-elevated: #050608;
-  --bg-stage: #07080b;
-  --surface-glass: rgba(12, 14, 18, 0.78);
-  --surface-glass-strong: rgba(10, 12, 16, 0.90);
-  --surface-glass-hover: rgba(20, 22, 28, 0.84);
-  --surface-pill-track: rgba(255, 255, 255, 0.05);
-  --surface-micro: rgba(255, 255, 255, 0.08);
-  --surface-micro-hover: rgba(255, 255, 255, 0.14);
+  /* Surfaces */
+  --ground: #f0f1e6;
+  --card: #fffdf6;
+  --row-fill: #f7f7f7;
+  --folder-1: #e3e5d3;
+  --folder-2: #dbddc9;
+  --folder-3: #d5d7c8;
+  --chrome: #f5f3ec;
 
-  /* Text hierarchy — WCAG 2.2 AA checked against #000 / #0c0e12 */
-  --ink: #ffffff;
-  --ink-soft: #f5f5f7;
-  --ink-body: rgba(255, 255, 255, 0.76);
-  --ink-nav: rgba(255, 255, 255, 0.80);
-  --ink-muted: #989ca6; /* ~7.3:1 on #000, ~6.7:1 on #0c0e12 */
-  --ink-dim: #7d828d;   /* ~5.3:1 on #000, ~4.9:1 on #0c0e12 */
-  --ink-inverse: #000000;
+  /* Hero & feature blue */
+  --hero-blue: #2a67ee;
+  --hero-blue-deep: #1f55d6;
+  --hero-ink: #173e9e;
+  --nav-cta: #1d6ff2;
+  --nav-cta-hover: #1458c9;
+  --link: #1458c9;
 
-  /* Prismatic / iridescent dispersion accents */
-  --prism-cyan: #39d5ff;
-  --prism-magenta: #ff4fa3;
-  --prism-lime: #5cff8d;
-  --prism-amber: #ffb84d;
-  --accent-danger: #ff6b7a;
-  --accent-success: #5cff8d;
+  /* Primary action & focus */
+  --action: #1f1f1f;
+  --action-hover: #33302c;
+  --select: #7a3cf0;
+  --select-ring: rgba(122, 60, 240, 0.22);
 
-  /* Part & priority indicator dots */
-  --dot-part1: #39d5ff;
-  --dot-part2: #ffb84d;
-  --dot-part3: #ff4fa3;
-  --dot-part4: #5cff8d;
+  /* Pastel stationery tints */
+  --tint-sky: #c7e2e7;
+  --tint-butter: #edde91;
+  --tint-sage: #d2e8bf;
+  --tint-mauve: #dbc1da;
+  --tint-lilac: #c9b8ff;
 
-  /* Hairlines & borders */
-  --line-subtle: rgba(255, 255, 255, 0.09);
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.24);
-  --line-specular: rgba(255, 255, 255, 0.34);
+  /* Semantic accents (AA contrast on light surfaces) */
+  --ok-bg: #d2e8bf;
+  --ok-ink: #1b4e2b;
+  --warn-bg: #f6e7a8;
+  --warn-ink: #5c4308;
+  --err-bg: #f8d7da;
+  --err-ink: #842029;
 
-  /* Glows & elevation */
-  --glow-pill: 0 0 24px rgba(255, 255, 255, 0.26);
-  --glow-focus: 0 0 0 5px #151515;
-  --shadow-card: 0 20px 56px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-dialog: 0 32px 96px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  /* Text inks */
+  --ink-1: #2a2622;
+  --ink-2: #5c5850;
+  --ink-3: #6e6a62;
+  --placeholder: #8a8376;
+  --on-dark-1: #fffdf6;
+  --on-dark-2: #e7f0ff;
+
+  /* Borders & edges */
+  --rule: #e3dccf;
+  --edge: rgba(42, 38, 34, 0.24);
+  --edge-strong: rgba(42, 38, 34, 0.42);
 
   /* Typography */
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
 
-  /* Spacing & layout */
-  --nav-h: 82px;
-  --page-pad: clamp(16px, 3vw, 32px);
-  --max-w: 1376px;
-  --rail-w: 180px;
-  --sticky-bar-h: 0px;
+  /* Shadows */
+  --shadow-window: 0 36px 80px -28px rgba(6, 20, 74, 0.55), 0 14px 28px -18px rgba(6, 20, 74, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-card-hover: 0 12px 26px -14px rgba(42, 38, 34, 0.22);
+  --shadow-pill: 0 1px 2px rgba(42, 38, 34, 0.08);
 
-  /* Motion baseline (PDF page 4 + forged.build curve) */
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-spring: cubic-bezier(0.34, 1.24, 0.64, 1); /* subtle overshoot <= 8% */
-  --dur-micro: 160ms;
-  --dur-std: 280ms;
-  --dur-sig: 550ms;
+  /* Layout */
+  --nav-h: 64px;
+  --max-w: 1248px;
+  --pad-x: clamp(16px, 3vw, 40px);
 
-  /* Z-index layers */
-  --z-bg: 0;
-  --z-content: 10;
-  --z-float-mark: 30;
-  --z-sticky-bar: 40;
-  --z-nav: 50;
-  --z-toast: 80;
-  --z-preloader: 100;
-}
-
-@media (max-width: 768px) {
-  :root {
-    --nav-h: 64px;
-    --page-pad: 16px;
-  }
-}
-
-/* Reduced motion honors system preference immediately */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --dur-micro: 0ms;
-    --dur-std: 0ms;
-    --dur-sig: 0ms;
-  }
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
