@@ -1,7 +1,6 @@
 import {
   ANIMATIONS,
   SECTIONS,
-  SOURCE_REELS,
   buildAnimationPrompt,
   buildSectionPrompt,
   buildAllAnimationsPrompt,
@@ -382,12 +381,6 @@ function init() {
   renderDirectory();
   renderSections();
   wireChromeEffects();
-
-  // Credits line
-  const credits = document.getElementById('credits-line');
-  credits.innerHTML =
-    SOURCE_REELS.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.creator}</a>`).join(' · ') +
-    ` · © ${new Date().getFullYear()} UI IMPRO`;
 
   // Search
   const inp = document.getElementById('anim-search');
