@@ -348,28 +348,25 @@ button { cursor: pointer; }
   flex-shrink: 0;
 }
 
-/* Uniform 1px hairline cell grid */
+/* Uniform 1px hairline cell grid — 3 spacious columns on desktop for demo + 2–3 line description */
 .specimen-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--hairline);
   gap: 1px;
 }
 
-@media (max-width: 1120px) {
-  .specimen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 780px) {
+@media (max-width: 1020px) {
   .specimen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 480px) {
+@media (max-width: 580px) {
   .specimen-grid { grid-template-columns: 1fr; }
 }
 
 .spec-cell {
   position: relative;
-  min-height: 226px;
-  padding: 14px 14px 12px;
+  min-height: 274px;
+  padding: 16px 18px 16px;
   background: var(--specimen);
   display: flex;
   flex-direction: column;
@@ -438,19 +435,34 @@ button { cursor: pointer; }
   overflow: visible;
 }
 
+.cell-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 4;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(20, 20, 20, 0.1);
+}
+
 .cell-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  z-index: 4;
 }
 
 .cell-name {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.cell-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
   color: var(--ink-2);
-  letter-spacing: -0.01em;
 }
 
 .cell-tag {
@@ -1577,6 +1589,199 @@ button { cursor: pointer; }
 .dk-card[data-pos="0"] { transform: translate(0, 0) rotate(0deg); z-index: 3; }
 .dk-card[data-pos="1"] { transform: translate(8px, 6px) rotate(4deg) scale(0.95); z-index: 2; }
 .dk-card[data-pos="2"] { transform: translate(16px, 12px) rotate(8deg) scale(0.9); z-index: 1; }
+
+/* ── 59–74 LOCAL PROJECT PATTERNS ──────────────────────────────────────── */
+
+/* 59 Counter Rolls */
+.cr-box {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+  border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; cursor: pointer;
+}
+.cr-num {
+  font-family: var(--font-mono); font-size: 24px; font-weight: 700;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.cr-lbl { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--coral); text-transform: uppercase; }
+
+/* 60 Word Rotate */
+.wr-line {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  letter-spacing: -0.02em; display: inline-flex; align-items: baseline; gap: 6px; cursor: pointer;
+}
+.wr-slot {
+  display: inline-flex; flex-direction: column; height: 26px; line-height: 26px;
+  overflow: hidden; color: var(--coral); vertical-align: bottom;
+}
+.wr-track { display: flex; flex-direction: column; transition: transform 380ms var(--ease); }
+
+/* 61 Scribble Underline Draw */
+.sd-word {
+  position: relative; display: inline-block; cursor: pointer;
+  font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.03em;
+}
+.sd-svg { position: absolute; left: -2px; right: -2px; bottom: -6px; width: calc(100% + 4px); height: 10px; }
+.sd-path {
+  fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 140; stroke-dashoffset: 0; transition: stroke-dashoffset 600ms var(--ease);
+}
+.sd-word.is-reset .sd-path { stroke-dashoffset: 140; transition-duration: 0ms; }
+
+/* 62 Checkmark Stroke Draw */
+.ck-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: 0;
+  background: var(--coral); display: grid; place-items: center;
+  transition: transform 280ms var(--spring);
+}
+.ck-btn.is-pop { animation: ck-pop 420ms var(--spring); }
+.ck-path {
+  fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 32; stroke-dashoffset: 0; transition: stroke-dashoffset 380ms var(--ease);
+}
+.ck-btn.is-reset .ck-path { stroke-dashoffset: 32; transition-duration: 0ms; }
+@keyframes ck-pop { 0% { transform: scale(0.75); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* 63 Dashed Path Flow */
+.df-wrap { display: flex; align-items: center; gap: 0; }
+.df-node {
+  padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--ink);
+  background: #fff; font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+}
+.df-node--end { background: var(--ink); color: #fff; }
+.df-line { stroke: var(--coral); stroke-width: 2.5; stroke-dasharray: 6 6; animation: df-march 700ms linear infinite; }
+@keyframes df-march { to { stroke-dashoffset: -12; } }
+
+/* 64 Icon Blur Crossfade */
+.ib-btn { position: relative; width: 52px; height: 52px; min-width: 52px; padding: 0; }
+.ib-ico {
+  position: absolute; font-size: 20px;
+  transition: opacity 220ms ease, transform 220ms var(--ease), filter 220ms ease;
+}
+.ib-ico--b { opacity: 0; transform: scale(0.6); filter: blur(4px); color: var(--coral); }
+.ib-btn.is-b .ib-ico--a { opacity: 0; transform: scale(0.6); filter: blur(4px); }
+.ib-btn.is-b .ib-ico--b { opacity: 1; transform: scale(1); filter: blur(0); }
+
+/* 65 Typing Indicator Dots */
+.td-bubble {
+  display: inline-flex; align-items: center; gap: 6px; padding: 14px 20px;
+  border-radius: 18px 18px 18px 4px; background: var(--ink);
+}
+.td-bubble i {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--coral);
+  animation: td-hop 1s ease-in-out infinite;
+}
+.td-bubble i:nth-child(2) { animation-delay: 140ms; background: #fff; }
+.td-bubble i:nth-child(3) { animation-delay: 280ms; }
+@keyframes td-hop {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* 66 Live Pulse Beacon */
+.lp-beacon {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px;
+  border-radius: 999px; border: 1.5px solid var(--ink); background: #fff;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase;
+}
+.beacon-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+.beacon-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--coral); animation: beacon-ring 1.6s ease-out infinite;
+}
+@keyframes beacon-ring { to { transform: scale(2.8); opacity: 0; } }
+
+/* 67 Picture Develops */
+.pd-art {
+  width: 100%; height: 100%;
+  background:
+    radial-gradient(circle at 70% 30%, #ef4423 0%, transparent 45%),
+    linear-gradient(135deg, #2a67ee 0%, #f5f1ea 55%, #141414 100%);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #fff;
+  filter: grayscale(0) contrast(1) brightness(1);
+  transition: filter 680ms var(--ease);
+}
+.lp-frame.is-raw .pd-art { filter: grayscale(1) contrast(0.72) brightness(0.88); }
+
+/* 68 Mask Reveal Horizontal */
+.mr-bar {
+  width: 100%; height: 100%; background: var(--coral); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path 520ms var(--ease);
+}
+.lp-frame.is-masked .mr-bar { clip-path: inset(0 100% 0 0); transition-duration: 0ms; }
+
+/* 69 Letters Assemble */
+.la-word {
+  display: inline-flex; font-family: var(--font-display); font-size: 26px; font-weight: 700;
+  letter-spacing: -0.02em; cursor: pointer;
+}
+.la-word span { display: inline-block; transition: transform 480ms var(--ease), color 300ms; }
+.la-word.is-scat span:nth-child(odd) { transform: translate(-10px, -16px) rotate(-18deg); color: var(--coral); }
+.la-word.is-scat span:nth-child(even) { transform: translate(12px, 14px) rotate(16deg); opacity: 0.45; }
+
+/* 70 Giant Type Pass */
+.gt-frame { position: relative; background: #141414; }
+.gt-bg {
+  position: absolute; font-family: var(--font-display); font-size: 56px; font-weight: 700;
+  color: rgba(255, 255, 255, 0.14); white-space: nowrap; letter-spacing: -0.04em;
+  animation: gt-glide 6.5s linear infinite alternate;
+}
+.gt-fg {
+  position: relative; z-index: 2; padding: 7px 14px; border-radius: 999px;
+  background: var(--coral); color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+}
+@keyframes gt-glide { from { transform: translateX(-28%); } to { transform: translateX(28%); } }
+
+/* 71 Cursor Spotlight Card */
+.cs-card {
+  position: relative; width: 196px; height: 102px; border-radius: 10px;
+  border: 1.5px solid var(--ink); background: #141414; color: #fff;
+  display: grid; place-items: center; overflow: hidden;
+  --sx: 50%; --sy: 50%;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+}
+.cs-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle 72px at var(--sx) var(--sy), rgba(239, 68, 35, 0.55), transparent 72%);
+}
+.cs-card span { position: relative; z-index: 1; }
+
+/* 72 Scroll Cue Bounce */
+.scb-btn {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  border: 1.5px solid var(--ink); background: #fff; border-radius: 999px;
+  width: 52px; height: 68px; justify-content: center;
+  font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--coral);
+}
+.scb-arr { animation: scb-dip 1.6s ease-in-out infinite; }
+@keyframes scb-dip { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+
+/* 73 Floating Prop Drift */
+.fd-wrap { display: inline-flex; align-items: center; gap: 12px; }
+.fd-chip {
+  padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--ink);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+}
+.fd-a { background: #edde91; animation: fd-bob-a 3.8s ease-in-out infinite; }
+.fd-b { background: var(--coral); color: #fff; animation: fd-bob-b 4.2s ease-in-out infinite; }
+@keyframes fd-bob-a { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+@keyframes fd-bob-b { 0%, 100% { transform: translateY(-6px) rotate(3deg); } 50% { transform: translateY(2px) rotate(-2deg); } }
+
+/* 74 Modal Scale Reveal */
+.ms-backdrop {
+  position: absolute; inset: 0; background: rgba(20, 20, 20, 0.56);
+  display: grid; place-items: center; opacity: 0; pointer-events: none;
+  transition: opacity 200ms ease; z-index: 4;
+}
+.ms-panel {
+  padding: 12px 18px; border-radius: 10px; background: #fff; border: 1.5px solid var(--ink);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink);
+  transform: translateY(10px) scale(0.9); transition: transform 240ms var(--ease);
+}
+.lp-frame.is-modal .ms-backdrop { opacity: 1; pointer-events: auto; }
+.lp-frame.is-modal .ms-panel { transform: translateY(0) scale(1); }
 
 /* ── Toast ─────────────────────────────────────────────────────────────── */
 .toast-region {

@@ -1118,6 +1118,180 @@ export function buildSpecimenControl(anim) {
       triggerDemo = cycle;
       break;
     }
+
+    // ── 59–74: LOCAL PROJECT PATTERNS ──────────────────────────────────────
+    case 'counter-rolls': {
+      const box = document.createElement('button');
+      box.type = 'button'; box.className = 'cr-box';
+      box.innerHTML = '<span class="cr-num">248</span><span class="cr-lbl">users</span>';
+      const num = box.querySelector('.cr-num');
+      let busy = false;
+      const run = () => {
+        if (busy || reduced()) return; busy = true;
+        let cur = 0; const target = 248;
+        const iv = setInterval(() => {
+          cur = Math.min(target, cur + 19);
+          num.textContent = String(cur);
+          if (cur >= target) { clearInterval(iv); busy = false; }
+        }, 32);
+      };
+      box.addEventListener('click', run);
+      wrap.append(box);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'word-rotate': {
+      const words = ['faster', 'cleaner', 'bolder'];
+      let i = 0;
+      const line = document.createElement('div');
+      line.className = 'wr-line';
+      line.setAttribute('role', 'button'); line.setAttribute('tabindex', '0');
+      line.innerHTML = `<span>Build</span><span class="wr-slot"><span class="wr-track">${words.map((w) => `<span>${w}</span>`).join('')}</span></span>`;
+      const track = line.querySelector('.wr-track');
+      const step = () => { i = (i + 1) % words.length; track.style.transform = `translateY(-${i * 26}px)`; };
+      line.addEventListener('click', step);
+      line.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(); } });
+      wrap.append(line);
+      triggerDemo = step;
+      break;
+    }
+
+    case 'scribble-draw': {
+      const el = document.createElement('div');
+      el.className = 'sd-word';
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.innerHTML = '<span>Crafted</span><svg class="sd-svg" viewBox="0 0 120 12" preserveAspectRatio="none"><path class="sd-path" d="M2 8 Q32 2 62 7 T118 5"/></svg>';
+      const replay = () => { el.classList.add('is-reset'); void el.offsetWidth; setTimeout(() => el.classList.remove('is-reset'), 40); };
+      el.addEventListener('click', replay);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(el);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'check-stroke': {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ck-btn'; b.setAttribute('aria-label', 'Replay checkmark draw');
+      b.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24"><path class="ck-path" d="M5 13l4 4L19 7"/></svg>';
+      const replay = () => {
+        b.classList.add('is-reset'); b.classList.remove('is-pop');
+        void b.offsetWidth;
+        b.classList.remove('is-reset'); b.classList.add('is-pop');
+      };
+      b.addEventListener('click', replay);
+      wrap.append(b);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'dashed-path-flow': {
+      wrap.innerHTML = '<div class="df-wrap"><span class="df-node">Input</span><svg width="64" height="8" viewBox="0 0 64 8"><line class="df-line" x1="0" y1="4" x2="64" y2="4"/></svg><span class="df-node df-node--end">Ship</span></div>';
+      break;
+    }
+
+    case 'icon-crossfade-blur': {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sb sb--outline ib-btn';
+      b.setAttribute('aria-label', 'Toggle icon crossfade');
+      b.innerHTML = '<span class="ib-ico ib-ico--a">⧉</span><span class="ib-ico ib-ico--b">✓</span>';
+      const flip = () => b.classList.toggle('is-b');
+      b.addEventListener('click', flip);
+      wrap.append(b);
+      triggerDemo = flip;
+      break;
+    }
+
+    case 'typing-dots': {
+      wrap.innerHTML = '<div class="td-bubble" aria-label="Typing indicator"><i></i><i></i><i></i></div>';
+      break;
+    }
+
+    case 'live-pulse': {
+      wrap.innerHTML = '<div class="lp-beacon"><span class="beacon-dot"></span><span>Live now</span></div>';
+      break;
+    }
+
+    case 'picture-develops': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame'; f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="pd-art">Develop</div>';
+      const replay = () => { f.classList.add('is-raw'); setTimeout(() => f.classList.remove('is-raw'), 460); };
+      f.addEventListener('click', replay);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(f);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'mask-reveal-x': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame'; f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="mr-bar">Unveiled →</div>';
+      const replay = () => { f.classList.add('is-masked'); void f.offsetWidth; setTimeout(() => f.classList.remove('is-masked'), 60); };
+      f.addEventListener('click', replay);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(f);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'letters-assemble': {
+      const el = document.createElement('div');
+      el.className = 'la-word'; el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.innerHTML = 'MOTION'.split('').map((c, i) => `<span style="transition-delay:${i * 35}ms">${c}</span>`).join('');
+      const replay = () => { el.classList.add('is-scat'); setTimeout(() => el.classList.remove('is-scat'), 460); };
+      el.addEventListener('click', replay);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(el);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'giant-type-pass': {
+      wrap.innerHTML = '<div class="lp-frame gt-frame"><span class="gt-bg" aria-hidden="true">DESIGN MOTION</span><span class="gt-fg">Featured</span></div>';
+      break;
+    }
+
+    case 'cursor-spotlight-card': {
+      const c = document.createElement('div');
+      c.className = 'cs-card';
+      c.innerHTML = '<span>Move cursor</span>';
+      c.addEventListener('pointermove', (e) => {
+        if (!finePtr()) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--sx', `${e.clientX - r.left}px`);
+        c.style.setProperty('--sy', `${e.clientY - r.top}px`);
+      });
+      wrap.append(c);
+      triggerDemo = () => {
+        c.style.setProperty('--sx', '22%'); c.style.setProperty('--sy', '32%');
+        setTimeout(() => { c.style.setProperty('--sx', '78%'); c.style.setProperty('--sy', '70%'); }, 350);
+        setTimeout(() => { c.style.setProperty('--sx', '50%'); c.style.setProperty('--sy', '50%'); }, 700);
+      };
+      break;
+    }
+
+    case 'scroll-cue-bounce': {
+      wrap.innerHTML = '<div class="scb-btn" aria-label="Scroll down"><span class="scb-arr">↓</span></div>';
+      break;
+    }
+
+    case 'floating-drift': {
+      wrap.innerHTML = '<div class="fd-wrap"><span class="fd-chip fd-a">Card A</span><span class="fd-chip fd-b">Card B</span></div>';
+      break;
+    }
+
+    case 'modal-scale-reveal': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame'; f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<span class="lp-mini-lbl" style="font-size:13px;">Click to open</span><div class="ms-backdrop"><div class="ms-panel">Dialog ✓</div></div>';
+      f.addEventListener('click', () => f.classList.toggle('is-modal'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-modal'); } });
+      wrap.append(f);
+      triggerDemo = () => { f.classList.add('is-modal'); setTimeout(() => f.classList.remove('is-modal'), 950); };
+      break;
+    }
   }
 
   return { element: wrap, triggerDemo };

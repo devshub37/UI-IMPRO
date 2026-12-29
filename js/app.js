@@ -63,7 +63,7 @@ function renderGrid() {
   const items = ANIMATIONS.filter((a) => {
     if (state.group !== 'all' && a.group !== state.group) return false;
     if (!q) return true;
-    return `${a.num} ${a.name} ${a.label} ${a.spec} ${a.quote || ''}`.toLowerCase().includes(q);
+    return `${a.num} ${a.name} ${a.tag || ''} ${a.desc || ''} ${a.spec} ${a.quote || ''}`.toLowerCase().includes(q);
   });
 
   countEl.textContent = `${items.length} ${items.length === 1 ? 'animation' : 'animations'}`;
@@ -73,7 +73,7 @@ function renderGrid() {
   if (!items.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all 58</button>`;
+    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all 74</button>`;
     empty.querySelector('#reset-btn').addEventListener('click', () => {
       state.group = 'all'; state.query = '';
       document.getElementById('anim-search').value = '';
@@ -111,15 +111,22 @@ function renderGrid() {
     stage.append(element);
 
     const foot = document.createElement('div');
-    foot.className = 'cell-foot';
+    foot.className = 'cell-meta';
+    const footRow = document.createElement('div');
+    footRow.className = 'cell-foot';
     const name = document.createElement('span');
     name.className = 'cell-name';
     name.textContent = anim.name;
     const tag = document.createElement('span');
     tag.className = 'cell-tag';
     tag.textContent = anim.tag || (anim.group === 'transition' ? 'UI' : 'BTN');
-    foot.append(name, tag);
+    footRow.append(name, tag);
 
+    const desc = document.createElement('p');
+    desc.className = 'cell-desc';
+    desc.textContent = anim.desc;
+
+    foot.append(footRow, desc);
     cell.append(top, stage, foot);
     frag.append(cell);
     liveCells.push({ cell, triggerDemo });
@@ -196,7 +203,7 @@ function init() {
 
   // Copy all prompts
   document.getElementById('copy-all-btn').addEventListener('click', (e) => {
-    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all 58 animation prompts');
+    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all 74 animation prompts');
   });
 }
 
