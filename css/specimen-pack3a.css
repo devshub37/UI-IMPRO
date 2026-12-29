@@ -1,0 +1,238 @@
+/* Pack 3A Styles (169–204) — prefixed .a3- for zero collision */
+
+/* 169 Tear Ticket */
+.a3-tear { display: inline-flex; border: 0; padding: 0; background: transparent; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.a3-tear-l, .a3-tear-r { padding: 10px 14px; border: 1.5px solid var(--ink); transition: transform 320ms var(--spring); }
+.a3-tear-l { background: var(--ink); color: #fffdf6; border-radius: 9px 0 0 9px; border-right-style: dashed; border-right-color: var(--coral); }
+.a3-tear-r { background: var(--coral); color: #fff; border-radius: 0 9px 9px 0; border-left: 0; }
+.a3-tear.is-torn .a3-tear-l { transform: translateX(-5px) rotate(-2deg); }
+.a3-tear.is-torn .a3-tear-r { transform: translate(12px, 6px) rotate(12deg); }
+
+/* 170 Undo Countdown */
+.a3-undo { position: relative; min-width: 120px; height: 40px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; overflow: hidden; }
+.a3-undo-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--coral); transform-origin: left; transform: scaleX(0); }
+.a3-undo.is-run { background: #9f250d; border-color: #9f250d; }
+.a3-undo.is-run .a3-undo-bar { transform: scaleX(1); transition: transform 1.45s linear; }
+
+/* 171 M3 Shape Morph Press */
+.a3-m3 { min-width: 112px; height: 46px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--blue); color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 700; transition: border-radius 360ms var(--spring), transform 260ms var(--spring), background 220ms ease; }
+.a3-m3:active, .a3-m3.is-on { border-radius: 26px; background: var(--coral); transform: scale(0.94, 1.06); }
+
+/* 172 Wet Paint Drip */
+.a3-drip { position: relative; min-width: 112px; height: 42px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--coral); color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 700; overflow: visible; }
+.a3-drip i { position: absolute; bottom: -2px; width: 9px; height: 8px; border-radius: 0 0 9px 9px; background: var(--coral); transition: height 420ms var(--spring); }
+.a3-drip .d1 { left: 20px; }
+.a3-drip .d2 { left: 50%; margin-left: -4px; transition-delay: 60ms; }
+.a3-drip .d3 { right: 20px; transition-delay: 110ms; }
+.a3-drip:hover .d1, .a3-drip.is-on .d1 { height: 22px; }
+.a3-drip:hover .d2, .a3-drip.is-on .d2 { height: 30px; }
+.a3-drip:hover .d3, .a3-drip.is-on .d3 { height: 18px; }
+
+/* 173 Split Corner Bracket */
+.a3-brk { position: relative; min-width: 112px; height: 42px; border: 0; background: #fffdf6; color: var(--ink); font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.a3-brk i { position: absolute; width: 10px; height: 10px; border: 2px solid var(--ink); transition: transform 260ms var(--spring), border-color 180ms ease; }
+.a3-brk .c1 { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+.a3-brk .c2 { top: -4px; right: -4px; border-left: 0; border-bottom: 0; }
+.a3-brk .c3 { bottom: -4px; left: -4px; border-right: 0; border-top: 0; }
+.a3-brk .c4 { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+.a3-brk:hover i, .a3-brk.is-on i { border-color: var(--coral); }
+.a3-brk:hover .c1, .a3-brk.is-on .c1 { transform: translate(6px, 6px); }
+.a3-brk:hover .c2, .a3-brk.is-on .c2 { transform: translate(-6px, 6px); }
+.a3-brk:hover .c3, .a3-brk.is-on .c3 { transform: translate(6px, -6px); }
+.a3-brk:hover .c4, .a3-brk.is-on .c4 { transform: translate(-6px, -6px); }
+
+/* 174 Double Layer Offset */
+.a3-dbl { position: relative; min-width: 112px; height: 42px; border: 0; padding: 0; background: transparent; }
+.a3-dbl-bg { position: absolute; inset: 0; border-radius: 10px; border: 1.5px solid var(--ink); background: var(--coral); transition: transform 260ms var(--spring); }
+.a3-dbl span { position: relative; display: grid; place-items: center; height: 100%; border-radius: 10px; border: 1.5px solid var(--ink); background: #fffdf6; font-family: var(--font-display); font-size: 14px; font-weight: 700; transition: transform 260ms var(--spring); }
+.a3-dbl:hover .a3-dbl-bg, .a3-dbl.is-on .a3-dbl-bg { transform: translate(7px, 7px); }
+.a3-dbl:hover span, .a3-dbl.is-on span { transform: translate(-3px, -3px); }
+
+/* 175 Swipe Tabs Track */
+.a3-swt { width: 168px; border: 1.5px solid var(--ink); border-radius: 11px; overflow: hidden; background: #fffdf6; }
+.a3-swt-nav { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1.5px solid var(--ink); }
+.a3-swt-nav button { position: relative; z-index: 1; height: 28px; border: 0; background: transparent; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
+.a3-swt-nav button[aria-pressed="true"] { color: #fff; }
+.a3-swt-bar { position: absolute; top: 0; bottom: 0; left: 0; width: 33.333%; background: var(--ink); transition: transform 280ms var(--ease); }
+.a3-swt-vp { overflow: hidden; }
+.a3-swt-track { display: flex; transition: transform 320ms var(--ease); }
+.a3-swt-track span { flex: 0 0 100%; padding: 10px 0; text-align: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--coral); }
+
+/* 176 Wheel Drum Picker */
+.a3-whl { width: 96px; padding: 6px 0; border-radius: 12px; border: 1.5px solid var(--ink); background: #fffdf6; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--font-mono); }
+.a3-whl small { font-size: 9.5px; color: var(--ink-muted); opacity: 0.65; }
+.a3-whl strong { width: 100%; padding: 2px 0; font-size: 14px; background: rgba(239, 68, 35, 0.14); color: var(--ink); border-block: 1px solid rgba(20, 20, 20, 0.1); }
+.a3-whl.is-tick strong { animation: a3-pop 240ms var(--spring); }
+@keyframes a3-pop { 50% { transform: scale(1.08); } }
+
+/* 177 Color Swatch Ring */
+.a3-swr { position: relative; display: inline-flex; gap: 10px; padding: 6px; }
+.a3-swr-ring { position: absolute; left: 2px; top: 2px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); pointer-events: none; transition: transform 300ms var(--spring); }
+.a3-swr-dot { width: 24px; height: 24px; border-radius: 50%; border: 0; }
+
+/* 178 Breadcrumb Expand */
+.a3-bc { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
+.a3-bc i { font-style: normal; opacity: 0.45; }
+.a3-bc-dot { padding: 1px 6px; border-radius: 5px; border: 1px solid rgba(20,20,20,.2); background: #fff; font-weight: 700; }
+.a3-bc-mid { display: none; color: var(--coral); }
+.a3-bc.is-open .a3-bc-dot { display: none; }
+.a3-bc.is-open .a3-bc-mid { display: inline; animation: a3-pop 260ms var(--spring); }
+.a3-bc strong { color: var(--ink); }
+
+/* 179 Bookmark Ribbon Drop */
+.a3-bmk { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--ink); background: #fffdf6; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.a3-bmk svg { fill: transparent; stroke: var(--ink); stroke-width: 2; transition: fill 200ms ease, stroke 200ms ease, transform 320ms var(--spring); }
+.a3-bmk.is-on svg { fill: var(--coral); stroke: var(--coral); transform: translateY(3px) scale(1.1); }
+
+/* 180 Volume Bar Steps */
+.a3-vol { display: inline-flex; align-items: flex-end; gap: 5px; height: 48px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--ink); background: #fffdf6; }
+.a3-vol i { width: 8px; height: calc(var(--h) * 32px); border-radius: 3px; background: rgba(20, 20, 20, 0.14); transition: background 180ms ease, transform 240ms var(--spring); }
+.a3-vol i.is-on { background: var(--coral); transform: scaleY(1.08); }
+
+/* 181 Calendar Day Flip */
+.a3-cal { width: 64px; border-radius: 10px; border: 1.5px solid var(--ink); overflow: hidden; padding: 0; background: #fff; perspective: 260px; }
+.a3-cal-top { display: block; padding: 3px 0; background: var(--coral); color: #fff; font-family: var(--font-mono); font-size: 9px; font-weight: 700; }
+.a3-cal-num { display: block; padding: 8px 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--ink); transform-origin: top center; }
+.a3-cal.is-flip .a3-cal-num { animation: a3-cflip 440ms var(--ease); }
+@keyframes a3-cflip { 0% { transform: rotateX(0); } 45% { transform: rotateX(-86deg); } 100% { transform: rotateX(0); } }
+
+/* 182 Pill Radio Bounce */
+.a3-rad { display: inline-flex; gap: 8px; }
+.a3-rad-b { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1.5px solid rgba(20,20,20,0.22); background: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; transition: border-color 180ms ease; }
+.a3-rad-d { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); position: relative; }
+.a3-rad-d::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--coral); transform: scale(0); transition: transform 280ms var(--spring); }
+.a3-rad-b[aria-pressed="true"] { border-color: var(--ink); }
+.a3-rad-b[aria-pressed="true"] .a3-rad-d::after { transform: scale(1); }
+
+/* 183 Status Availability Dot */
+.a3-stat { display: inline-flex; align-items: center; gap: 8px; min-width: 108px; justify-content: center; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fffdf6; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
+.a3-stat i { width: 10px; height: 10px; border-radius: 50%; transition: background 240ms ease; }
+.a3-stat.is-pop { animation: a3-pop 280ms var(--spring); }
+
+/* 184 Gradual Spacing Expand */
+.a3-gsp { border: 0; background: transparent; font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); transition: letter-spacing 420ms var(--ease), color 220ms ease; }
+.a3-gsp:hover, .a3-gsp.is-wide { letter-spacing: 0.22em; color: var(--coral); }
+
+/* 185 Wavy Baseline Text */
+.a3-wavy { display: inline-flex; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink); }
+.a3-wavy span { display: inline-block; animation: a3-wav 1.4s ease-in-out infinite; }
+@keyframes a3-wav { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); color: var(--coral); } }
+
+/* 186 Split Line Curtains */
+.a3-slc { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; line-height: 1.05; font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--ink); }
+.a3-slc span { transition: transform 420ms var(--ease), opacity 320ms ease; }
+.a3-slc .l2 { color: var(--coral); }
+.a3-slc.is-out .l1 { transform: translateX(-28px); opacity: 0; transition-duration: 0ms; }
+.a3-slc.is-out .l2 { transform: translateX(28px); opacity: 0; transition-duration: 0ms; }
+
+/* 187 Variable Weight Breathe */
+.a3-vwb { display: inline-flex; gap: 3px; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink); }
+.a3-vwb span { display: inline-block; animation: a3-vw 1.6s ease-in-out infinite; }
+@keyframes a3-vw { 0%, 100% { transform: scale(1); opacity: 0.55; } 40% { transform: scale(1.28); opacity: 1; color: var(--coral); } }
+
+/* 188 Separate Away Split */
+.a3-sep { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; font-family: var(--font-mono); font-size: 16px; font-weight: 700; }
+.a3-sep .r { width: 64px; height: 2px; background: var(--coral); margin: 3px 0; transition: transform 300ms var(--spring); transform: scaleX(0.4); }
+.a3-sep span { transition: transform 320ms var(--spring); }
+.a3-sep.is-open .t { transform: translateY(-6px); }
+.a3-sep.is-open .b { transform: translateY(6px); }
+.a3-sep.is-open .r { transform: scaleX(1.25); }
+
+/* 189 Highlight Marker Wipe */
+.a3-hmw { border: 0; background: transparent; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink); }
+.a3-hmw mark { background: linear-gradient(90deg, #edde91 0 100%) left / 0% 72% no-repeat; background-position: 0 84%; color: inherit; padding-inline: 3px; transition: background-size 520ms var(--ease); }
+.a3-hmw.is-on mark { background-size: 100% 72%; }
+
+/* 190 Flip Flap Board */
+.a3-flap { display: inline-flex; gap: 5px; border: 0; background: transparent; padding: 0; }
+.a3-flap span { width: 32px; height: 42px; border-radius: 6px; background: var(--ink); color: #fffdf6; font-family: var(--font-mono); font-size: 20px; font-weight: 700; display: grid; place-items: center; position: relative; }
+.a3-flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.22); }
+.a3-flap span.is-flip { animation: a3-cflip 360ms var(--ease); }
+
+/* 191 Strike Through Cancel */
+.a3-str { position: relative; border: 0; background: transparent; font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--ink); }
+.a3-str span { transition: opacity 260ms ease; }
+.a3-str i { position: absolute; left: 0; right: 0; top: 52%; height: 3px; background: var(--coral); transform-origin: left; transform: scaleX(0); transition: transform 320ms var(--ease); }
+.a3-str.is-done i { transform: scaleX(1); }
+.a3-str.is-done span { opacity: 0.45; }
+
+/* 192 Rainbow Gradient Shift */
+.a3-rgd { font-family: var(--font-display); font-size: 22px; font-weight: 700; background: linear-gradient(90deg, #ef4423, #c2316b, #2a67ee, #1b7847, #ef4423); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: a3-rg 3.6s linear infinite; }
+@keyframes a3-rg { to { background-position: 260% 0; } }
+
+/* 193 Hollow Outline Fill */
+.a3-hol { position: relative; border: 0; background: transparent; font-family: var(--font-display); font-size: 28px; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.a3-hol::after { content: attr(data-t); position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); clip-path: inset(100% 0 0 0); transition: clip-path 380ms var(--ease); }
+.a3-hol:hover::after, .a3-hol.is-fill::after { clip-path: inset(0 0 0 0); }
+
+/* 194 Perspective Lean Text */
+.a3-lean { border: 0; background: transparent; font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--ink); transition: transform 280ms var(--spring), color 180ms ease; }
+.a3-lean:hover, .a3-lean.is-on { transform: skewX(-18deg) translateX(6px); color: var(--coral); }
+
+/* 195 Word Pull Up Stack */
+.a3-wpu { border: 0; background: transparent; display: inline-flex; gap: 6px; font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--ink); }
+.a3-wpu span { overflow: hidden; display: inline-block; }
+.a3-wpu i { display: inline-block; font-style: normal; transition: transform 380ms var(--spring); }
+.a3-wpu span:nth-child(2) i { transition-delay: 65ms; color: var(--coral); }
+.a3-wpu span:nth-child(3) i { transition-delay: 130ms; }
+.a3-wpu.is-off i { transform: translateY(115%); transition-duration: 0ms; transition-delay: 0ms !important; }
+
+/* 196–204 SCR */
+.a3-rpr-f { background: #fffdf6; padding: 10px; justify-content: space-between; }
+.a3-rpr-doc { width: 100%; display: flex; flex-direction: column; gap: 5px; padding-right: 40px; }
+.a3-rpr-doc i { height: 7px; border-radius: 4px; background: rgba(20,20,20,0.14); }
+.a3-rpr-svg { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; transform: rotate(-90deg); }
+.a3-rpr-svg circle { fill: none; stroke-width: 3.5; }
+.a3-rpr-svg .bg { stroke: rgba(20,20,20,0.12); }
+.a3-rpr-svg .fg { stroke: var(--coral); stroke-dasharray: 100; transition: stroke-dashoffset 140ms ease; }
+
+.a3-scs-f { background: #edde91; justify-content: flex-end; padding: 8px; }
+.a3-scs-txt { position: absolute; top: 24px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); }
+.a3-scs-l, .a3-scs-r { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--ink); transition: transform 160ms ease-out; }
+.a3-scs-l { left: 0; }
+.a3-scs-r { right: 0; }
+
+.a3-omr { background: var(--ink); justify-content: center; gap: 6px; padding: 8px 0; overflow: hidden; }
+.a3-omr-r { width: 100%; overflow: hidden; white-space: nowrap; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #fffdf6; padding: 3px 0; }
+.a3-omr-r.r1 { background: var(--coral); }
+.a3-omr-r i { display: inline-block; font-style: normal; animation: a3-mq1 6s linear infinite; }
+.a3-omr-r.r2 i { animation: a3-mq2 6s linear infinite; }
+@keyframes a3-mq1 { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes a3-mq2 { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.a3-dlc-f { background: #fffdf6; justify-content: flex-end; padding: 8px; }
+.a3-dlc-f .l { position: absolute; border-radius: 6px; border: 1.5px solid var(--ink); transition: transform 140ms ease-out; }
+.a3-dlc-f .l1 { width: 92px; height: 34px; top: 14px; left: 18px; background: #c7e2e7; }
+.a3-dlc-f .l2 { width: 72px; height: 28px; top: 24px; left: 56px; background: #edde91; }
+.a3-dlc-f .l3 { width: 52px; height: 24px; top: 32px; right: 20px; background: var(--coral); }
+
+.a3-ssr-f { background: #fffdf6; justify-content: space-between; padding: 14px 10px 8px; }
+.a3-ssr-row { display: inline-flex; gap: 6px; transition: transform 180ms var(--ease); }
+.a3-ssr-row i { width: 34px; height: 30px; border-radius: 6px; background: var(--ink); }
+.a3-ssr-row i:nth-child(2) { background: var(--coral); }
+.a3-ssr-row i:nth-child(3) { background: #2a67ee; }
+
+.a3-cbf-f { background: #fffdf6; justify-content: space-between; padding: 12px 10px 8px; }
+.a3-cbf-bars { display: flex; width: 100%; gap: 4px; }
+.a3-cbf-bars i { flex: 1; height: 5px; border-radius: 99px; background: rgba(20,20,20,0.14); overflow: hidden; }
+.a3-cbf-bars b { display: block; height: 100%; background: var(--coral); transform-origin: left; transition: transform 140ms ease; }
+.a3-cbf-lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); }
+
+.a3-tcs-f { background: #fffdf6; justify-content: space-between; padding: 16px 10px 8px; }
+.a3-tcs-txt { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; }
+.a3-tcs-txt span { color: rgba(20,20,20,0.22); transition: color 200ms ease; }
+.a3-tcs-txt span.is-lit { color: var(--ink); }
+
+.a3-ffr-f { background: var(--coral); justify-content: flex-end; padding: 8px; overflow: hidden; }
+.a3-ffr-back { position: absolute; bottom: 26px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.12em; }
+.a3-ffr-front { position: absolute; inset: 0 0 22px; background: #fffdf6; border-bottom: 1.5px solid var(--ink); display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); transition: transform 160ms ease-out; z-index: 2; }
+
+.a3-vtr { height: 32px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: #fffdf6; overflow: hidden; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.a3-vtr div { display: flex; flex-direction: column; animation: a3-vt 5.4s cubic-bezier(.65,0,.35,1) infinite; }
+.a3-vtr span { height: 30px; line-height: 30px; text-align: center; }
+@keyframes a3-vt { 0%, 24% { transform: translateY(0); } 33%, 57% { transform: translateY(-30px); } 66%, 90% { transform: translateY(-60px); } 100% { transform: translateY(-90px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .a3-wavy span, .a3-vwb span, .a3-rgd, .a3-omr-r i, .a3-vtr div, .a3-cal.is-flip .a3-cal-num, .a3-flap span.is-flip, .a3-whl.is-tick strong, .a3-stat.is-pop { animation: none !important; }
+  [class^="a3-"], [class^="a3-"] * { transition-duration: 0.01ms !important; }
+}

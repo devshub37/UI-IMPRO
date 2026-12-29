@@ -40,20 +40,20 @@
 
 | # | Tag | Section | Animations |
 | :---: | :---: | :--- | :--- |
-| `01` | `BTN` | **Buttons & Micro-Interactions** | Press Down, Ripple, Jelly, Magnetic, 3D Tilt, Echo Ring, Fill Sweep, Border Draw, Shine, Pixel Fill, Spotlight, Liquid Fill, Text Roll, Arrow Slide, Flip, Peel, Tooltip, Gooey Split, Load to Check, Download, Hold to Confirm, Slide to Unlock, Copied, Error Shake, Like Burst, Add to Cart, Send, Delete, Bell Ring, Confetti, Day / Night, Play / Pause, Stepper, Share Split, Search Expand, Reactions |
-| `02` | `UI` | **UI Controls & Menus** | Toggle Squash, Tab Pill Glide, Skeleton Handoff, Button to Progress, Origin-Aware Menu, Velocity Tilt, Liquid Heart, Checkmark Draw, Icon Blur Swap, Typing Dots, Live Pulse Beacon, Underline Tab Slide, Chevron Mega Menu, Device Frame Morph, Card Hover Action, Row Info Peek, Avatar Stack Fan, Star Rating Pop |
-| `03` | `TXT` | **Text & Typography** | Split Text Reveal, Letter Scramble, Statement Scrub, Counter Rolls, Word Rotate, Letters Assemble, Typing Prompt, Blur Verb Swap, Text Blur Reveal, Glitch Text, Circular Text Spin, Sliding Digit Roll |
-| `04` | `SCR` | **Scroll & Parallax** | Horizontal Marquee, Scroll Progress Bar, Parallax Depth, Giant Type Pass, Scroll Cue Bounce, Scroll Journey Line, Stacking Cards, Bottom Fade Scrim, Horizontal Scroll Strip, Shrinking Sticky Header, Sticky Section Index, Hero Zoom Parallax |
-| `05` | `TRN` | **Page & Overlay Transitions** | Curtain Wipe, Iris Reveal, Panel Slide Up, Modal Scale Reveal, Frosted Glass Focus, Drawer Slide-Over, Morphing Popover, Bottom Drag Sheet, Genie Minimize |
-| `06` | `CUR` | **Cursor & Pointer FX** | Hover Image Peek, Cursor Trail, Spotlight Card, Neon Tubes Cursor, Force Field Grid, Custom Cursor Morph, Glare Foil Card, Dock Magnification, Magnetic Text Repel |
-| `07` | `IMG` | **Image & Media Reveals** | Card Expand Morph, Blur to Sharp, Picture Develops, Mask Reveal Wipe, Before / After Slider, Ken Burns Slow Zoom, Shutter Slats Reveal, Photo Tilt Stack, Film Strip Scrub |
-| `08` | `LDR` | **Loaders & Progress** | Preloader Counter, Orbit Ring Spinner, Pulse Skeleton Card, Step Progress Tracker, Circular Progress Ring, Wave Bars Loader, Morphing Gooey Dots, Shimmer Text Sweep, Segmented Upload Bar |
-| `09` | `SVG` | **SVG & Path Drawing** | Scribble Underline, Dashed Path Flow, Hamburger to X, Hand-Drawn Circle, Route Pin Draw, Logo Signature Draw, Animated Connection Beam, Orbiting Circles, Voice Waveform |
-| `10` | `3D` | **3D & Perspective** | Stacked Card Deck, 3D Info Flip Card, Isometric Layer Lift, Rotating 3D Cube, Coverflow Tilt Strip, Perspective Door Open, Wireframe Globe Spin, Folder Float Fan, Accordion Fold Card |
-| `11` | `FX` | **Ambient & Background FX** | Floating Drift, Aurora Mesh Glow, Liquid Ether Blob, Border Beam Orbit, Gradient Mesh Drift, Floating Particles, Meteor Shower, Lamp Light Header, Twinkling Sparkles |
-| `12` | `DATA` | **Charts & Data Viz** | Bar Chart Grow, Donut Ring Sweep, Sparkline Draw, KPI Delta Tick, Progress Meter Gauge, Heatmap Wave, Stacked Segment Bar, Funnel Drop-Off, Radial Multi-Ring |
-| `13` | `FRM` | **Forms & Inputs** | Floating Label Input, Password Peek Toggle, OTP Code Advance, Tag Chip Pop, Range Value Bubble, Validation Check, Copy Command Pill, Credit Card Flip, Char Limit Ring |
-| `14` | `LYT` | **Layout, Lists & Feedback** | Smooth Accordion, Toast Slide Stack, List Item Slide-In, Grid Filter Reflow, Swipe to Dismiss, Notification Banner, Dynamic Island Pill, Flowing Menu Marquee, Bento Slot Swap |
+| `01` | `BTN` | **Buttons & Micro-Interactions** | Press Down, Ripple, Jelly, Magnetic, 3D Tilt, Echo Ring, Fill Sweep, Border Draw, Shine, Pixel Fill, Spotlight, Liquid Fill, Text Roll, Arrow Slide, Flip, Peel, Tooltip, Gooey Split, Load to Check, Download, Hold to Confirm, Slide to Unlock, Copied, Error Shake, Like Burst, Add to Cart, Send, Delete, Bell Ring, Confetti, Day / Night, Play / Pause, Stepper, Share Split, Search Expand, Reactions, Tear Ticket Button, Undo Countdown Button, M3 Shape Morph Press, Wet Paint Drip, Split Corner Bracket, Double Layer Offset |
+| `02` | `UI` | **UI Controls & Menus** | Toggle Squash, Tab Pill Glide, Skeleton Handoff, Button to Progress, Origin-Aware Menu, Velocity Tilt, Liquid Heart, Checkmark Draw, Icon Blur Swap, Typing Dots, Live Pulse Beacon, Underline Tab Slide, Chevron Mega Menu, Device Frame Morph, Card Hover Action, Row Info Peek, Avatar Stack Fan, Star Rating Pop, Swipe Tabs Track, Wheel Drum Picker, Color Swatch Ring, Breadcrumb Expand, Bookmark Ribbon Drop, Volume Bar Steps, Calendar Day Flip, Pill Radio Bounce, Status Availability Dot |
+| `03` | `TXT` | **Text & Typography** | Split Text Reveal, Letter Scramble, Statement Scrub, Counter Rolls, Word Rotate, Letters Assemble, Typing Prompt, Blur Verb Swap, Text Blur Reveal, Glitch Text, Circular Text Spin, Sliding Digit Roll, Gradual Spacing Expand, Wavy Baseline Text, Split Line Curtains, Variable Weight Breathe, Separate Away Split, Highlight Marker Wipe, Flip Flap Board, Strike Through Cancel, Rainbow Gradient Shift, Hollow Outline Fill, Perspective Lean Text, Word Pull Up Stack |
+| `04` | `SCR` | **Scroll & Parallax** | Horizontal Marquee, Scroll Progress Bar, Parallax Depth, Giant Type Pass, Scroll Cue Bounce, Scroll Journey Line, Stacking Cards, Bottom Fade Scrim, Horizontal Scroll Strip, Shrinking Sticky Header, Sticky Section Index, Hero Zoom Parallax, Reading Progress Ring, Split Curtain Scroll, Opposing Marquee Rows, Depth Layer Cards, Scroll Skew Ribbon, Chapter Bar Fill, Text Color Scrub, Floating Footer Reveal, Vertical Ticker Rail |
+| `05` | `TRN` | **Page & Overlay Transitions** | Curtain Wipe, Iris Reveal, Panel Slide Up, Modal Scale Reveal, Frosted Glass Focus, Drawer Slide-Over, Morphing Popover, Bottom Drag Sheet, Genie Minimize, Diagonal Slice Wipe, Diamond Clip Reveal, Checkerboard Dissolve, Card-to-Sheet Expand, Horizontal Split Doors, Blurred Zoom Swap, Ticket Stub Detach, Rounded Corner Morph, Crossfade Slide Deck |
+| `06` | `CUR` | **Cursor & Pointer FX** | Hover Image Peek, Cursor Trail, Spotlight Card, Neon Tubes Cursor, Force Field Grid, Custom Cursor Morph, Glare Foil Card, Dock Magnification, Magnetic Text Repel, Crosshair Reticle, Text Invert Lens, Ripple Wake Grid, Directional Hover Card, Elastic Line Tether, Tilt Stack Shadows, Pointer Velocity Pill, Magnifier Zoom Loupe, Hover Corner Glow |
+| `07` | `IMG` | **Image & Media Reveals** | Card Expand Morph, Blur to Sharp, Picture Develops, Mask Reveal Wipe, Before / After Slider, Ken Burns Slow Zoom, Shutter Slats Reveal, Photo Tilt Stack, Film Strip Scrub, Louver Vertical Blinds, Pixelated Unblur, Paper Corner Fold, Duotone Color Shift, Split Frame Compare, Gallery Filmstrip Hover, Vignette Focus Ring, Stamp Photo Frame, Polaroid Print Out |
+| `08` | `LDR` | **Loaders & Progress** | Preloader Counter, Orbit Ring Spinner, Pulse Skeleton Card, Step Progress Tracker, Circular Progress Ring, Wave Bars Loader, Morphing Gooey Dots, Shimmer Text Sweep, Segmented Upload Bar, Wandering Cubes, Folding Cube Grid, Double Bounce Pulse, Newton Cradle Dots, Helix Twist Dots, Hourglass Flip, Radar Sweep Scanner, Cube Grid Wave, Bouncing Loader Dot, Infinity Path Trace, Clock Hand Tick, Flipping Tile Pair |
+| `09` | `SVG` | **SVG & Path Drawing** | Scribble Underline, Dashed Path Flow, Hamburger to X, Hand-Drawn Circle, Route Pin Draw, Logo Signature Draw, Animated Connection Beam, Orbiting Circles, Voice Waveform, Sun to Moon Morph, Lock Shackle Snap, Battery Charge Fill, Wifi Signal Ripple, Compass Needle Seek, Heartbeat ECG Trace, Pencil Check Sketch, Folder Tab Line Draw, Gear Tooth Sync |
+| `10` | `3D` | **3D & Perspective** | Stacked Card Deck, 3D Info Flip Card, Isometric Layer Lift, Rotating 3D Cube, Coverflow Tilt Strip, Perspective Door Open, Wireframe Globe Spin, Folder Float Fan, Accordion Fold Card, Vinyl Record Sleeve, Book Page Turn, Coin Spin Flip, Ferris Ring Carousel, Accordion Drawer Stack, Pyramid Layer Pop, Mailbox Flag Flip, Slatted Flip Sign, Isometric Switch Tile |
+| `11` | `FX` | **Ambient & Background FX** | Floating Drift, Aurora Mesh Glow, Liquid Ether Blob, Border Beam Orbit, Gradient Mesh Drift, Floating Particles, Meteor Shower, Lamp Light Header, Twinkling Sparkles, Dot Grid Breathe, Diagonal Stripe Scroll, Concentric Sonar Ripples, Firefly Glow Drift, Caustic Light Shimmer, Scanline CRT Beam, Geometric Confetti Float, Gradient Border Spin, Soft Breath Blob, Starfield Warp Lines, Blueprint Grid Scroll, Rising Bubble Fizzy |
+| `12` | `DATA` | **Charts & Data Viz** | Bar Chart Grow, Donut Ring Sweep, Sparkline Draw, KPI Delta Tick, Progress Meter Gauge, Heatmap Wave, Stacked Segment Bar, Funnel Drop-Off, Radial Multi-Ring, Bullet Target Meter, Waffle Grid Fill, Range Band Whisker, Battery Health Bars, Radial Bar Clock, Step Area Chart, Comparing Bar Pair, Equalizer Live Meter, Split Donut Switch, Countdown Arc Ring, Mini Candle Pulse, Dot Plot Shift |
+| `13` | `FRM` | **Forms & Inputs** | Floating Label Input, Password Peek Toggle, OTP Code Advance, Tag Chip Pop, Range Value Bubble, Validation Check, Copy Command Pill, Credit Card Flip, Char Limit Ring, Segmented Pill Toggle, Strength Meter Bars, Inline Edit Morph, Clear Input Sweep, Checkbox Draw Fill, Slider Dual Handle, Radio Card Tilt, File Drop Bounce, Quantity Pill Flip |
+| `14` | `LYT` | **Layout, Lists & Feedback** | Smooth Accordion, Toast Slide Stack, List Item Slide-In, Grid Filter Reflow, Swipe to Dismiss, Notification Banner, Dynamic Island Pill, Flowing Menu Marquee, Bento Slot Swap, Command Palette Pop, Skeleton Line Reveal, Kanban Card Hop, Pinned Note Lift, Chip Scroll Snap, Empty State Float, Undo Snackbar Pop, Stacked Alert Fan, Split Pane Resize, Presence Avatar Pop, Timeline Node Expand, Masonry Height Shuffle |
 
 ---
 
@@ -140,13 +140,22 @@ Then open [http://127.0.0.1:4180](http://127.0.0.1:4180). Omitting the port defa
 ├── css/
 │   ├── specimen.css       # Warm paper tokens, poster grid & core demos
 │   ├── specimen-extra.css # Site chrome FX, cart drawer, badges & extended demos
-│   └── specimen-pack2.css # Curated web pack demos
+│   ├── specimen-pack2.css # Curated web pack demos
+│   ├── specimen-pack3a.css # Buttons, UI, Text & Scroll extended demos
+│   ├── specimen-pack3b.css # Transitions, Cursor, Media & Loaders extended demos
+│   ├── specimen-pack3c.css # SVG, 3D & Ambient FX extended demos
+│   └── specimen-pack3d.css # Charts, Forms & Layout extended demos
 ├── js/
-│   ├── animations-data.js # 14 sections, animation specs & prompt builders
-│   ├── specimen.js        # Core interactive demos
-│   ├── specimen-extra.js  # Extended interactive demos
-│   ├── specimen-pack2.js  # Curated web pack demos
-│   └── app.js             # Filter bar, search expand, Auto wave & cart state
+│   ├── animations-data.js  # Sections, specs & prompt builders
+│   ├── animations-pack3.js # Extended animation catalog specs
+│   ├── specimen.js         # Core interactive demos
+│   ├── specimen-extra.js   # Extended interactive demos
+│   ├── specimen-pack2.js   # Curated web pack demos
+│   ├── specimen-pack3a.js  # Buttons, UI, Text & Scroll extended demos
+│   ├── specimen-pack3b.js  # Transitions, Cursor, Media & Loaders extended demos
+│   ├── specimen-pack3c.js  # SVG, 3D & Ambient FX extended demos
+│   ├── specimen-pack3d.js  # Charts, Forms & Layout extended demos
+│   └── app.js              # Single-row tab bar, search expand, Auto wave & cart state
 └── assets/                # Icons, OG image & README specimen SVGs
 ```
 
@@ -161,6 +170,7 @@ Then open [http://127.0.0.1:4180](http://127.0.0.1:4180). Omitting the port defa
 - **Hero, composer & gallery:** Inspired by [superdesign.dev](https://superdesign.dev/)
 - **Expanded categories:** Authored directly for this specimen
 - **Curated web pack:** [landing.love](https://www.landing.love/), [superdesign.dev](https://superdesign.dev/), [Magic UI](https://magicui.design/docs/components), [Aceternity UI](https://ui.aceternity.com/components), [React Bits](https://reactbits.dev/), [Motion Primitives](https://motion-primitives.com/docs), [emilkowal.ski](https://emilkowal.ski/), and [UI Layouts](https://www.ui-layouts.com/)
+- **Extended web pack:** [KokonutUI](https://kokonutui.com/), [Cult UI](https://www.cult-ui.com/), [Eldora UI](https://www.eldoraui.site/), [Hover.dev](https://www.hover.dev/), [21st.dev](https://21st.dev/), [CSS Loaders](https://css-loaders.com/), [Loading.io](https://loading.io/), [SpinKit](https://tobiasahlin.com/spinkit/), [Animate.css](https://animate.style/), [Material 3 Expressive](https://m3.material.io/), and Codrops-inspired CSS/SVG patterns
 
 ---
 

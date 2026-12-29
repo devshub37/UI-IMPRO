@@ -1,4 +1,4 @@
-// 168 Pure Website Animations across 14 categorized sections
+// Pure Website Animations across 14 categorized sections
 // 01–36: Button Micro-Interactions (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH)
 // 37–43: Unique Signature UI Transitions (@theecommguy reel Dg_YniKNg2k)
 // 44–58: Landing Page, Transition, Scroll, Text, Cursor & Image FX (landing.love)
@@ -7,6 +7,10 @@
 // 91–132: Expanded sections covering Loaders, SVG, 3D, Ambient, Data Viz, Forms, Layout & more
 // 133–168: Curated web pack from landing.love, superdesign.dev, Magic UI, Aceternity UI,
 //          React Bits, Motion Primitives, emilkowal.ski & UI Layouts
+// 169–306: Extended web pack (animations-pack3.js) from Codrops, SpinKit, CSS Loaders,
+//          ldrs, Loading.io, KokonutUI, Cult UI, Eldora UI, Hover.dev, 21st.dev & Material 3
+
+import { PACK3_ANIMATIONS } from './animations-pack3.js';
 
 export const SECTIONS = [
   {
@@ -145,6 +149,51 @@ export const SOURCE_REELS = [
     label: 'UI Layouts',
     creator: 'ui-layouts.com',
     url: 'https://www.ui-layouts.com/',
+  },
+  {
+    label: 'KokonutUI',
+    creator: 'kokonutui.com',
+    url: 'https://kokonutui.com/',
+  },
+  {
+    label: 'Cult UI',
+    creator: 'cult-ui.com',
+    url: 'https://www.cult-ui.com/',
+  },
+  {
+    label: 'Eldora UI',
+    creator: 'eldoraui.site',
+    url: 'https://www.eldoraui.site/',
+  },
+  {
+    label: 'Hover.dev',
+    creator: 'hover.dev',
+    url: 'https://www.hover.dev/',
+  },
+  {
+    label: '21st.dev',
+    creator: '21st.dev',
+    url: 'https://21st.dev/',
+  },
+  {
+    label: 'CSS Loaders',
+    creator: 'css-loaders.com',
+    url: 'https://css-loaders.com/',
+  },
+  {
+    label: 'Loading.io',
+    creator: 'loading.io',
+    url: 'https://loading.io/',
+  },
+  {
+    label: 'Material 3 Expressive Motion',
+    creator: 'm3.material.io',
+    url: 'https://m3.material.io/',
+  },
+  {
+    label: 'Animate.css',
+    creator: 'animate.style',
+    url: 'https://animate.style/',
   },
 ];
 
@@ -1055,6 +1104,7 @@ export const ANIMATIONS = [
     desc: 'Click any tile in the compact bento strip and it expands calmly to take the spotlight while the other slots compress neatly beside it.',
     spec: 'Flexbox row where the active aria-pressed="true" tile expands flex:2.6 while sibling slots compress to flex:1 over 380ms cubic-bezier(0.22,1,0.36,1).',
   },
+  ...PACK3_ANIMATIONS,
 ];
 
 export function buildSectionPrompt(section, items) {

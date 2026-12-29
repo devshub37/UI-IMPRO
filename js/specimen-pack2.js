@@ -1,8 +1,11 @@
-// Builds interactive specimen demos 133–168 curated from landing.love, superdesign.dev,
-// Magic UI, Aceternity UI, React Bits, Motion Primitives, emilkowal.ski, and UI Layouts.
-// Delegated from specimen-extra.js so core modules stay compact and readable.
+// Builds interactive specimen demos 133–168; delegates 169–306 to Pack 3A–3D.
+import { buildPack3ADemo } from './specimen-pack3a.js';
+import { buildPack3BDemo } from './specimen-pack3b.js';
+import { buildPack3CDemo } from './specimen-pack3c.js';
+import { buildPack3DDemo } from './specimen-pack3d.js';
 
-export function buildPack2SpecimenControl(anim, wrap, { uid, reduced, finePtr, pulseClass }) {
+export function buildPack2SpecimenControl(anim, wrap, helpers) {
+  const { uid, reduced, finePtr, pulseClass } = helpers;
   let triggerDemo = () => {};
 
   switch (anim.id) {
@@ -680,6 +683,15 @@ export function buildPack2SpecimenControl(anim, wrap, { uid, reduced, finePtr, p
       paint();
       wrap.append(grid);
       triggerDemo = () => { active = (active + 1) % 3; paint(); };
+      break;
+    }
+
+    default: {
+      const n = Number(anim.num);
+      if (n >= 169 && n <= 204) triggerDemo = buildPack3ADemo(anim, wrap, helpers);
+      else if (n >= 205 && n <= 243) triggerDemo = buildPack3BDemo(anim, wrap, helpers);
+      else if (n >= 244 && n <= 273) triggerDemo = buildPack3CDemo(anim, wrap, helpers);
+      else if (n >= 274 && n <= 306) triggerDemo = buildPack3DDemo(anim, wrap, helpers);
       break;
     }
   }
