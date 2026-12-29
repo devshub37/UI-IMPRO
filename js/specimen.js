@@ -1,5 +1,8 @@
-// Builds and wires all 43 interactive specimen demos (01–36 buttons + 37–43 UI transitions).
-// Returns { element, triggerDemo } so Auto-Wave mode can animate cells asynchronously just like the reel.
+// Builds and wires all 132 interactive specimen demos across 14 categories.
+// Core demos (01–90) live here; expanded demos (91–132) live in specimen-extra.js.
+// Returns { element, triggerDemo } so Auto-Wave mode can animate cells asynchronously.
+
+import { buildExtraSpecimenControl } from './specimen-extra.js';
 
 const uid = (p) => `${p}-${Math.random().toString(36).slice(2, 7)}`;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -695,7 +698,7 @@ export function buildSpecimenControl(anim) {
       box.className = 'sk-box is-loaded';
       box.setAttribute('role', 'button');
       box.setAttribute('tabindex', '0');
-      box.innerHTML = '<div class="sk-row"><span class="sk-shim"></span><span class="sk-txt"><strong>UI Craft</strong> · Ready</span></div><div class="sk-row" style="width:78%;"><span class="sk-shim"></span><span class="sk-txt">Click to replay shimmer</span></div>';
+      box.innerHTML = '<div class="sk-row"><span class="sk-shim"></span><span class="sk-txt"><strong>UI IMPRO</strong> · Ready</span></div><div class="sk-row" style="width:78%;"><span class="sk-shim"></span><span class="sk-txt">Click to replay shimmer</span></div>';
       const replay = () => { box.classList.remove('is-loaded'); setTimeout(() => box.classList.add('is-loaded'), 820); };
       box.addEventListener('click', replay);
       box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
@@ -1290,6 +1293,393 @@ export function buildSpecimenControl(anim) {
       f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-modal'); } });
       wrap.append(f);
       triggerDemo = () => { f.classList.add('is-modal'); setTimeout(() => f.classList.remove('is-modal'), 950); };
+      break;
+    }
+
+    // ── 75–90: SUPERDESIGN.DEV PATTERNS ────────────────────────────────────
+    case 'typing-prompt': {
+      const phrases = ['Design a landing page…', 'Build a calm dashboard…', 'Create a pricing card…'];
+      const box = document.createElement('div');
+      box.className = 'tp-box';
+      box.setAttribute('role', 'button'); box.setAttribute('tabindex', '0');
+      box.setAttribute('aria-label', 'Replay typing prompt');
+      box.innerHTML = '<span class="tp-txt"></span><span class="tp-caret" aria-hidden="true"></span>';
+      const txt = box.querySelector('.tp-txt');
+      let pIdx = 0, cIdx = 0, erasing = false, timer = null;
+      const tick = () => {
+        if (!box.isConnected) return;
+        const word = phrases[pIdx];
+        if (reduced()) { txt.textContent = word; return; }
+        if (!erasing) {
+          cIdx += 1;
+          txt.textContent = word.slice(0, cIdx);
+          if (cIdx >= word.length) { erasing = true; timer = setTimeout(tick, 1050); return; }
+          timer = setTimeout(tick, 52);
+        } else {
+          cIdx -= 1;
+          txt.textContent = word.slice(0, cIdx);
+          if (cIdx <= 0) { erasing = false; pIdx = (pIdx + 1) % phrases.length; timer = setTimeout(tick, 220); return; }
+          timer = setTimeout(tick, 26);
+        }
+      };
+      const restart = () => { clearTimeout(timer); erasing = false; cIdx = 0; pIdx = (pIdx + 1) % phrases.length; tick(); };
+      box.addEventListener('click', restart);
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); restart(); } });
+      wrap.append(box);
+      if (reduced()) txt.textContent = phrases[0]; else timer = setTimeout(tick, 320);
+      triggerDemo = () => { if (!reduced()) restart(); };
+      break;
+    }
+
+    case 'blur-verb-swap': {
+      const pairs = [['Vibe', 'Design'], ['Think', 'Explore'], ['Imagine', 'Iterate']];
+      let pi = 0;
+      const el = document.createElement('div');
+      el.className = 'bv-line';
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.innerHTML = '<span class="bv-v">Vibe</span> it. <span class="bv-v bv-accent">Design</span> it.';
+      const vs = [...el.querySelectorAll('.bv-v')];
+      const swap = () => {
+        pi = (pi + 1) % pairs.length;
+        if (reduced()) { vs[0].textContent = pairs[pi][0]; vs[1].textContent = pairs[pi][1]; return; }
+        vs.forEach((v) => v.classList.add('is-out'));
+        setTimeout(() => {
+          vs[0].textContent = pairs[pi][0];
+          vs[1].textContent = pairs[pi][1];
+          vs.forEach((v) => v.classList.remove('is-out'));
+        }, 210);
+      };
+      el.addEventListener('click', swap);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); swap(); } });
+      wrap.append(el);
+      triggerDemo = swap;
+      break;
+    }
+
+    case 'text-blur-reveal': {
+      const el = document.createElement('div');
+      el.className = 'tbr-line';
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.innerHTML = ['Soft', 'words,', 'sharp', 'focus.'].map((w, i) => `<span style="transition-delay:${i * 75}ms">${w}</span>`).join(' ');
+      const replay = () => {
+        el.classList.add('is-haze');
+        void el.offsetWidth;
+        setTimeout(() => el.classList.remove('is-haze'), 180);
+      };
+      el.addEventListener('click', replay);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(el);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'aurora-mesh-glow': {
+      wrap.innerHTML = '<div class="lp-frame au-frame"><span class="au-orb au-a" aria-hidden="true"></span><span class="au-orb au-b" aria-hidden="true"></span><span class="au-orb au-c" aria-hidden="true"></span><span class="au-lbl">Aurora</span></div>';
+      break;
+    }
+
+    case 'tubes-cursor': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame tc-frame';
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 196 112');
+      svg.setAttribute('class', 'tc-svg');
+      svg.setAttribute('aria-hidden', 'true');
+      const colors = ['#ef4423', '#ff9e44', '#63d2ff', '#c9b8ff'];
+      const pts = Array.from({ length: 12 }, () => ({ x: 98, y: 56 }));
+      const paths = colors.map((col, idx) => {
+        const p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('stroke', col);
+        p.setAttribute('stroke-width', String(8 - idx * 1.4));
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('opacity', String(0.85 - idx * 0.14));
+        svg.append(p);
+        return p;
+      });
+      const lbl = document.createElement('span');
+      lbl.className = 'tc-lbl';
+      lbl.textContent = 'Move cursor';
+      f.append(svg, lbl);
+      let tx = 98, ty = 56, angle = 0, hovering = false;
+      const tick = () => {
+        if (!f.isConnected) return;
+        if (!hovering && !reduced()) {
+          angle += 0.055;
+          tx = 98 + Math.cos(angle) * 58;
+          ty = 56 + Math.sin(angle * 2) * 26;
+        }
+        pts[0].x += (tx - pts[0].x) * 0.28;
+        pts[0].y += (ty - pts[0].y) * 0.28;
+        for (let i = 1; i < pts.length; i++) {
+          pts[i].x += (pts[i - 1].x - pts[i].x) * 0.34;
+          pts[i].y += (pts[i - 1].y - pts[i].y) * 0.34;
+        }
+        paths.forEach((p, idx) => {
+          const off = (idx - 1.5) * 2.5;
+          const d = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${(pt.x + off).toFixed(1)},${(pt.y - off * 0.6).toFixed(1)}`).join(' ');
+          p.setAttribute('d', d);
+        });
+        if (!reduced()) requestAnimationFrame(tick);
+      };
+      f.addEventListener('pointermove', (e) => {
+        if (!finePtr()) return;
+        hovering = true;
+        const r = f.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width) * 196;
+        ty = ((e.clientY - r.top) / r.height) * 112;
+      });
+      f.addEventListener('pointerleave', () => { hovering = false; });
+      if (reduced()) {
+        paths.forEach((p, idx) => p.setAttribute('d', `M36,${66 - idx * 4} Q98,${24 + idx * 6} 160,${58 - idx * 3}`));
+      } else {
+        requestAnimationFrame(tick);
+      }
+      wrap.append(f);
+      triggerDemo = () => { hovering = false; angle += 1.4; };
+      break;
+    }
+
+    case 'liquid-ether': {
+      wrap.innerHTML = '<div class="lp-frame le-frame"><span class="le-blob le-a" aria-hidden="true"></span><span class="le-blob le-b" aria-hidden="true"></span><span class="le-lbl">Ether</span></div>';
+      break;
+    }
+
+    case 'force-field-grid': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame ff-frame';
+      const cols = 7, rows = 4;
+      const dots = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const d = document.createElement('i');
+          d.className = 'ff-dot';
+          const bx = 26 + c * 24;
+          const by = 22 + r * 22;
+          d.style.left = `${bx}px`; d.style.top = `${by}px`;
+          f.append(d);
+          dots.push({ el: d, bx, by });
+        }
+      }
+      const apply = (mx, my) => {
+        dots.forEach(({ el, bx, by }) => {
+          const dx = bx - mx, dy = by - my;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 56 && dist > 0.1) {
+            const push = (1 - dist / 56) * 12;
+            el.style.transform = `translate(${(dx / dist) * push}px, ${(dy / dist) * push}px)`;
+            el.classList.add('is-lit');
+          } else {
+            el.style.transform = 'translate(0, 0)';
+            el.classList.remove('is-lit');
+          }
+        });
+      };
+      const reset = () => dots.forEach(({ el }) => { el.style.transform = 'translate(0, 0)'; el.classList.remove('is-lit'); });
+      f.addEventListener('pointermove', (e) => {
+        if (!finePtr()) return;
+        const r = f.getBoundingClientRect();
+        apply(((e.clientX - r.left) / r.width) * 196, ((e.clientY - r.top) / r.height) * 112);
+      });
+      f.addEventListener('pointerleave', reset);
+      wrap.append(f);
+      triggerDemo = () => {
+        apply(64, 44);
+        setTimeout(() => apply(132, 68), 320);
+        setTimeout(reset, 760);
+      };
+      break;
+    }
+
+    case 'scroll-journey-line': {
+      const box = document.createElement('div');
+      box.className = 'lp-frame sj-frame';
+      box.innerHTML = `
+        <svg class="sj-svg" viewBox="0 0 180 76" aria-hidden="true">
+          <path class="sj-track" d="M18 38 C52 10, 74 66, 108 38 S148 16, 162 38"/>
+          <path class="sj-prog" d="M18 38 C52 10, 74 66, 108 38 S148 16, 162 38"/>
+          <circle class="sj-node" cx="18" cy="38" r="5" data-at="0"/>
+          <circle class="sj-node" cx="90" cy="40" r="5" data-at="0.5"/>
+          <circle class="sj-node" cx="162" cy="38" r="5" data-at="0.92"/>
+        </svg>
+        <input class="lp-slider sj-slider" type="range" min="0" max="100" value="60" aria-label="Journey scroll progress">`;
+      const path = box.querySelector('.sj-prog');
+      const len = 185;
+      path.style.strokeDasharray = String(len);
+      const nodes = [...box.querySelectorAll('.sj-node')];
+      const rng = box.querySelector('.sj-slider');
+      const setP = (v) => {
+        const p = v / 100;
+        path.style.strokeDashoffset = String(len * (1 - p));
+        nodes.forEach((n) => n.classList.toggle('is-on', p >= Number(n.dataset.at)));
+      };
+      setP(60);
+      rng.addEventListener('input', () => setP(Number(rng.value)));
+      wrap.append(box);
+      triggerDemo = () => {
+        setP(8);
+        setTimeout(() => { rng.value = '100'; setP(100); }, 220);
+        setTimeout(() => { rng.value = '60'; setP(60); }, 980);
+      };
+      break;
+    }
+
+    case 'stacking-cards': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame stc-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      const items = [['Step 01', '#fffdf6', '#141414'], ['Step 02', '#edde91', '#141414'], ['Step 03', '#ef4423', '#fff']];
+      let step = 0;
+      const els = items.map(([txt, bg, fg]) => {
+        const c = document.createElement('div');
+        c.className = 'stc-card';
+        c.style.background = bg; c.style.color = fg;
+        c.textContent = txt;
+        f.append(c);
+        return c;
+      });
+      const render = () => {
+        els.forEach((c, idx) => {
+          const d = (idx - step + 3) % 3; // 0 = front active, 1 = stacked up next, 2 = deep behind
+          if (d === 0) { c.style.transform = 'translateY(8px) scale(1)'; c.style.opacity = '1'; c.style.zIndex = '3'; }
+          else if (d === 1) { c.style.transform = 'translateY(-6px) scale(0.92)'; c.style.opacity = '0.9'; c.style.zIndex = '2'; }
+          else { c.style.transform = 'translateY(-18px) scale(0.84)'; c.style.opacity = '0.72'; c.style.zIndex = '1'; }
+        });
+      };
+      const next = () => { step = (step + 1) % 3; render(); };
+      render();
+      f.addEventListener('click', next);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+      wrap.append(f);
+      triggerDemo = next;
+      break;
+    }
+
+    case 'bottom-fade-scrim': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame bfs-frame';
+      f.innerHTML = '<div class="bfs-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bfs-scrim"></div><button type="button" class="bfs-btn">Browse all →</button>';
+      const btn = f.querySelector('.bfs-btn');
+      const pulse = () => { f.classList.add('is-lift'); setTimeout(() => f.classList.remove('is-lift'), 650); };
+      btn.addEventListener('click', pulse);
+      wrap.append(f);
+      triggerDemo = pulse;
+      break;
+    }
+
+    case 'underline-tab-slide': {
+      const labels = ['New', 'Style', 'Motion'];
+      const bar = document.createElement('div');
+      bar.className = 'ut-bar';
+      bar.innerHTML = labels.map((l, i) => `<button type="button" class="ut-tab${i === 0 ? ' is-on' : ''}">${l}</button>`).join('') + '<span class="ut-line" aria-hidden="true"></span>';
+      const tabs = [...bar.querySelectorAll('.ut-tab')];
+      const line = bar.querySelector('.ut-line');
+      let cur = 0;
+      const move = (idx) => {
+        cur = idx;
+        tabs.forEach((t, i) => t.classList.toggle('is-on', i === idx));
+        const t = tabs[idx];
+        line.style.width = `${t.offsetWidth}px`;
+        line.style.transform = `translateX(${t.offsetLeft}px)`;
+      };
+      tabs.forEach((t, i) => t.addEventListener('click', () => move(i)));
+      requestAnimationFrame(() => move(0));
+      wrap.append(bar);
+      triggerDemo = () => move((cur + 1) % tabs.length);
+      break;
+    }
+
+    case 'chevron-mega-menu': {
+      const box = document.createElement('div');
+      box.className = 'cm-wrap';
+      box.innerHTML = '<button type="button" class="cm-btn" aria-expanded="false"><span>Library</span><span class="cm-chev" aria-hidden="true">⌄</span></button><div class="cm-menu"><span>Prompts</span><span>Motion</span></div>';
+      const btn = box.querySelector('.cm-btn');
+      const toggle = (force) => {
+        const open = typeof force === 'boolean' ? force : !box.classList.contains('is-open');
+        box.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      };
+      btn.addEventListener('click', () => toggle());
+      wrap.append(box);
+      triggerDemo = () => { toggle(true); setTimeout(() => toggle(false), 950); };
+      break;
+    }
+
+    case 'device-frame-morph': {
+      const box = document.createElement('div');
+      box.className = 'dfm-wrap';
+      box.innerHTML = `
+        <div class="dfm-screen is-desktop"><span class="dfm-dot"></span><span class="dfm-body">UI</span></div>
+        <div class="dfm-tabs">
+          <button type="button" data-m="desktop" class="is-on">Desk</button>
+          <button type="button" data-m="tablet">Tab</button>
+          <button type="button" data-m="mobile">Mob</button>
+        </div>`;
+      const scr = box.querySelector('.dfm-screen');
+      const btns = [...box.querySelectorAll('.dfm-tabs button')];
+      let mi = 0;
+      const setMode = (i) => {
+        mi = i;
+        const m = btns[i].dataset.m;
+        scr.className = `dfm-screen is-${m}`;
+        btns.forEach((b, k) => b.classList.toggle('is-on', k === i));
+      };
+      btns.forEach((b, i) => b.addEventListener('click', () => setMode(i)));
+      wrap.append(box);
+      triggerDemo = () => setMode((mi + 1) % 3);
+      break;
+    }
+
+    case 'card-hover-action': {
+      const card = document.createElement('div');
+      card.className = 'cha-card';
+      card.setAttribute('tabindex', '0');
+      card.innerHTML = '<div class="cha-art"></div><button type="button" class="cha-pill">+ Use prompt</button>';
+      wrap.append(card);
+      triggerDemo = () => { card.classList.add('is-on'); setTimeout(() => card.classList.remove('is-on'), 900); };
+      break;
+    }
+
+    case 'row-info-peek': {
+      const box = document.createElement('div');
+      box.className = 'rip-wrap';
+      const items = [['Fast', 'Quick drafts'], ['Pro', 'Fine detail']];
+      box.innerHTML = `<div class="rip-menu">${items.map(([n, d], i) => `<button type="button" class="rip-row" data-d="${d}">${n}</button>`).join('')}</div><div class="rip-note">Quick drafts</div>`;
+      const note = box.querySelector('.rip-note');
+      const rows = [...box.querySelectorAll('.rip-row')];
+      let ri = 0;
+      const show = (i) => {
+        ri = i;
+        rows.forEach((r, k) => r.classList.toggle('is-on', k === i));
+        note.textContent = rows[i].dataset.d;
+        box.classList.add('is-peek');
+      };
+      rows.forEach((r, i) => {
+        r.addEventListener('pointerenter', () => show(i));
+        r.addEventListener('focus', () => show(i));
+      });
+      box.addEventListener('pointerleave', () => { box.classList.remove('is-peek'); rows.forEach((r) => r.classList.remove('is-on')); });
+      wrap.append(box);
+      triggerDemo = () => { show((ri + 1) % rows.length); setTimeout(() => { box.classList.remove('is-peek'); rows.forEach((r) => r.classList.remove('is-on')); }, 900); };
+      break;
+    }
+
+    case 'frosted-glass-focus': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame fgf-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="fgf-bg" aria-hidden="true"><span></span><span></span><span></span></div><div class="fgf-scrim"><div class="fgf-card">Import site</div></div>';
+      f.addEventListener('click', () => f.classList.toggle('is-on'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-on'); } });
+      wrap.append(f);
+      triggerDemo = () => { f.classList.add('is-on'); setTimeout(() => f.classList.remove('is-on'), 980); };
+      break;
+    }
+
+    default: {
+      triggerDemo = buildExtraSpecimenControl(anim, wrap, { uid, reduced, finePtr, pulseClass });
       break;
     }
   }

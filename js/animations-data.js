@@ -1,8 +1,97 @@
-// 74 Pure Website Animations with warm, human, jargon-free descriptions
+// 132 Pure Website Animations across 14 categorized sections
 // 01–36: Button Micro-Interactions (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH)
 // 37–43: Unique Signature UI Transitions (@theecommguy reel Dg_YniKNg2k)
 // 44–58: Landing Page, Transition, Scroll, Text, Cursor & Image FX (landing.love)
 // 59–74: Patterns curated from local projects (taste-skill, digital-suvidha, no borders, SmartLoneZone, bingeit-store)
+// 75–90: Hero, AI composer, gallery & shader-inspired patterns (superdesign.dev)
+// 91–132: Expanded sections covering Loaders, SVG, 3D, Ambient, Data Viz, Forms, Layout & more
+
+export const SECTIONS = [
+  {
+    key: 'buttons', num: '01', tag: 'BTN', group: 'button',
+    title: 'Buttons & Micro-Interactions', shortTitle: 'Buttons',
+    subtitle: 'PRESS · HOVER · RIPPLE · MAGNETIC · FEEDBACK',
+    intro: 'Tactile clicks, hovers, confirms, and playful states that make every action feel responsive.',
+  },
+  {
+    key: 'ui', num: '02', tag: 'UI', group: 'transition',
+    title: 'UI Controls & Menus', shortTitle: 'UI Controls',
+    subtitle: 'SWITCHES · TABS · MENUS · PICKERS · RATINGS',
+    intro: 'Smooth everyday controls for switching views, revealing options, and confirming user actions.',
+  },
+  {
+    key: 'text', num: '03', tag: 'TXT', group: 'landing',
+    title: 'Text & Typography', shortTitle: 'Text & Type',
+    subtitle: 'HEADLINES · COUNTERS · SCRAMBLE · TYPING',
+    intro: 'Expressive ways to introduce headlines, swap verbs, count metrics, and pace reading.',
+  },
+  {
+    key: 'scroll', num: '04', tag: 'SCR', group: 'landing',
+    title: 'Scroll & Parallax', shortTitle: 'Scroll FX',
+    subtitle: 'PROGRESS · MARQUEE · DEPTH · STACKING',
+    intro: 'Motion tied to reading progress, horizontal ribbons, sticky decks, and layered depth.',
+  },
+  {
+    key: 'transitions', num: '05', tag: 'TRN', group: 'landing',
+    title: 'Page & Overlay Transitions', shortTitle: 'Transitions',
+    subtitle: 'WIPES · IRIS · SLIDES · MODALS · DRAWERS',
+    intro: 'Calm scene changes between pages, sheets, dialogs, and drawers without hard cuts.',
+  },
+  {
+    key: 'cursor', num: '06', tag: 'CUR', group: 'landing',
+    title: 'Cursor & Pointer FX', shortTitle: 'Cursor FX',
+    subtitle: 'TRAILS · SPOTLIGHTS · PEEKS · MAGNETIC FIELDS',
+    intro: 'Fine-pointer effects that reward desktop exploration while staying calm on touch screens.',
+  },
+  {
+    key: 'media', num: '07', tag: 'IMG', group: 'landing',
+    title: 'Image & Media Reveals', shortTitle: 'Media & Images',
+    subtitle: 'FOCUS · DEVELOP · MASKS · COMPARE · ZOOM',
+    intro: 'Warm entrances and interactive comparisons that let photos and visuals arrive with polish.',
+  },
+  {
+    key: 'loaders', num: '08', tag: 'LDR', group: 'transition',
+    title: 'Loaders & Progress', shortTitle: 'Loaders',
+    subtitle: 'SPINNERS · SKELETONS · STEPS · RINGS · BARS',
+    intro: 'Reassuring wait states and step indicators so people always know progress is moving.',
+  },
+  {
+    key: 'svg', num: '09', tag: 'SVG', group: 'landing',
+    title: 'SVG & Path Drawing', shortTitle: 'SVG & Paths',
+    subtitle: 'STROKES · UNDERLINES · ROUTES · ICON MORPHS',
+    intro: 'Lightweight vector strokes, animated routes, and crisp icon morphs drawn live in code.',
+  },
+  {
+    key: 'three-d', num: '10', tag: '3D', group: 'landing',
+    title: '3D & Perspective', shortTitle: '3D & Depth',
+    subtitle: 'FLIP CARDS · ISOMETRIC · CUBES · COVERFLOW',
+    intro: 'Hardware-accelerated CSS perspective tricks that add physical depth without heavy WebGL.',
+  },
+  {
+    key: 'ambient', num: '11', tag: 'FX', group: 'landing',
+    title: 'Ambient & Background FX', shortTitle: 'Ambient FX',
+    subtitle: 'AURORA · BORDER BEAMS · MESHES · PARTICLES',
+    intro: 'Slow, quiet atmospheric motion that brings hero backdrops and feature frames to life.',
+  },
+  {
+    key: 'data', num: '12', tag: 'DATA', group: 'landing',
+    title: 'Charts & Data Viz', shortTitle: 'Charts & Data',
+    subtitle: 'BARS · DONUTS · SPARKLINES · GAUGES · HEATMAPS',
+    intro: 'Clear animated metrics, trend lines, and gauges that make numbers quick to scan.',
+  },
+  {
+    key: 'forms', num: '13', tag: 'FRM', group: 'transition',
+    title: 'Forms & Inputs', shortTitle: 'Forms & Inputs',
+    subtitle: 'LABELS · OTP · PASSWORDS · CHIPS · VALIDATION',
+    intro: 'Helpful input feedback that reduces typing friction and catches mistakes gently.',
+  },
+  {
+    key: 'layout', num: '14', tag: 'LYT', group: 'transition',
+    title: 'Layout, Lists & Feedback', shortTitle: 'Layout & Lists',
+    subtitle: 'ACCORDIONS · TOASTS · REFLOW · SWIPE · BANNERS',
+    intro: 'Refined structural transitions for expanding content, stacking alerts, and managing lists.',
+  },
+];
 
 export const SOURCE_REELS = [
   {
@@ -19,6 +108,11 @@ export const SOURCE_REELS = [
     label: 'Landing Page & FX Patterns',
     creator: 'landing.love',
     url: 'https://www.landing.love/',
+  },
+  {
+    label: 'Prompt Studio & Animation Library',
+    creator: 'superdesign.dev',
+    url: 'https://superdesign.dev/',
   },
 ];
 
@@ -116,7 +210,7 @@ export const ANIMATIONS = [
   },
   {
     num: '19', id: 'load-to-check', group: 'button', tag: 'BTN', name: 'Load to Check',
-    desc: 'The button folds into a small spinning circle while working, then turns into a happy checkmark right when it finishes. You never have to wonder if your click worked.',
+    desc: 'Folds into a spinning circle while working, then pops into a checkmark when done. You always know your click went through.',
     spec: 'On click, morph the pill width smoothly into a circle, spin a coral-orange (#ef4423) loading ring for ~900ms, then resolve into a solid coral-orange circle with an animated checkmark stroke.',
   },
   {
@@ -407,7 +501,335 @@ export const ANIMATIONS = [
     desc: 'The background softly dims as a tidy white card lifts gently into place right in front of you. Feels calm and grounded instead of popping in abruptly.',
     spec: 'Backdrop opacity 0→1 over 180ms; modal panel transform translateY(10px) scale(0.92)→translateY(0) scale(1) + opacity 0→1 over 240ms cubic-bezier(0.22,1,0.36,1).',
   },
+
+  // ── 75–90: SUPERDESIGN.DEV PATTERNS ──────────────────────────────────────
+  {
+    num: '75', id: 'typing-prompt', group: 'landing', tag: 'TXT', name: 'Typing Prompt',
+    desc: 'Helpful example ideas tap themselves out letter by letter inside a quiet search box. Gives a blank page a gentle nudge so visitors know what to try first.',
+    spec: 'Prompt placeholder typer: type characters left-to-right (~45ms/char) with a blinking 1.5px caret, pause 1.1s on each example string, backspace smoothly, and stop immediately on user focus/input.',
+  },
+  {
+    num: '76', id: 'blur-verb-swap', group: 'landing', tag: 'TXT', name: 'Blur Verb Swap',
+    desc: 'Part of your headline stays calm and anchored while one action word softly blurs away and swaps to a fresh idea. Keeps a big promise lively without jumping around.',
+    spec: 'Anchored hero headline: keep constant anchor words static while cycling the verb span with opacity(1→0), filter blur(0→5px), and translateY(0→-6px) out, entering from translateY(6px) blur(5px)→crisp.',
+  },
+  {
+    num: '77', id: 'text-blur-reveal', group: 'landing', tag: 'TXT', name: 'Text Blur Reveal',
+    desc: 'Every word gently settles in from a soft dreamy haze to crystal-sharp focus. Makes big headlines feel calm, thoughtful, and unhurried when they arrive.',
+    spec: 'Stagger word spans from opacity:0, filter:blur(8px), translateY(6px) to crisp opacity:1, blur(0), translateY(0) with 65ms stagger over 520ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '78', id: 'aurora-mesh-glow', group: 'landing', tag: 'FX', name: 'Aurora Mesh Glow',
+    desc: 'Soft pools of warm and cool light drift slowly across a dark backdrop like northern lights. Adds rich mood behind a simple title so the words stay clear.',
+    spec: 'Layer 2–3 heavily blurred radial-gradient orbs over a dark surface (#111) translating/scaling gently on offset 7–10s ease-in-out infinite keyframes; keep text contrast high above z-index:2.',
+  },
+  {
+    num: '79', id: 'tubes-cursor', group: 'landing', tag: 'CUR', name: 'Neon Tubes Cursor',
+    desc: 'Glowing ribbons of color flow smoothly behind your mouse across a dark canvas like painting with light. A playful wow moment for creative hero banners.',
+    spec: 'Lightweight canvas or SVG spline ribbon trail following pointer velocity with additive glowing gradient strokes that gracefully fade; disable continuous tracking on touch and reduced motion.',
+  },
+  {
+    num: '80', id: 'liquid-ether', group: 'landing', tag: 'FX', name: 'Liquid Ether Blob',
+    desc: 'Gentle shapes of soft color drift into one another like warm paint floating on water. Brings calm, artistic movement to an otherwise quiet hero section.',
+    spec: 'Organic layered morphing border-radius blobs with soft blur and slow rotational drift (6–9s ease-in-out infinite) blended softly behind crisp foreground typography.',
+  },
+  {
+    num: '81', id: 'force-field-grid', group: 'landing', tag: 'CUR', name: 'Force Field Grid',
+    desc: 'A tidy sheet of dots quietly parts away from your mouse as you glide across it, then drifts right back into order. Fun to fidget with without cluttering the screen.',
+    spec: 'Grid of evenly spaced circular dots; under @media (hover: hover) and (pointer: fine), displace dots radially away within ~60px radius of pointer via translate3d and spring smoothly back on leave.',
+  },
+  {
+    num: '82', id: 'scroll-journey-line', group: 'landing', tag: 'SCR', name: 'Scroll Journey Line',
+    desc: 'A smooth winding line draws itself down past small milestone dots as you slide or scroll along, lighting up each step as it arrives. Turns stories into a guided path.',
+    spec: 'Vertical SVG path using stroke-dasharray/stroke-dashoffset driven by scroll or scrub progress (0→1); illuminate milestone circles sequentially as progress passes each node threshold.',
+  },
+  {
+    num: '83', id: 'stacking-cards', group: 'landing', tag: 'SCR', name: 'Stacking Cards',
+    desc: 'As you move forward, each new card slides up and rests neatly atop the last while older cards tuck gently back behind it. Keeps long showcases tidy and focused.',
+    spec: 'Sticky/layered cards driven by scroll step: active card slides to translateY(0) scale(1); prior cards step backward to translateY(-8px * depth) scale(1 - 0.05 * depth) with soft dimming.',
+  },
+  {
+    num: '84', id: 'bottom-fade-scrim', group: 'landing', tag: 'SCR', name: 'Bottom Fade Scrim',
+    desc: 'Lower rows melt smoothly into the page background beneath a floating “Browse all” button. Signals there is more waiting to explore without a hard cutoff line.',
+    spec: 'Overlay linear-gradient(to bottom, transparent, var(--bg) 82%) scrim along the clipped bottom edge of a multi-card grid with a centered high-contrast pill button hovering smoothly above.',
+  },
+  {
+    num: '85', id: 'underline-tab-slide', group: 'transition', tag: 'UI', name: 'Underline Tab Slide',
+    desc: 'A crisp thin line glides quietly from one tab word straight to the next when you click. Clean, light, and great for switching categories without heavy boxes.',
+    spec: 'Horizontal tab row with a single absolutely positioned 2px bottom indicator animating transform: translateX(x) scaleX(w) over 260ms cubic-bezier(0.22,1,0.36,1) on tab change.',
+  },
+  {
+    num: '86', id: 'chevron-mega-menu', group: 'transition', tag: 'UI', name: 'Chevron Mega Menu',
+    desc: 'The tiny arrow beside a menu word flips smoothly upside-down as a tidy floating card opens right underneath. Makes navigation feel calm, predictable, and well organized.',
+    spec: 'Toggle aria-expanded on trigger: rotate trailing chevron 180deg over 200ms while dropdown popover transitions opacity(0→1) and translateY(-6px→0) scale(0.97→1) from transform-origin top.',
+  },
+  {
+    num: '87', id: 'device-frame-morph', group: 'transition', tag: 'UI', name: 'Device Frame Morph',
+    desc: 'Tap desktop, tablet, or phone and the preview window smoothly reshapes itself right before your eyes. Lets anyone check a design across screen sizes without reloading.',
+    spec: 'Preview bezel container animating width/height/border-radius/padding smoothly over 320ms cubic-bezier(0.22,1,0.36,1) between desktop window, tablet frame, and narrow phone bezel states.',
+  },
+  {
+    num: '88', id: 'card-hover-action', group: 'transition', tag: 'UI', name: 'Card Hover Action',
+    desc: 'Rest your mouse on a preview picture and a tidy “+ Use prompt” button rises softly out of the bottom corner. Keeps galleries clean until you are ready to pick one.',
+    spec: 'Gallery thumbnail keeps action chrome hidden until hover/focus-within; slide floating pill button translateY(8px→0) and fade opacity(0→1) over 180ms ease-out.',
+  },
+  {
+    num: '89', id: 'row-info-peek', group: 'transition', tag: 'UI', name: 'Row Info Peek',
+    desc: 'Hover over any choice in a dropdown list and a small helpful note pops out right beside it. Explains options clearly without crowding the menu itself.',
+    spec: 'Menu list rows highlight on hover/focus and slide a compact companion description tooltip beside the active row (opacity 0→1, translateX -5px→0, 150ms ease-out).',
+  },
+  {
+    num: '90', id: 'frosted-glass-focus', group: 'landing', tag: 'TRN', name: 'Frosted Glass Focus',
+    desc: 'The whole background blurs softly like looking through frosty glass while a crisp dialog floats cleanly in front. Draws gentle attention right where it matters.',
+    spec: 'Backdrop scrim transitions opacity(0→1) and backdrop-filter: blur(0→6px) over 220ms; centered card lifts translateY(8px→0) scale(0.95→1) with high-contrast readable surface.',
+  },
+
+  // ── 91–132: EXPANDED CATEGORY SECTIONS (ALL TYPES OF WEB ANIMATION) ──────
+  // UI Controls (+2 → 18)
+  {
+    num: '91', id: 'avatar-stack-fan', group: 'transition', tag: 'UI', name: 'Avatar Stack Fan',
+    desc: 'Overlapping teammate badges spread neatly apart when you hover, giving each person room to step slightly forward. Handy for collaborative docs and live presence bars.',
+    spec: 'Row of overlapping circular avatars (negative margin-left); on hover/focus-within shift siblings apart via translateX and lift hovered avatar translateY(-4px) scale(1.08) with crisp ring contrast.',
+  },
+  {
+    num: '92', id: 'star-rating-pop', group: 'transition', tag: 'UI', name: 'Star Rating Pop',
+    desc: 'Stars light up warmly in sequence with a tiny playful bounce up to the score you pick. Makes reviews and quick feedback feel friendly and immediate.',
+    spec: 'Five semantic rating buttons (aria-pressed / radiogroup); hovering previews fill up to cursor, clicking pops active stars sequentially (scale 0.8→1.25→1, 40ms stagger) in coral-orange (#ef4423).',
+  },
+
+  // Scroll & Parallax (+1 → 9)
+  {
+    num: '93', id: 'horizontal-scroll-strip', group: 'landing', tag: 'SCR', name: 'Horizontal Scroll Strip',
+    desc: 'Slide the progress bar or click the track to glide a wide gallery of cards smoothly sideways. A classic way to showcase timelines or case studies in tight vertical space.',
+    spec: 'Clipped horizontal track translating cards along translateX(0→-maxOffset) driven by vertical scroll progress (sticky wrapper) or scrub range without horizontal page overflow.',
+  },
+
+  // Page & Overlay Transitions (+1 → 6)
+  {
+    num: '94', id: 'drawer-slide-over', group: 'landing', tag: 'TRN', name: 'Drawer Slide-Over',
+    desc: 'A tidy side sheet glides smoothly out from the right edge while the page behind dims gently. Keeps filters, carts, and details close without losing your place.',
+    spec: 'Fixed side drawer transitioning transform: translateX(102%→0) over 300ms cubic-bezier(0.22,1,0.36,1) paired with backdrop scrim opacity(0→1). Dismiss via Escape, close button, or scrim click.',
+  },
+
+  // Cursor & Pointer FX (+1 → 6)
+  {
+    num: '95', id: 'custom-cursor-morph', group: 'landing', tag: 'CUR', name: 'Custom Cursor Morph',
+    desc: 'A tiny crisp dot trails smoothly inside the preview and swells into a friendly “VIEW” pill the moment you pass over the card. Adds editorial polish to work galleries.',
+    spec: 'Fine-pointer custom cursor follower lerping toward pointer inside @media (hover: hover) and (pointer: fine); morph scale/width/radius and show micro label when hovering [data-cursor] targets.',
+  },
+
+  // Image & Media Reveals (+2 → 6)
+  {
+    num: '96', id: 'before-after-slider', group: 'landing', tag: 'IMG', name: 'Before / After Slider',
+    desc: 'Drag the center handle sideways to compare a soft monochrome draft against the finished full-color frame right in place. Instant clarity for edits, redesigns, and makeovers.',
+    spec: 'Stacked identical frames clipped with clip-path: inset(0 calc(100% - var(--pos)) 0 0) controlled by an accessible <input type="range"> overlaid cleanly across the divider handle.',
+  },
+  {
+    num: '97', id: 'ken-burns-zoom', group: 'landing', tag: 'IMG', name: 'Ken Burns Slow Zoom',
+    desc: 'A framed image drifts gently inward with a subtle sideways pan like a quiet documentary film shot. Brings still hero photography to life without feeling busy.',
+    spec: 'Apply a slow infinite alternate transform (scale 1→1.16, translate -3%→3%) over 9s–14s ease-in-out inside overflow:hidden; pause smoothly on hover and prefers-reduced-motion.',
+  },
+
+  // Loaders & Progress (+5 → 6)
+  {
+    num: '98', id: 'orbit-ring-spinner', group: 'transition', tag: 'LDR', name: 'Orbit Ring Spinner',
+    desc: 'Two clean arcs spin steadily in opposite directions inside a tidy circle, giving a calm, balanced cue while data loads. Lighter and sharper than a bulky spinner.',
+    spec: 'Concentric SVG or border-arc rings with round linecaps rotating clockwise (0.9s linear) and counter-clockwise (1.4s linear reverse). Respect prefers-reduced-motion with subtle opacity pulse.',
+  },
+  {
+    num: '99', id: 'pulse-skeleton-card', group: 'transition', tag: 'LDR', name: 'Pulse Skeleton Card',
+    desc: 'Softly shimmering avatar, title, and body bars reserve the exact shape of a card while content fetches. Stops the page from jumping around when real data arrives.',
+    spec: 'Placeholder layout matching real card dimensions (zero CLS) with a diagonal linear-gradient shimmer sweeping background-position 200%→-200% over 1.3s linear infinite.',
+  },
+  {
+    num: '100', id: 'step-progress-tracker', group: 'transition', tag: 'LDR', name: 'Step Progress Tracker',
+    desc: 'A connecting bar fills smoothly from one numbered circle to the next, popping each milestone into accent color as you advance. Makes multi-step checkouts feel effortless.',
+    spec: 'Flex row of milestone dots over a hairline track with an active coral-orange bar animating scaleX(step/(total-1)); completed dots transition fill and pop scale(0.9→1.12→1).',
+  },
+  {
+    num: '101', id: 'circular-progress-ring', group: 'transition', tag: 'LDR', name: 'Circular Progress Ring',
+    desc: 'A crisp ring sweeps clockwise around a live percentage counter, filling smoothly from zero to done. Great for uploads, storage meters, and compact completion stats.',
+    spec: 'SVG <circle> rotated -90deg with stroke-dasharray equal to circumference (2πr) animating stroke-dashoffset smoothly alongside a tabular-nums center percentage readout.',
+  },
+  {
+    num: '102', id: 'wave-bars-loader', group: 'transition', tag: 'LDR', name: 'Wave Bars Loader',
+    desc: 'Five rounded vertical bars rise and settle smoothly like a gentle sound wave passing left to right. Gives audio, AI generation, and sync states a rhythmic heartbeat.',
+    spec: 'Five 4px vertical rounded bars animating transform: scaleY(0.35→1→0.35) over 900ms ease-in-out infinite with 110ms stagger delays across siblings.',
+  },
+
+  // SVG & Path Drawing (+4 → 6)
+  {
+    num: '103', id: 'hamburger-to-x', group: 'transition', tag: 'SVG', name: 'Hamburger to X',
+    desc: 'Three tidy menu lines smoothly glide together and pivot into a clean close cross when tapped. Lets mobile nav buttons morph naturally instead of snapping abruptly.',
+    spec: 'Three crisp SVG <line> elements inside an accessible <button aria-expanded>; fade middle bar scaleX(0) while top/bottom bars translate to center and rotate ±45deg over 260ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '104', id: 'hand-drawn-circle', group: 'landing', tag: 'SVG', name: 'Hand-Drawn Circle',
+    desc: 'A warm coral marker loop sketches itself neatly around your standout word or plan, just like highlighting it on paper. Instant human charm for pricing and callouts.',
+    spec: 'Overlay SVG hand-drawn ellipse path around inline emphasis text; animate stroke-dashoffset from total path length to 0 over 700ms ease-out on click or viewport intersection.',
+  },
+  {
+    num: '105', id: 'route-pin-draw', group: 'landing', tag: 'SVG', name: 'Route Pin Draw',
+    desc: 'A dotted travel path winds smoothly across the card from point A to B and drops the destination pin in with a soft spring. Ideal for delivery, travel, and mapping stories.',
+    spec: 'Curved SVG route <path> drawing via stroke-dashoffset (680ms ease-out), followed by a staggered destination pin drop (translateY -10px→0, scale 0.6→1.1→1) once the line reaches the endpoint.',
+  },
+  {
+    num: '106', id: 'logo-signature-draw', group: 'landing', tag: 'SVG', name: 'Logo Signature Draw',
+    desc: 'Clean geometric strokes sketch your emblem onto the canvas in a single smooth motion, like signing the bottom of a card. A memorable touch for brand intros and footers.',
+    spec: 'Minimal inline SVG monoline logo paths with pathLength="1" animating stroke-dashoffset 1→0 sequentially with subtle stagger (120ms) over 750ms ease-out.',
+  },
+
+  // 3D & Perspective (+5 → 6)
+  {
+    num: '107', id: 'flip-card-3d', group: 'landing', tag: '3D', name: '3D Info Flip Card',
+    desc: 'Click the card to spin it smoothly around like a printed postcard, revealing tidy details on the reverse side. Saves screen space while making exploration tactile.',
+    spec: 'Perspective container (700px) wrapping preserve-3d card with two backface-visibility:hidden faces; toggle rotateY(180deg) over 540ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '108', id: 'isometric-layer-lift', group: 'landing', tag: '3D', name: 'Isometric Layer Lift',
+    desc: 'Three stacked blueprint layers tilt back and fan apart upward like an architectural diagram so you can inspect every tier at once. Ideal for explaining product stacks.',
+    spec: 'Tilted isometric group (rotateX 55deg rotateZ -35deg, transform-style: preserve-3d); on hover/click separate layers along translateZ(0px, 18px, 36px) with soft elevation shadows.',
+  },
+  {
+    num: '109', id: 'rotating-3d-cube', group: 'landing', tag: '3D', name: 'Rotating 3D Cube',
+    desc: 'A crisp miniature cube tumbles steadily through real 3D depth with distinct colored faces. Click any time to pause or spin it faster — zero heavy graphics needed.',
+    spec: 'Six square faces positioned with rotateX/rotateY + translateZ(half-size) inside transform-style: preserve-3d rotating smoothly via GPU transform keyframes; pause on hover/click and reduced motion.',
+  },
+  {
+    num: '110', id: 'coverflow-tilt-strip', group: 'landing', tag: '3D', name: 'Coverflow Tilt Strip',
+    desc: 'Side cards angle gracefully inward toward the featured card right in the middle. Tap either neighbor to swing it smoothly upright into the spotlight.',
+    spec: 'Three-card perspective strip: active card faces forward at rotateY(0) scale(1); left/right cards angle rotateY(±32deg) translateZ(-28px) scale(0.84) with smooth cubic-bezier easing.',
+  },
+  {
+    num: '111', id: 'perspective-door-open', group: 'landing', tag: '3D', name: 'Perspective Door Open',
+    desc: 'The front cover swings cleanly open along its left hinge like a pocket notebook, peeking at a bright surprise waiting inside. Fun for reveals, menus, and welcome cards.',
+    spec: 'Hinged cover layer with transform-origin: left center inside perspective(600px); toggle rotateY(-122deg) over 520ms cubic-bezier(0.22,1,0.36,1) revealing the crisp interior panel.',
+  },
+
+  // Ambient & Background FX (+3 → 6)
+  {
+    num: '112', id: 'border-beam-orbit', group: 'landing', tag: 'FX', name: 'Border Beam Orbit',
+    desc: 'A single bright streak of coral light glides quietly all the way around a dark card’s edge. Catches the eye with calm precision instead of flashing the whole box.',
+    spec: 'Animated CSS @property angle driving a masked conic-gradient border beam (transparent 72%, #ef4423 90%, #fff 96%, transparent 100%) rotating linearly over 3.2s infinite.',
+  },
+  {
+    num: '113', id: 'gradient-mesh-drift', group: 'landing', tag: 'FX', name: 'Gradient Mesh Drift',
+    desc: 'Warm sunlit patches of cream, apricot, blue, and coral blend gently across the card like watercolor drying slowly on paper. Gives light themes gentle atmosphere.',
+    spec: 'Multiple overlapping radial-gradient layers animating subtle background-position/transform offsets over 9–12s ease-in-out infinite alternate behind high-contrast dark foreground type.',
+  },
+  {
+    num: '114', id: 'floating-particles', group: 'landing', tag: 'FX', name: 'Floating Particles',
+    desc: 'Tiny glowing specks drift lazily upward at varied speeds inside a deep charcoal frame, like warm dust motes in evening light. Quiet mood setter for dark banners.',
+    spec: '10–14 lightweight absolutely positioned CSS dots animating translateY(20px→-90px) + opacity fade-in/out with staggered durations (3.5s–6.5s) and zero canvas overhead.',
+  },
+
+  // Charts & Data Viz (+6 → 6)
+  {
+    num: '115', id: 'bar-chart-grow', group: 'landing', tag: 'DATA', name: 'Bar Chart Grow',
+    desc: 'Five clean vertical bars spring upward from the baseline one after another, and gently highlight the column you point at. Makes weekly stats feel brisk and readable.',
+    spec: 'Flex baseline bars animating transform: scaleY(0→var(--h)) from transform-origin: bottom with 60ms stagger over 480ms cubic-bezier(0.22,1,0.36,1). Zero height animation layout thrashing.',
+  },
+  {
+    num: '116', id: 'donut-ring-sweep', group: 'landing', tag: 'DATA', name: 'Donut Ring Sweep',
+    desc: 'Colored slices sweep gracefully around the circle to add up to your total right inside. A clean, scannable way to share breakdowns at a glance.',
+    spec: 'Stacked SVG <circle> arcs with pathLength="100" using stroke-dasharray/stroke-dashoffset animated sequentially around a centered tabular-nums KPI label.',
+  },
+  {
+    num: '117', id: 'sparkline-draw', group: 'landing', tag: 'DATA', name: 'Sparkline Draw',
+    desc: 'A crisp trend line sketches itself smoothly from left to right and pops a glowing coral dot onto today’s value. Lets dashboards tell a story in half a second.',
+    spec: 'Inline SVG polyline with stroke-dashoffset draw (650ms ease-out), soft translucent area fade-in, and delayed endpoint dot scale(0→1.25→1) spring pop.',
+  },
+  {
+    num: '118', id: 'kpi-delta-tick', group: 'landing', tag: 'DATA', name: 'KPI Delta Tick',
+    desc: 'Tap to switch periods and the headline metric rolls smoothly to its new figure while the growth pill hops gently in fresh color. Keeps dashboards feeling alive and clear.',
+    spec: 'Compact metric readout with vertical micro-slide opacity swap and tabular-nums alignment paired with a pill badge shifting color and subtle bounce on state change.',
+  },
+  {
+    num: '119', id: 'progress-meter-gauge', group: 'landing', tag: 'DATA', name: 'Progress Meter Gauge',
+    desc: 'A semicircular dial fills steadily with color while its crisp pointer needle sweeps to the score. Immediately recognizable for health checks, speeds, and goal meters.',
+    spec: '180° SVG arc animating stroke-dashoffset alongside a CSS-rotated needle pivoting from center bottom (-90deg→+90deg) over 620ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '120', id: 'heatmap-wave', group: 'landing', tag: 'DATA', name: 'Heatmap Wave',
+    desc: 'A tidy calendar of activity squares ripples alive in warm tones column by column, showing busy days darker at a glance. A crisp nod to commit logs and habit trackers.',
+    spec: 'CSS grid of 7×3 rounded cells transitioning opacity/scale in diagonal stagger (col*40ms + row*30ms) across 4 stepped warm accent luminance levels.',
+  },
+
+  // Forms & Inputs (+6 → 6)
+  {
+    num: '121', id: 'floating-label-input', group: 'transition', tag: 'FRM', name: 'Floating Label Input',
+    desc: 'Start typing and the field name glides neatly upward to sit on top as a tiny crisp label, so you never lose track of what the box is asking for.',
+    spec: 'Real <label> paired with <input placeholder=" ">; lift label via transform: translateY(-19px) scale(0.78) on :focus or :not(:placeholder-shown) with crisp coral focus border.',
+  },
+  {
+    num: '122', id: 'password-peek-toggle', group: 'transition', tag: 'FRM', name: 'Password Peek Toggle',
+    desc: 'Toggle between hidden dots and readable letters with a friendly blinking eye icon right inside the field. Saves people from retyping tricky passwords blindly.',
+    spec: 'Input type="password"/"text" paired with accessible aria-pressed icon button smoothly crossfading/scaling eye and slash stroke while preserving focus inside the field.',
+  },
+  {
+    num: '123', id: 'otp-code-advance', group: 'transition', tag: 'FRM', name: 'OTP Code Advance',
+    desc: 'Digits pop crisply into four neat squares one after another, gliding the coral focus highlight straight to the next box. Makes sign-in codes quick and satisfying.',
+    spec: 'Four single-char inputs with auto-advance on input and Backspace rewind; each populated box pops scale(0.85→1.06→1) and highlights the active slot with coral border ring.',
+  },
+  {
+    num: '124', id: 'tag-chip-pop', group: 'transition', tag: 'FRM', name: 'Tag Chip Pop',
+    desc: 'Tap “+ Add” to bounce a fresh rounded label right into the bar, and click its tiny × to shrink it neatly back out. Makes picking topics or recipients breezy.',
+    spec: 'Interactive tag list where new pills enter with scale(0.65→1.05→1) + opacity(0→1) over 220ms spring and exit smoothly via scale(0.7) + opacity(0) before DOM removal.',
+  },
+  {
+    num: '125', id: 'range-value-bubble', group: 'transition', tag: 'FRM', name: 'Range Value Bubble',
+    desc: 'Slide left or right and a neat floating number tag rides right above the knob, tilting softly with your move. Gives exact feedback without squeezing text beside the bar.',
+    spec: 'Accessible <input type="range"> with a live pill positioned via calc(percent%) riding above the thumb, revealing smoothly on hover/focus/drag with slight velocity lean.',
+  },
+  {
+    num: '126', id: 'validation-check', group: 'transition', tag: 'FRM', name: 'Validation Check',
+    desc: 'Switch between empty, mistake, and valid to feel how calmly the field shakes on a typo or turns fresh green with a checkmark once ready. Helpful without harsh red walls.',
+    spec: 'Compact email input supporting inline status icon swap + subtle horizontal shake on invalid submit (420ms) and crisp green checkmark pop on valid match via aria-live note.',
+  },
+
+  // Layout, Lists & Feedback (+6 → 6)
+  {
+    num: '127', id: 'smooth-accordion', group: 'transition', tag: 'LYT', name: 'Smooth Accordion',
+    desc: 'Click the question row and its answer glides gently open while the tiny plus turns cleanly into a close cross — with zero awkward height snapping.',
+    spec: 'Expandable panel animating CSS grid-template-rows from 0fr to 1fr (260ms cubic-bezier(0.22,1,0.36,1)) with inner overflow:hidden and + icon rotating 45deg on aria-expanded="true".',
+  },
+  {
+    num: '128', id: 'toast-slide-stack', group: 'transition', tag: 'LYT', name: 'Toast Slide Stack',
+    desc: 'Tap to pop crisp pill confirmations up from the bottom edge, gently tucking older messages upward. Clear feedback that never gets in your way.',
+    spec: 'Fixed/contained aria-live="polite" stack where new toasts slide translateY(18px→0) scale(0.95→1) + opacity(0→1) over 240ms ease-out and cap visible items smoothly at 2–3.',
+  },
+  {
+    num: '129', id: 'list-item-slide-in', group: 'transition', tag: 'LYT', name: 'List Item Slide-In',
+    desc: 'Feed rows float neatly upward into place one quick beat after another, turning a plain list load into a calm, readable cascade.',
+    spec: 'Stagger list rows from opacity:0, translateY(14px) to opacity:1, translateY(0) with 55ms delay per sibling over 320ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '130', id: 'grid-filter-reflow', group: 'transition', tag: 'LYT', name: 'Grid Filter Reflow',
+    desc: 'Pick a color tag and matching tiles smoothly step forward while the rest dim and shrink cleanly back. Makes small category filters feel playful and instantaneous.',
+    spec: 'Toggle category pills to transition matching grid items to scale(1) opacity(1) while filtered-out tiles smoothly recede to scale(0.76) opacity(0.18) with aria-pressed state.',
+  },
+  {
+    num: '131', id: 'swipe-to-dismiss', group: 'transition', tag: 'LYT', name: 'Swipe to Dismiss',
+    desc: 'Drag or tap the row to slide it sideways, uncover the coral delete strip underneath, and tuck the space neatly closed before resetting. Classic mobile inbox polish.',
+    spec: 'Horizontal pointer-drag/click row translating translateX(0→-74px→-105%) to expose an action strip behind, fading opacity and collapsing smoothly before clean restore.',
+  },
+  {
+    num: '132', id: 'notification-banner', group: 'transition', tag: 'LYT', name: 'Notification Banner',
+    desc: 'A tidy announcement bar drops smoothly down from the top edge of the mini page when triggered and slides neatly back up on dismiss. Polite, noticeable, and crisp.',
+    spec: 'Top announcement strip tucked at translateY(-105%) inside overflow:hidden frame; slide cleanly down to translateY(0) over 300ms cubic-bezier(0.22,1,0.36,1) with dismiss button.',
+  },
 ];
+
+export function buildSectionPrompt(section, items) {
+  return [
+    `Use these ${items.length} "${section.title}" animations (${section.tag}) as a reference.`,
+    section.intro,
+    'Pick ONLY the 1–3 patterns that fit this product.',
+    'Follow prefers-reduced-motion, animate transform/opacity/clip-path/stroke-dashoffset, and keep semantic accessible markup.',
+    '',
+    ...items.map((a) => `${a.num}. ${a.name} — ${a.spec}`),
+  ].join('\n');
+}
 
 export function buildAnimationPrompt(anim) {
   return [
@@ -431,10 +853,17 @@ export function buildAnimationPrompt(anim) {
 
 export function buildAllAnimationsPrompt() {
   return [
-    'Use this curated list of 74 website animations (buttons, UI transitions, landing page effects, and local project patterns) as a motion reference.',
-    'Pick ONLY the 2–5 animations that fit this product — never add all 74 at once.',
+    `Use this curated library of ${ANIMATIONS.length} website animations across ${SECTIONS.length} categories as a motion reference.`,
+    'Pick ONLY the 2–5 animations that fit this product — never add everything at once.',
     'Follow prefers-reduced-motion, animate transform/opacity/clip-path only, and verify at 320px–1440px.',
     '',
-    ...ANIMATIONS.map((a) => `${a.num}. ${a.name} — ${a.spec}`),
+    ...SECTIONS.flatMap((sec) => {
+      const items = ANIMATIONS.filter((a) => a.tag === sec.tag);
+      return [
+        `## ${sec.num}. ${sec.title} (${items.length})`,
+        ...items.map((a) => `${a.num}. ${a.name} — ${a.spec}`),
+        '',
+      ];
+    }),
   ].join('\n');
 }

@@ -1,16 +1,33 @@
-import { ANIMATIONS, SOURCE_REELS, buildAnimationPrompt, buildAllAnimationsPrompt } from './animations-data.js';
+import {
+  ANIMATIONS,
+  SECTIONS,
+  SOURCE_REELS,
+  buildAnimationPrompt,
+  buildSectionPrompt,
+  buildAllAnimationsPrompt,
+} from './animations-data.js';
 import { buildSpecimenControl } from './specimen.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePtr = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const state = {
-  group: 'all', // 'all' | 'button' | 'transition'
+  section: 'all', // 'all' | section.key
   query: '',
   autoWave: !reduced(),
 };
 
 let waveTimer = null;
 let liveCells = [];
+let revealObserver = null;
+
+function pulseEl(el, cls, ms = 540) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  clearTimeout(Number(el.dataset.pt || 0));
+  el.dataset.pt = String(setTimeout(() => el.classList.remove(cls), ms));
+}
 
 function showToast(msg) {
   const region = document.getElementById('toast-region');
@@ -55,108 +72,268 @@ async function copyText(text, btn, msg) {
   }
 }
 
-function renderGrid() {
-  const grid = document.getElementById('specimen-grid');
-  const countEl = document.getElementById('count-label');
+function sectionItems(sec) {
+  return ANIMATIONS.filter((a) => a.tag === sec.tag);
+}
+
+function renderFilterBar() {
+  const bar = document.getElementById('seg-bar');
+  bar.innerHTML = '';
+
+  const makeBtn = (key, label, count) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'seg-btn';
+    b.dataset.section = key;
+    b.setAttribute('aria-pressed', String(state.section === key));
+    b.innerHTML = `<span>${label}</span><span class="seg-count">${count}</span>`;
+    b.addEventListener('click', () => {
+      state.section = key;
+      bar.querySelectorAll('.seg-btn').forEach((x) => {
+        const active = x.dataset.section === key;
+        x.setAttribute('aria-pressed', String(active));
+        if (active && !reduced()) pulseEl(x, 'is-pop', 320);
+      });
+      renderSections();
+    });
+    return b;
+  };
+
+  bar.append(makeBtn('all', 'All', ANIMATIONS.length));
+  SECTIONS.forEach((sec) => {
+    bar.append(makeBtn(sec.key, sec.shortTitle, sectionItems(sec).length));
+  });
+}
+
+function renderDirectory() {
+  const grid = document.getElementById('dir-grid');
+  grid.innerHTML = '';
+
+  SECTIONS.forEach((sec) => {
+    const count = sectionItems(sec).length;
+    const link = document.createElement('a');
+    link.href = `#sec-${sec.key}`;
+    link.className = 'dir-link';
+    link.innerHTML = `
+      <div class="dir-link-top">
+        <span class="dir-num">${sec.num}</span>
+        <span class="cell-tag" data-tag="${sec.tag}">${count}</span>
+      </div>
+      <div class="dir-name">
+        <span>${sec.shortTitle}</span>
+        <span class="dir-arr" aria-hidden="true">→</span>
+      </div>`;
+    // #71 Spotlight Card fine-pointer glow
+    link.addEventListener('pointermove', (e) => {
+      if (!finePtr() || reduced()) return;
+      const r = link.getBoundingClientRect();
+      link.style.setProperty('--sx', `${e.clientX - r.left}px`);
+      link.style.setProperty('--sy', `${e.clientY - r.top}px`);
+    });
+    grid.append(link);
+  });
+}
+
+function observeReveals(nodes) {
+  if (revealObserver) revealObserver.disconnect();
+  if (reduced() || !('IntersectionObserver' in window)) {
+    nodes.forEach((n) => n.classList.add('is-in'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: '80px 0px -20px 0px', threshold: 0.01 }
+  );
+  nodes.forEach((n, idx) => {
+    if (idx < 1) n.classList.add('is-in');
+    else revealObserver.observe(n);
+  });
+}
+
+function renderSections() {
+  const root = document.getElementById('sections-root');
+  const dirCard = document.getElementById('dir-card');
+  const totalMeta = document.getElementById('total-meta');
   const q = state.query.trim().toLowerCase();
 
-  const items = ANIMATIONS.filter((a) => {
-    if (state.group !== 'all' && a.group !== state.group) return false;
-    if (!q) return true;
-    return `${a.num} ${a.name} ${a.tag || ''} ${a.desc || ''} ${a.spec} ${a.quote || ''}`.toLowerCase().includes(q);
-  });
-
-  countEl.textContent = `${items.length} ${items.length === 1 ? 'animation' : 'animations'}`;
-  grid.innerHTML = '';
+  dirCard.hidden = state.section !== 'all' || Boolean(q);
+  root.innerHTML = '';
   liveCells = [];
 
-  if (!items.length) {
+  const matchedSections = SECTIONS.map((sec) => {
+    if (state.section !== 'all' && sec.key !== state.section) return null;
+    const allInSec = sectionItems(sec);
+    const items = q
+      ? allInSec.filter((a) =>
+          `${a.num} ${a.name} ${a.tag} ${sec.title} ${sec.shortTitle} ${a.desc || ''} ${a.spec} ${a.quote || ''}`
+            .toLowerCase()
+            .includes(q)
+        )
+      : allInSec;
+    return items.length ? { sec, items, total: allInSec.length } : null;
+  }).filter(Boolean);
+
+  const totalShown = matchedSections.reduce((sum, s) => sum + s.items.length, 0);
+  totalMeta.textContent = `${totalShown} ${totalShown === 1 ? 'animation' : 'animations'} · ${matchedSections.length} ${matchedSections.length === 1 ? 'section' : 'sections'}`;
+
+  if (!matchedSections.length) {
     const empty = document.createElement('div');
-    empty.className = 'empty-state';
-    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all 74</button>`;
+    empty.className = 'empty-card';
+    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all ${ANIMATIONS.length}</button>`;
     empty.querySelector('#reset-btn').addEventListener('click', () => {
-      state.group = 'all'; state.query = '';
+      state.section = 'all';
+      state.query = '';
       document.getElementById('anim-search').value = '';
       document.getElementById('search-clear').hidden = true;
-      document.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === 'all')));
-      renderGrid();
+      document.querySelectorAll('.seg-btn').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.section === 'all'))
+      );
+      renderSections();
     });
-    grid.append(empty);
+    root.append(empty);
     return;
   }
 
   const frag = document.createDocumentFragment();
-  items.forEach((anim) => {
-    const cell = document.createElement('article');
-    cell.className = 'spec-cell';
-    cell.dataset.id = anim.id;
+  const revealedNodes = [];
 
-    const top = document.createElement('div');
-    top.className = 'cell-top';
-    const num = document.createElement('span');
-    num.className = 'cell-num';
-    num.textContent = anim.num;
+  matchedSections.forEach(({ sec, items, total }) => {
+    const sheet = document.createElement('section');
+    sheet.className = 'poster-sheet is-reveal';
+    sheet.id = `sec-${sec.key}`;
+    sheet.setAttribute('aria-label', `${sec.title} animations`);
 
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'cell-copy';
-    copyBtn.textContent = 'Copy';
-    copyBtn.setAttribute('aria-label', `Copy prompt for ${anim.name}`);
-    copyBtn.addEventListener('click', () => copyText(buildAnimationPrompt(anim), copyBtn, `Copied “${anim.name}” prompt`));
-    top.append(num, copyBtn);
+    const head = document.createElement('div');
+    head.className = 'poster-head';
 
-    const stage = document.createElement('div');
-    stage.className = 'cell-stage';
-    const { element, triggerDemo } = buildSpecimenControl(anim);
-    stage.append(element);
+    const left = document.createElement('div');
+    left.className = 'sec-head-left';
+    left.innerHTML = `
+      <div class="sec-kicker">
+        <span class="sec-num">${sec.num}</span>
+        <span class="cell-tag" data-tag="${sec.tag}">${sec.tag}</span>
+      </div>
+      <h2 class="poster-title">${sec.title}</h2>
+      <p class="poster-sub">${sec.subtitle}</p>
+      <p class="sec-intro">${sec.intro}</p>`;
 
-    const foot = document.createElement('div');
-    foot.className = 'cell-meta';
-    const footRow = document.createElement('div');
-    footRow.className = 'cell-foot';
-    const name = document.createElement('span');
-    name.className = 'cell-name';
-    name.textContent = anim.name;
-    const tag = document.createElement('span');
-    tag.className = 'cell-tag';
-    const tagText = anim.tag || (anim.group === 'transition' ? 'UI' : 'BTN');
-    tag.textContent = tagText;
-    tag.dataset.tag = tagText;
-    footRow.append(name, tag);
+    const meta = document.createElement('div');
+    meta.className = 'poster-meta';
+    const countText = q ? `${items.length} of ${total}` : `${items.length} ${items.length === 1 ? 'animation' : 'animations'}`;
+    meta.innerHTML = `<div><div>${countText}</div><div>1-click prompt copy</div></div><span class="poster-coral-dot" aria-hidden="true"></span>`;
+    head.append(left, meta);
 
-    const desc = document.createElement('p');
-    desc.className = 'cell-desc';
-    desc.textContent = anim.desc;
+    const grid = document.createElement('div');
+    grid.className = 'specimen-grid';
 
-    foot.append(footRow, desc);
-    cell.append(top, stage, foot);
-    frag.append(cell);
-    liveCells.push({ cell, triggerDemo });
+    items.forEach((anim) => {
+      const cell = document.createElement('article');
+      cell.className = 'spec-cell';
+      cell.dataset.id = anim.id;
+
+      const top = document.createElement('div');
+      top.className = 'cell-top';
+      const num = document.createElement('span');
+      num.className = 'cell-num';
+      num.textContent = anim.num;
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'cell-copy';
+      copyBtn.textContent = 'Copy';
+      copyBtn.setAttribute('aria-label', `Copy prompt for ${anim.name}`);
+      copyBtn.addEventListener('click', () =>
+        copyText(buildAnimationPrompt(anim), copyBtn, `Copied “${anim.name}” prompt`)
+      );
+      top.append(num, copyBtn);
+
+      const stage = document.createElement('div');
+      stage.className = 'cell-stage';
+      const { element, triggerDemo } = buildSpecimenControl(anim);
+      stage.append(element);
+
+      const foot = document.createElement('div');
+      foot.className = 'cell-meta';
+      const footRow = document.createElement('div');
+      footRow.className = 'cell-foot';
+      const name = document.createElement('span');
+      name.className = 'cell-name';
+      name.textContent = anim.name;
+      const tag = document.createElement('span');
+      tag.className = 'cell-tag';
+      tag.textContent = anim.tag;
+      tag.dataset.tag = anim.tag;
+      footRow.append(name, tag);
+
+      const desc = document.createElement('p');
+      desc.className = 'cell-desc';
+      desc.textContent = anim.desc;
+
+      foot.append(footRow, desc);
+      cell.append(top, stage, foot);
+      grid.append(cell);
+
+      // Register cell for Auto Wave only when it has a non-empty trigger handler
+      const isNoop = triggerDemo.toString().replace(/\s+/g, '') === '()=>{}';
+      if (!isNoop) liveCells.push({ cell, triggerDemo });
+    });
+
+    const pfoot = document.createElement('div');
+    pfoot.className = 'poster-foot';
+    const note = document.createElement('span');
+    note.textContent = `${sec.title}: hover, click, drag, or copy any prompt.`;
+
+    const actions = document.createElement('div');
+    actions.className = 'sec-foot-actions';
+
+    const secCopy = document.createElement('button');
+    secCopy.type = 'button';
+    secCopy.className = 'sec-copy-btn';
+    secCopy.textContent = `Copy ${items.length} prompts`;
+    secCopy.addEventListener('click', () =>
+      copyText(buildSectionPrompt(sec, items), secCopy, `Copied ${items.length} ${sec.shortTitle} prompts`)
+    );
+
+    const topLink = document.createElement('a');
+    topLink.href = '#top';
+    topLink.className = 'top-roll';
+    topLink.innerHTML = '<span aria-hidden="true">↑</span><span class="top-roll-win"><span>Top</span><span>Top</span></span>';
+
+    actions.append(secCopy, topLink);
+    pfoot.append(note, actions);
+
+    sheet.append(head, grid, pfoot);
+    frag.append(sheet);
+    revealedNodes.push(sheet);
   });
 
-  grid.append(frag);
+  root.append(frag);
+  observeReveals(revealedNodes);
 }
 
-// Asynchronous wave playback mimicking the live Instagram reel poster
+// Asynchronous wave playback across visible interactive cells
 function startAutoWave() {
   stopAutoWave();
   if (!state.autoWave || reduced()) return;
   waveTimer = setInterval(() => {
     if (!liveCells.length || document.hidden) return;
-    // Trigger 2 visible cells at random so the specimen feels alive without chaos
     const visible = liveCells.filter(({ cell }) => {
       const r = cell.getBoundingClientRect();
-      return r.bottom > 0 && r.top < window.innerHeight;
+      return r.bottom > 40 && r.top < window.innerHeight - 20;
     });
     const pool = visible.length ? visible : liveCells.slice(0, 6);
     for (let i = 0; i < Math.min(2, pool.length); i++) {
       const pick = pool[Math.floor(Math.random() * pool.length)];
       if (pick.cell.matches(':hover')) continue;
-      pick.cell.classList.remove('is-demo');
-      void pick.cell.offsetWidth;
-      pick.cell.classList.add('is-demo');
+      pulseEl(pick.cell, 'is-demo', 900);
       pick.triggerDemo();
-      setTimeout(() => pick.cell.classList.remove('is-demo'), 900);
     }
   }, 1150);
 }
@@ -165,12 +342,52 @@ function stopAutoWave() {
   if (waveTimer) { clearInterval(waveTimer); waveTimer = null; }
 }
 
+function wireChromeEffects() {
+  // #52 Scroll Progress Bar + floating Back-to-Top pill
+  const bar = document.getElementById('scroll-progress-bar');
+  const fab = document.getElementById('fab-top');
+  let ticking = false;
+  const syncScroll = () => {
+    ticking = false;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const prog = Math.min(1, Math.max(0, window.scrollY / max));
+    bar.style.setProperty('--page-prog', prog.toFixed(4));
+    fab.classList.toggle('is-show', window.scrollY > 420);
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(syncScroll);
+    }
+  }, { passive: true });
+  syncScroll();
+
+  // #04 Magnetic Brand Mark
+  const mark = document.getElementById('brand-mark');
+  if (mark) {
+    const brand = mark.parentElement;
+    brand.addEventListener('pointermove', (e) => {
+      if (!finePtr() || reduced()) return;
+      const r = mark.getBoundingClientRect();
+      const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.28));
+      const dy = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height / 2)) * 0.28));
+      mark.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    brand.addEventListener('pointerleave', () => { mark.style.transform = ''; });
+  }
+}
+
 function init() {
-  renderGrid();
+  renderFilterBar();
+  renderDirectory();
+  renderSections();
+  wireChromeEffects();
 
   // Credits line
   const credits = document.getElementById('credits-line');
-  credits.innerHTML = SOURCE_REELS.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.creator}</a>`).join(' · ') + ` · © ${new Date().getFullYear()} UI Craft`;
+  credits.innerHTML =
+    SOURCE_REELS.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.creator}</a>`).join(' · ') +
+    ` · © ${new Date().getFullYear()} UI IMPRO`;
 
   // Search
   const inp = document.getElementById('anim-search');
@@ -179,33 +396,35 @@ function init() {
   inp.addEventListener('input', () => {
     clr.hidden = !inp.value;
     clearTimeout(t);
-    t = setTimeout(() => { state.query = inp.value; renderGrid(); }, 100);
+    t = setTimeout(() => { state.query = inp.value; renderSections(); }, 100);
   });
-  clr.addEventListener('click', () => { inp.value = ''; clr.hidden = true; state.query = ''; renderGrid(); inp.focus(); });
-
-  // Group filter
-  document.querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.group = btn.dataset.group;
-      document.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      renderGrid();
-    });
+  clr.addEventListener('click', () => {
+    inp.value = '';
+    clr.hidden = true;
+    state.query = '';
+    renderSections();
+    inp.focus();
   });
 
-  // Auto wave toggle
+  // Auto wave toggle (left toolbar button) with #03 Jelly effect
   const waveBtn = document.getElementById('wave-toggle');
   const waveLbl = document.getElementById('wave-label');
   const syncWave = () => {
     waveBtn.setAttribute('aria-pressed', String(state.autoWave));
     waveLbl.textContent = `Auto wave: ${state.autoWave ? 'ON' : 'OFF'}`;
-    if (state.autoWave) startAutoWave(); else stopAutoWave();
+    if (state.autoWave) startAutoWave();
+    else stopAutoWave();
   };
-  waveBtn.addEventListener('click', () => { state.autoWave = !state.autoWave; syncWave(); });
+  waveBtn.addEventListener('click', () => {
+    state.autoWave = !state.autoWave;
+    syncWave();
+    if (!reduced()) pulseEl(waveBtn, 'is-jelly', 540);
+  });
   syncWave();
 
   // Copy all prompts
   document.getElementById('copy-all-btn').addEventListener('click', (e) => {
-    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all 74 animation prompts');
+    copyText(buildAllAnimationsPrompt(), e.currentTarget, `Copied all ${ANIMATIONS.length} animation prompts`);
   });
 }
 

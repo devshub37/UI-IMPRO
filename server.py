@@ -1,4 +1,4 @@
-"""Local HTTP server that serves UI Craft Prompt Pack with a real HTTP 404 page."""
+"""Local HTTP server that serves UI IMPRO with a real HTTP 404 page."""
 import http.server
 import os
 import socketserver
@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 4173
 
 
-class CraftHandler(http.server.SimpleHTTPRequestHandler):
+class ImproHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
@@ -34,6 +34,6 @@ class CraftHandler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", PORT), CraftHandler) as httpd:
-        print(f"Serving UI Craft Prompt Pack at http://127.0.0.1:{PORT}")
+    with socketserver.TCPServer(("127.0.0.1", PORT), ImproHandler) as httpd:
+        print(f"Serving UI IMPRO at http://127.0.0.1:{PORT}")
         httpd.serve_forever()

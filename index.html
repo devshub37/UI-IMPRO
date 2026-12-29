@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>74 Website Animations — Live Interactive Demos &amp; Copyable Prompts</title>
-  <meta name="description" content="74 interactive button, UI transition, and landing-page animations with plain-language descriptions, live demos, and one-click copyable prompts.">
-  <meta property="og:title" content="74 Website Animations — Live Specimen &amp; Prompts">
-  <meta property="og:description" content="Test 36 button micro-interactions, 11 UI transitions, and 27 landing-page effects live, with descriptions and copyable prompts.">
+  <title>UI IMPRO — 132 Website Animations, Live Demos &amp; Prompts</title>
+  <meta name="description" content="UI IMPRO: 132 interactive website animations organized across 14 categories — buttons, UI controls, text, scroll, transitions, cursor, media, loaders, SVG, 3D, ambient FX, charts, forms, and layout.">
+  <meta property="og:title" content="UI IMPRO — 132 Website Animations, Live Specimen &amp; Prompts">
+  <meta property="og:description" content="Explore 14 sections covering every type of website animation — live interactive demos, plain-language notes, and one-click copyable prompts.">
   <meta property="og:image" content="/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f5f1ea">
@@ -20,80 +20,80 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/specimen.css?v=10">
+  <link rel="stylesheet" href="/css/specimen.css?v=15">
+  <link rel="stylesheet" href="/css/specimen-extra.css?v=15">
 </head>
 <body id="top">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" aria-label="UI Craft — home">
-        <span class="brand-mark" aria-hidden="true">UC</span>
-        <span>UI Craft</span>
+      <a href="#top" class="brand" aria-label="UI IMPRO — home">
+        <span class="brand-mark" id="brand-mark" aria-hidden="true">UI</span>
+        <span>UI IMPRO</span>
       </a>
       <button type="button" class="header-cta" id="copy-all-btn">Copy all prompts</button>
     </div>
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap">
-        <h1>74 Website Animations.</h1>
-        <p>Buttons, UI transitions, and landing-page effects — try any demo live, read how it works, and copy its prompt in one click.</p>
+        <h1>
+          <span class="hero-mask"><span class="hero-reveal">132 Website Animations.</span></span>
+        </h1>
+        <p class="hero-sub">Every type of web motion organized into 14 sections — try any demo live, read how it works, and copy its prompt in one click.</p>
+        <a href="#browse" class="hero-cue">
+          <span>Explore 14 sections</span>
+          <span class="hero-cue-arr" aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
 
-    <div class="wrap">
+    <div class="wrap" id="browse" style="scroll-margin-top:68px;">
       <div class="toolbar">
+        <button type="button" class="wave-btn" id="wave-toggle" aria-pressed="true">
+          <span class="wave-dot" aria-hidden="true"></span>
+          <span id="wave-label">Auto wave: ON</span>
+        </button>
+
         <div class="search-wrap">
           <label for="anim-search" class="sr-only">Search animations</label>
           <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
           </svg>
-          <input id="anim-search" class="search-input" type="search" autocomplete="off" placeholder="Search animations (ripple, liquid, tilt, confetti)…">
+          <input id="anim-search" class="search-input" type="search" autocomplete="off" placeholder="Search 132 animations (jelly, chart, otp, 3d, drawer)…">
           <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
         </div>
 
-        <div class="toolbar-right">
-          <div class="seg" role="group" aria-label="Filter animations">
-            <button type="button" class="seg-btn" data-group="all" aria-pressed="true">All (74)</button>
-            <button type="button" class="seg-btn" data-group="button" aria-pressed="false">Buttons (36)</button>
-            <button type="button" class="seg-btn" data-group="transition" aria-pressed="false">UI (11)</button>
-            <button type="button" class="seg-btn" data-group="landing" aria-pressed="false">Landing &amp; FX (27)</button>
-          </div>
-          <button type="button" class="wave-btn" id="wave-toggle" aria-pressed="true">
-            <span class="wave-dot" aria-hidden="true"></span>
-            <span id="wave-label">Auto wave: ON</span>
-          </button>
-        </div>
+        <div class="toolbar-meta" id="total-meta">132 animations · 14 sections</div>
       </div>
 
-      <!-- Specimen Poster Grid (modeled directly on @builtbyzeroth / @AWEG_IO reel) -->
-      <section class="poster-sheet" aria-label="Interactive animation specimen">
-        <div class="poster-head">
-          <div>
-            <h2 class="poster-title" id="poster-title">74 Ways to Animate Your UI</h2>
-            <p class="poster-sub">BUTTONS · TRANSITIONS · LANDING PAGE &amp; SCROLL FX</p>
-          </div>
-          <div class="poster-meta">
-            <div>
-              <div id="count-label">74 animations</div>
-              <div>1-click prompt copy</div>
-            </div>
-            <span class="poster-coral-dot" aria-hidden="true"></span>
-          </div>
-        </div>
+      <div class="seg-bar" id="seg-bar" role="group" aria-label="Filter animations by type"></div>
 
-        <div class="specimen-grid" id="specimen-grid"></div>
-
-        <div class="poster-foot">
-          <span>Every cell: live animation, real interaction, copyable prompt.</span>
-          <span id="credits-line"></span>
+      <nav class="dir-card" id="dir-card" aria-label="Jump to animation section">
+        <div class="dir-head">
+          <h2 class="dir-title">Browse by animation type</h2>
+          <span class="dir-sub">Click any card to jump straight to that section</span>
         </div>
-      </section>
+        <div class="dir-grid" id="dir-grid"></div>
+      </nav>
+
+      <div class="sections-root" id="sections-root"></div>
+
+      <footer class="site-credits">
+        <span>Every cell: live animation, real interaction, copyable prompt.</span>
+        <span id="credits-line"></span>
+      </footer>
     </div>
   </main>
 
+  <a href="#top" class="fab-top" id="fab-top" aria-label="Back to top">
+    <span class="fab-arr" aria-hidden="true">↑</span>
+    <span>Top</span>
+  </a>
+
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=10"></script>
+  <script type="module" src="/js/app.js?v=15"></script>
 </body>
 </html>
