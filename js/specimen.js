@@ -799,6 +799,325 @@ export function buildSpecimenControl(anim) {
       };
       break;
     }
+
+    // ── 15 LANDING PAGE, TRANSITION, SCROLL, TEXT & FX (landing.love) ──────
+    case 'curtain-wipe': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="lp-page lp-page--a"><span class="lp-mini-lbl">Page 01</span><span>Click to wipe</span></div><div class="cw-curtain"></div>';
+      const pg = f.querySelector('.lp-page');
+      const lbl = f.querySelector('.lp-mini-lbl');
+      let onB = false, busy = false;
+      const run = () => {
+        if (busy) return; busy = true;
+        f.classList.add('is-wiping');
+        setTimeout(() => {
+          onB = !onB;
+          pg.className = `lp-page ${onB ? 'lp-page--b' : 'lp-page--a'}`;
+          lbl.textContent = onB ? 'Page 02' : 'Page 01';
+        }, 320);
+        setTimeout(() => { f.classList.remove('is-wiping'); busy = false; }, 720);
+      };
+      f.addEventListener('click', run);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); } });
+      wrap.append(f);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'iris-reveal': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="lp-page lp-page--a"><span class="lp-mini-lbl">Origin</span><span>Click anywhere</span></div><div class="lp-page lp-page--b iris-top"><span class="lp-mini-lbl">Revealed</span><span>Circle iris</span></div>';
+      const toggle = (x = 50, y = 50) => {
+        f.style.setProperty('--ix', `${x}%`);
+        f.style.setProperty('--iy', `${y}%`);
+        f.classList.toggle('is-open');
+      };
+      f.addEventListener('click', (e) => {
+        const r = f.getBoundingClientRect();
+        toggle(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
+      });
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      wrap.append(f);
+      triggerDemo = () => { toggle(28, 35); setTimeout(() => toggle(72, 68), 900); };
+      break;
+    }
+
+    case 'panel-slide-up': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="lp-page lp-page--a ps-a"><span class="lp-mini-lbl">Home</span><span>Click to open</span></div><div class="lp-page ps-b"><span class="lp-mini-lbl">Case 02</span><span>Click to close</span></div>';
+      f.addEventListener('click', () => f.classList.toggle('is-open'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-open'); } });
+      wrap.append(f);
+      triggerDemo = () => { f.classList.add('is-open'); setTimeout(() => f.classList.remove('is-open'), 950); };
+      break;
+    }
+
+    case 'split-text-reveal': {
+      const box = document.createElement('div');
+      box.className = 'st-box';
+      box.setAttribute('role', 'button'); box.setAttribute('tabindex', '0');
+      box.innerHTML = `
+        <span class="st-mask"><span class="st-line" style="transition-delay:0ms">Ship</span></span>
+        <span class="st-mask"><span class="st-line accent" style="transition-delay:70ms">sharper</span></span>
+        <span class="st-mask"><span class="st-line" style="transition-delay:140ms">pages.</span></span>`;
+      const replay = () => {
+        box.classList.add('is-hidden');
+        setTimeout(() => box.classList.remove('is-hidden'), 240);
+      };
+      box.addEventListener('click', replay);
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(box);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'letter-scramble': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid scr-btn';
+      const FINAL = 'CRAFTED';
+      const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      b.textContent = FINAL;
+      b.setAttribute('aria-label', FINAL);
+      let iv = null;
+      const run = () => {
+        if (reduced()) return;
+        clearInterval(iv);
+        let iter = 0;
+        iv = setInterval(() => {
+          b.textContent = FINAL.split('').map((ch, i) => (i < iter ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)])).join('');
+          iter += 0.45;
+          if (iter >= FINAL.length + 1) { clearInterval(iv); b.textContent = FINAL; }
+        }, 34);
+      };
+      b.addEventListener('click', run);
+      b.addEventListener('pointerenter', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'statement-scrub': {
+      const box = document.createElement('div');
+      box.className = 'sc-wrap';
+      const words = ['Scroll', 'lights', 'every', 'word', 'cleanly.'];
+      const sid = uid('sc');
+      box.innerHTML = `<div class="sc-text">${words.map((w, i) => `<span class="${i === 3 ? 'is-coral' : ''}">${w}</span>`).join(' ')}</div><label for="${sid}" class="sr-only">Scrub highlight</label><input id="${sid}" class="sc-range" type="range" min="0" max="5" value="3">`;
+      const spans = [...box.querySelectorAll('.sc-text span')];
+      const inp = box.querySelector('input');
+      const paint = (v) => spans.forEach((s, i) => s.classList.toggle('is-lit', i < v));
+      paint(3);
+      inp.addEventListener('input', () => paint(Number(inp.value)));
+      wrap.append(box);
+      triggerDemo = () => {
+        let v = 0;
+        const iv = setInterval(() => { v++; inp.value = String(v); paint(v); if (v >= 5) clearInterval(iv); }, 130);
+      };
+      break;
+    }
+
+    case 'preloader-counter': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame is-loaded';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="lp-page lp-page--a"><span class="lp-mini-lbl">Loaded ✓</span><span>Click to replay</span></div><div class="pl-over"><span class="pl-num">0%</span><div class="pl-bar-track"><div class="pl-bar-fill"></div></div></div>';
+      const num = f.querySelector('.pl-num');
+      let busy = false;
+      const run = () => {
+        if (busy) return; busy = true;
+        f.classList.remove('is-loaded');
+        let p = 0;
+        const iv = setInterval(() => {
+          p = Math.min(100, p + 10);
+          num.textContent = `${p}%`;
+          f.style.setProperty('--lp', (p / 100).toFixed(2));
+          if (p >= 100) {
+            clearInterval(iv);
+            setTimeout(() => { f.classList.add('is-loaded'); busy = false; }, 160);
+          }
+        }, 55);
+      };
+      f.addEventListener('click', run);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); } });
+      wrap.append(f);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'marquee-ticker': {
+      wrap.innerHTML = '<div class="mq-frame"><div class="mq-track"><span>Motion</span><i>•</i><span>Craft</span><i>•</i><span>Simple</span><i>•</i><span>Motion</span><i>•</i><span>Craft</span><i>•</i><span>Simple</span><i>•</i></div></div>';
+      break;
+    }
+
+    case 'scroll-progress': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame';
+      f.innerHTML = '<div class="sp-bar"></div><div class="sp-scroll"><div class="sp-block"></div><div class="sp-block"></div><div class="sp-block"></div><div class="sp-block"></div><div class="sp-block"></div><div class="sp-block"></div></div>';
+      const sc = f.querySelector('.sp-scroll');
+      const sync = () => {
+        const max = Math.max(1, sc.scrollHeight - sc.clientHeight);
+        f.style.setProperty('--sp', Math.max(0.08, sc.scrollTop / max).toFixed(2));
+      };
+      sc.addEventListener('scroll', sync, { passive: true });
+      wrap.append(f);
+      triggerDemo = () => {
+        sc.scrollTo({ top: sc.scrollTop > 40 ? 0 : sc.scrollHeight, behavior: 'smooth' });
+      };
+      break;
+    }
+
+    case 'parallax-depth': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame px-stage';
+      f.innerHTML = '<i class="px-layer px-l1"></i><i class="px-layer px-l2"></i><span class="px-l3">Depth</span>';
+      const l1 = f.querySelector('.px-l1'), l2 = f.querySelector('.px-l2'), l3 = f.querySelector('.px-l3');
+      const shift = (nx, ny) => {
+        l1.style.transform = `translate3d(${nx * 8}px, ${ny * 6}px, 0)`;
+        l2.style.transform = `translate3d(${nx * 18}px, ${ny * 12}px, 0)`;
+        l3.style.transform = `translate3d(${nx * 26}px, ${ny * 16}px, 0)`;
+      };
+      f.addEventListener('pointermove', (e) => {
+        if (!finePtr() || reduced()) return;
+        const r = f.getBoundingClientRect();
+        shift((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+      });
+      f.addEventListener('pointerleave', () => shift(0, 0));
+      wrap.append(f);
+      triggerDemo = () => { shift(0.35, -0.3); setTimeout(() => shift(-0.35, 0.25), 350); setTimeout(() => shift(0, 0), 700); };
+      break;
+    }
+
+    case 'card-expand': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame ce-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="ce-card"><span>Case 01</span><small>Click to collapse</small></div>';
+      f.addEventListener('click', () => f.classList.toggle('is-exp'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-exp'); } });
+      wrap.append(f);
+      triggerDemo = () => { f.classList.add('is-exp'); setTimeout(() => f.classList.remove('is-exp'), 950); };
+      break;
+    }
+
+    case 'hover-image-peek': {
+      const box = document.createElement('div');
+      box.className = 'hp-wrap';
+      const rows = [['01 Studio', '#ef4423'], ['02 Shop', '#2a67ee'], ['03 Film', '#141414']];
+      box.innerHTML = rows.map(([lbl, col], i) => `<button type="button" class="hp-row" data-col="${col}" data-lbl="${lbl.slice(3)}"><span>${lbl}</span><span>↗</span></button>`).join('') + '<div class="hp-peek">Studio</div>';
+      const peek = box.querySelector('.hp-peek');
+      const btns = [...box.querySelectorAll('.hp-row')];
+      const show = (b) => {
+        btns.forEach((x) => x.classList.toggle('is-active', x === b));
+        peek.style.background = b.dataset.col;
+        peek.textContent = b.dataset.lbl;
+        box.classList.add('is-peek');
+      };
+      btns.forEach((b) => {
+        b.addEventListener('pointerenter', () => show(b));
+        b.addEventListener('focus', () => show(b));
+      });
+      box.addEventListener('pointerleave', () => { box.classList.remove('is-peek'); btns.forEach((x) => x.classList.remove('is-active')); });
+      wrap.append(box);
+      let hi = 0;
+      triggerDemo = () => {
+        show(btns[hi]); hi = (hi + 1) % btns.length;
+        setTimeout(() => { box.classList.remove('is-peek'); btns.forEach((x) => x.classList.remove('is-active')); }, 900);
+      };
+      break;
+    }
+
+    case 'cursor-trail': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame';
+      const dots = Array.from({ length: 5 }, (_, i) => {
+        const d = document.createElement('i');
+        d.className = 'ct-dot';
+        const s = 1 - i * 0.16;
+        d.style.opacity = String(1 - i * 0.18);
+        d.style.width = d.style.height = `${11 * s}px`;
+        d.style.left = '98px'; d.style.top = '56px';
+        f.append(d);
+        return { el: d, x: 98, y: 56 };
+      });
+      const hint = document.createElement('span');
+      hint.style.cssText = 'font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);';
+      hint.textContent = 'Move cursor here';
+      f.append(hint);
+      let tx = 98, ty = 56, raf = null;
+      const step = () => {
+        let px = tx, py = ty;
+        dots.forEach((d) => {
+          d.x += (px - d.x) * 0.34;
+          d.y += (py - d.y) * 0.34;
+          d.el.style.left = `${d.x}px`;
+          d.el.style.top = `${d.y}px`;
+          px = d.x; py = d.y;
+        });
+        if (f.isConnected) raf = requestAnimationFrame(step);
+      };
+      f.addEventListener('pointermove', (e) => {
+        const r = f.getBoundingClientRect();
+        tx = e.clientX - r.left; ty = e.clientY - r.top;
+      });
+      requestAnimationFrame(step);
+      wrap.append(f);
+      triggerDemo = () => {
+        tx = 42; ty = 32;
+        setTimeout(() => { tx = 152; ty = 78; }, 320);
+        setTimeout(() => { tx = 98; ty = 56; }, 640);
+      };
+      break;
+    }
+
+    case 'blur-to-sharp': {
+      const f = document.createElement('div');
+      f.className = 'lp-frame';
+      f.setAttribute('role', 'button'); f.setAttribute('tabindex', '0');
+      f.innerHTML = '<div class="bs-tile"><span>Focus</span></div>';
+      const replay = () => { f.classList.add('is-blur'); setTimeout(() => f.classList.remove('is-blur'), 420); };
+      f.addEventListener('click', replay);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(f);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'stacked-deck': {
+      const dk = document.createElement('div');
+      dk.className = 'dk-wrap';
+      dk.setAttribute('role', 'button'); dk.setAttribute('tabindex', '0');
+      const data = [
+        ['01 Hero', '#fff', '#141414'],
+        ['02 Work', '#ef4423', '#fff'],
+        ['03 About', '#141414', '#fff'],
+      ];
+      const cards = data.map(([txt, bg, fg], i) => {
+        const c = document.createElement('div');
+        c.className = 'dk-card';
+        c.style.background = bg; c.style.color = fg;
+        c.dataset.pos = String(i);
+        c.textContent = txt;
+        dk.append(c);
+        return c;
+      });
+      const cycle = () => {
+        cards.forEach((c) => {
+          const p = (Number(c.dataset.pos) + 2) % 3;
+          c.dataset.pos = String(p);
+        });
+      };
+      dk.addEventListener('click', cycle);
+      dk.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycle(); } });
+      wrap.append(dk);
+      triggerDemo = cycle;
+      break;
+    }
   }
 
   return { element: wrap, triggerDemo };

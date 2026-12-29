@@ -73,7 +73,7 @@ function renderGrid() {
   if (!items.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all 43</button>`;
+    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all 58</button>`;
     empty.querySelector('#reset-btn').addEventListener('click', () => {
       state.group = 'all'; state.query = '';
       document.getElementById('anim-search').value = '';
@@ -117,7 +117,7 @@ function renderGrid() {
     name.textContent = anim.name;
     const tag = document.createElement('span');
     tag.className = 'cell-tag';
-    tag.textContent = anim.group === 'transition' ? 'UI' : 'BTN';
+    tag.textContent = anim.tag || (anim.group === 'transition' ? 'UI' : 'BTN');
     foot.append(name, tag);
 
     cell.append(top, stage, foot);
@@ -196,7 +196,7 @@ function init() {
 
   // Copy all prompts
   document.getElementById('copy-all-btn').addEventListener('click', (e) => {
-    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all 43 animation prompts');
+    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all 58 animation prompts');
   });
 }
 

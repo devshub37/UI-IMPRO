@@ -15,6 +15,12 @@ export const SOURCE_REELS = [
     url: 'https://www.instagram.com/reel/Dg_YniKNg2k/',
     date: '15 Dec 2026',
   },
+  {
+    label: 'Landing Page & FX Patterns',
+    creator: 'landing.love',
+    url: 'https://www.landing.love/',
+    date: '2026',
+  },
 ];
 
 export const ANIMATIONS = [
@@ -200,6 +206,68 @@ export const ANIMATIONS = [
     quote: 'It fills like a glass, sloshes, then settles.',
     spec: 'Clipped SVG heart where coral-orange liquid rises from the bottom, sloshes with decaying tilt/skew over 560ms, and launches 2 tiny droplets; drains smoothly on unlike.',
   },
+
+  // ── 15 LANDING PAGE, TRANSITION, SCROLL, TEXT & FX PATTERNS (landing.love) ──
+  {
+    num: '44', id: 'curtain-wipe', group: 'landing', tag: 'TRN', name: 'Curtain Wipe', label: 'Wipe',
+    spec: 'Page transition: slide a full-viewport accent curtain panel across (translateX -100%→0→100%, 620ms cubic-bezier(0.77,0,0.175,1)); swap the underlying page content at the exact midpoint when fully covered.',
+  },
+  {
+    num: '45', id: 'iris-reveal', group: 'landing', tag: 'TRN', name: 'Iris Reveal', label: 'Iris',
+    spec: 'Page transition: expand clip-path: circle(0% at var(--cx) var(--cy)) → circle(150% at var(--cx) var(--cy)) from the clicked trigger over 560ms ease-out so the next view blooms directly from the cursor.',
+  },
+  {
+    num: '46', id: 'panel-slide-up', group: 'landing', tag: 'TRN', name: 'Panel Slide Up', label: 'Sheet',
+    spec: 'Page transition: scale the outgoing view subtly to 0.92 with reduced opacity while the incoming page panel slides crisply upward (translateY 100%→0) over 480ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '47', id: 'split-text-reveal', group: 'landing', tag: 'TXT', name: 'Split Text Reveal', label: 'Lines',
+    spec: 'Hero headline reveal: wrap each line inside an overflow:hidden mask and animate translateY(105%→0) staggered by 70ms per line over 560ms cubic-bezier(0.22,1,0.36,1). Never fade whole blocks.',
+  },
+  {
+    num: '48', id: 'letter-scramble', group: 'landing', tag: 'TXT', name: 'Letter Scramble', label: 'Decode',
+    spec: 'On hover/click, scramble each character through uppercase glyphs and lock left-to-right onto the final label over ~450ms (~30ms step). Set aria-label to the final string so screen readers never hear gibberish.',
+  },
+  {
+    num: '49', id: 'statement-scrub', group: 'landing', tag: 'TXT', name: 'Statement Scrub', label: 'Scrub',
+    spec: 'Scroll-linked statement (inspired by Le:mma Studio): keep prose at low muted opacity (0.22) and illuminate words sequentially to full charcoal/accent as scroll progress advances from 0→1.',
+  },
+  {
+    num: '50', id: 'preloader-counter', group: 'landing', tag: 'LDR', name: 'Preloader Counter', label: 'Load',
+    spec: 'Intro sequence: tabular monospace counter counts 0%→100% synced with a 2px hairline progress bar; once complete, slide/fade the overlay smoothly upward to reveal the hero underneath.',
+  },
+  {
+    num: '51', id: 'marquee-ticker', group: 'landing', tag: 'SCR', name: 'Horizontal Marquee', label: 'Marquee',
+    spec: 'Seamless infinite ticker: duplicate content track side-by-side and animate translateX(0→-50%) linearly with zero jump; pause gracefully on hover/focus and under prefers-reduced-motion.',
+  },
+  {
+    num: '52', id: 'scroll-progress', group: 'landing', tag: 'SCR', name: 'Scroll Progress Bar', label: 'Scroll',
+    spec: 'Tie a fixed 2–3px hairline bar at the top edge to scroll depth (transform: scaleX(progress), transform-origin: left) for lightweight reading progress without layout thrashing.',
+  },
+  {
+    num: '53', id: 'parallax-depth', group: 'landing', tag: 'SCR', name: 'Parallax Depth', label: 'Depth',
+    spec: 'Move background, midground and foreground layers at distinct ratios (0.2×, 0.5×, 1×) via transform: translate3d during scroll or fine-pointer movement for calm dimensional depth.',
+  },
+  {
+    num: '54', id: 'card-expand', group: 'landing', tag: 'IMG', name: 'Card Expand Morph', label: 'Expand',
+    spec: 'Inspired by Nabil Bakour: click a compact card to expand it smoothly inside its frame (or via View Transitions / FLIP transform) into the full feature preview, collapsing cleanly on second click.',
+  },
+  {
+    num: '55', id: 'hover-image-peek', group: 'landing', tag: 'CUR', name: 'Hover Image Peek', label: 'Peek',
+    spec: 'Work/index list rows reveal a floating miniature preview card that cross-fades and shifts smoothly with slight tilt as you hover each row. Keep keyboard focus triggering the same preview.',
+  },
+  {
+    num: '56', id: 'cursor-trail', group: 'landing', tag: 'CUR', name: 'Cursor Trail', label: 'Trail',
+    spec: 'Inspired by Shah Studios: render 5–6 lightweight trailing dots that interpolate smoothly (lerp) toward the fine pointer position inside the stage; disable on touch and reduced motion.',
+  },
+  {
+    num: '57', id: 'blur-to-sharp', group: 'landing', tag: 'IMG', name: 'Blur to Sharp', label: 'Focus',
+    spec: 'Soft media entrance: start image/tile at filter: blur(9px) scale(1.06) opacity(0.6) and sharpen cleanly to blur(0) scale(1) opacity(1) over 520ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '58', id: 'stacked-deck', group: 'landing', tag: '3D', name: 'Stacked Card Deck', label: 'Stack',
+    spec: 'Layered perspective card stack with slight offsets and rotations; on click, slide the front card cleanly away, shift remaining cards forward by one slot, and tuck the old card smoothly to the back.',
+  },
 ];
 
 export function buildAnimationPrompt(anim) {
@@ -221,9 +289,9 @@ export function buildAnimationPrompt(anim) {
 
 export function buildAllAnimationsPrompt() {
   return [
-    'Use this curated list of 43 website micro-interactions and transitions as a motion reference.',
-    'Pick ONLY the 2–4 animations that fit this product — never add all 43 at once.',
-    'Follow prefers-reduced-motion, animate transform/opacity only, and verify at 320px–1440px.',
+    'Use this curated list of 58 website animations (buttons, UI transitions, landing page effects) as a motion reference.',
+    'Pick ONLY the 2–5 animations that fit this product — never add all 58 at once.',
+    'Follow prefers-reduced-motion, animate transform/opacity/clip-path only, and verify at 320px–1440px.',
     '',
     ...ANIMATIONS.map((a) => `${a.num}. ${a.name} — ${a.spec}`),
   ].join('\n');
