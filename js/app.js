@@ -569,8 +569,7 @@ function renderSections() {
 
     const meta = document.createElement('div');
     meta.className = 'poster-meta';
-    const countText = q ? `${items.length} of ${total}` : `${items.length} ${items.length === 1 ? 'animation' : 'animations'}`;
-    meta.innerHTML = `<div><div>${countText}</div><div>1-click prompt copy</div></div><span class="poster-coral-dot" aria-hidden="true"></span>`;
+    meta.innerHTML = `<div><div>1-click prompt copy</div></div><span class="poster-coral-dot" aria-hidden="true"></span>`;
     head.append(left, meta);
 
     const grid = document.createElement('div');
@@ -650,9 +649,9 @@ function renderSections() {
     const secCopy = document.createElement('button');
     secCopy.type = 'button';
     secCopy.className = 'sec-copy-btn';
-    secCopy.textContent = `Copy ${items.length} prompts`;
+    secCopy.textContent = 'Copy section prompts';
     secCopy.addEventListener('click', () =>
-      copyText(buildSectionPrompt(sec, items), secCopy, `Copied ${items.length} ${sec.shortTitle} prompts`)
+      copyText(buildSectionPrompt(sec, items), secCopy, `Copied ${sec.shortTitle} prompts`)
     );
 
     const topLink = document.createElement('a');

@@ -1,7 +1,10 @@
 // Builds interactive specimen demos 91–132 across expanded animation categories.
-// Imported by specimen.js to keep core demos untouched and files modular.
+// Imported by specimen.js; delegates demos 133–168 to specimen-pack2.js.
 
-export function buildExtraSpecimenControl(anim, wrap, { uid, reduced, finePtr, pulseClass }) {
+import { buildPack2SpecimenControl } from './specimen-pack2.js';
+
+export function buildExtraSpecimenControl(anim, wrap, helpers) {
+  const { uid, reduced, finePtr, pulseClass } = helpers;
   let triggerDemo = () => {};
 
   switch (anim.id) {
@@ -862,6 +865,11 @@ export function buildExtraSpecimenControl(anim, wrap, { uid, reduced, finePtr, p
       f.querySelector('.nb-x').addEventListener('click', () => toggle(false));
       wrap.append(f);
       triggerDemo = () => { toggle(true); setTimeout(() => toggle(false), 1020); };
+      break;
+    }
+
+    default: {
+      triggerDemo = buildPack2SpecimenControl(anim, wrap, helpers);
       break;
     }
   }

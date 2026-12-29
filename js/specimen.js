@@ -1,5 +1,5 @@
-// Builds and wires all 132 interactive specimen demos across 14 categories.
-// Core demos (01–90) live here; expanded demos (91–132) live in specimen-extra.js.
+// Builds and wires all 168 interactive specimen demos across 14 categories.
+// Core demos (01–90) live here; 91–132 in specimen-extra.js; 133–168 in specimen-pack2.js.
 // Returns { element, triggerDemo } so Auto-Wave mode can animate cells asynchronously.
 
 import { buildExtraSpecimenControl } from './specimen-extra.js';

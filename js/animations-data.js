@@ -1,10 +1,12 @@
-// 132 Pure Website Animations across 14 categorized sections
+// 168 Pure Website Animations across 14 categorized sections
 // 01–36: Button Micro-Interactions (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH)
 // 37–43: Unique Signature UI Transitions (@theecommguy reel Dg_YniKNg2k)
 // 44–58: Landing Page, Transition, Scroll, Text, Cursor & Image FX (landing.love)
 // 59–74: Patterns curated from local projects (taste-skill, digital-suvidha, no borders, SmartLoneZone, bingeit-store)
 // 75–90: Hero, AI composer, gallery & shader-inspired patterns (superdesign.dev)
 // 91–132: Expanded sections covering Loaders, SVG, 3D, Ambient, Data Viz, Forms, Layout & more
+// 133–168: Curated web pack from landing.love, superdesign.dev, Magic UI, Aceternity UI,
+//          React Bits, Motion Primitives, emilkowal.ski & UI Layouts
 
 export const SECTIONS = [
   {
@@ -113,6 +115,36 @@ export const SOURCE_REELS = [
     label: 'Prompt Studio & Animation Library',
     creator: 'superdesign.dev',
     url: 'https://superdesign.dev/',
+  },
+  {
+    label: 'Magic UI Components',
+    creator: 'magicui.design',
+    url: 'https://magicui.design/docs/components',
+  },
+  {
+    label: 'Aceternity UI Effects',
+    creator: 'ui.aceternity.com',
+    url: 'https://ui.aceternity.com/components',
+  },
+  {
+    label: 'React Bits Animated UI',
+    creator: 'reactbits.dev',
+    url: 'https://reactbits.dev/',
+  },
+  {
+    label: 'Motion Primitives',
+    creator: 'motion-primitives.com',
+    url: 'https://motion-primitives.com/docs',
+  },
+  {
+    label: 'Design Engineering & Motion Notes',
+    creator: 'emilkowal.ski',
+    url: 'https://emilkowal.ski/',
+  },
+  {
+    label: 'UI Layouts',
+    creator: 'ui-layouts.com',
+    url: 'https://www.ui-layouts.com/',
   },
 ];
 
@@ -817,6 +849,211 @@ export const ANIMATIONS = [
     num: '132', id: 'notification-banner', group: 'transition', tag: 'LYT', name: 'Notification Banner',
     desc: 'A tidy announcement bar drops smoothly down from the top edge of the mini page when triggered and slides neatly back up on dismiss. Polite, noticeable, and crisp.',
     spec: 'Top announcement strip tucked at translateY(-105%) inside overflow:hidden frame; slide cleanly down to translateY(0) over 300ms cubic-bezier(0.22,1,0.36,1) with dismiss button.',
+  },
+
+  // ── 133–168: CURATED WEB PACK (+3 PER SECTION 03–14 → 168 TOTAL) ──────────
+  // Text & Typography (+3 → 12)
+  {
+    num: '133', id: 'glitch-text', group: 'landing', tag: 'TXT', name: 'Glitch Text',
+    desc: 'Brief chromatic slice offsets snap across the label on hover or tap like a live broadcast signal glitch, then lock right back crisp.',
+    spec: 'Duplicate label via ::before/::after attr(data-text) in coral (#ef4423) and cyan (#39d5ff); animate stepped clip-path inset() slices and ±3px translateX over 480ms on trigger.',
+  },
+  {
+    num: '134', id: 'circular-text-spin', group: 'landing', tag: 'TXT', name: 'Circular Text Spin',
+    desc: 'Uppercase monospace text orbits calmly around a coral center dot like a vintage rubber stamp. Click to reverse the spin direction.',
+    spec: 'SVG <textPath> mapped along a closed circular <path> rotating continuously with @keyframes rotate(360deg) over 12s linear; toggle animation-direction on click.',
+  },
+  {
+    num: '135', id: 'sliding-digit-roll', group: 'landing', tag: 'TXT', name: 'Sliding Digit Roll',
+    desc: 'Each digit rolls cleanly on its own vertical drum like a mechanical odometer whenever the number updates — far more tactile than swapping text.',
+    spec: 'Render one overflow:hidden vertical 0–9 strip per digit column; transition translateY(-digit * lineHeight) over 520ms cubic-bezier(0.22,1,0.36,1) staggered 55ms per column.',
+  },
+
+  // Scroll & Parallax (+3 → 12)
+  {
+    num: '136', id: 'shrinking-sticky-header', group: 'landing', tag: 'SCR', name: 'Shrinking Sticky Header',
+    desc: 'As you scroll down, the tall dark header tucks neatly into a slim coral bar with a soft shadow so content gets more room to breathe.',
+    spec: 'Track scroll threshold (>28px) to transition sticky header height (36px→22px), swap accent surface, and add subtle drop shadow over 260ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '137', id: 'sticky-section-index', group: 'landing', tag: 'SCR', name: 'Sticky Section Index',
+    desc: 'A tiny coral marker hops smoothly down a side rail of chapter numbers as the active section card shifts right to highlight your spot.',
+    spec: 'Pinned left chapter indicator dot translating vertically (idx * 22px) with spring easing while the active section card shifts +4px and inverts to charcoal (#141414).',
+  },
+  {
+    num: '138', id: 'hero-zoom-parallax', group: 'landing', tag: 'SCR', name: 'Hero Zoom Parallax',
+    desc: 'Scroll forward and the centered hero frame blooms larger while side labels part cleanly outward and fade away like curtains.',
+    spec: 'Scrub progress t∈[0,1] to scale hero media (0.72→1.14) while translating flanking captions ±28px outward and fading opacity 1→0.15.',
+  },
+
+  // Page & Overlay Transitions (+3 → 9)
+  {
+    num: '139', id: 'morphing-popover', group: 'landing', tag: 'TRN', name: 'Morphing Popover',
+    desc: 'Tap the pill button and it expands smoothly right in place into a full quick-note card without jumping your eye across the screen.',
+    spec: 'Fade/scale trigger pill down while expanding anchored popover card from scale(0.56)→1 and opacity 0→1 over 280ms spring easing from the same origin.',
+  },
+  {
+    num: '140', id: 'bottom-drag-sheet', group: 'landing', tag: 'TRN', name: 'Bottom Drag Sheet',
+    desc: 'An iOS-style coral sheet glides up from the bottom edge with a grab handle while the background view gently scales back for depth.',
+    spec: 'Vaul-style mobile bottom sheet sliding translateY(104%→0) over 320ms cubic-bezier(0.22,1,0.36,1) while shrinking the background frame to scale(0.92).',
+  },
+  {
+    num: '141', id: 'genie-minimize', group: 'landing', tag: 'TRN', name: 'Genie Minimize',
+    desc: 'Click the mini window and it funnels diagonally down toward its dock icon like the classic desktop minimize effect, then pops right back.',
+    spec: 'Set transform-origin near the target dock icon and animate translateY(42px) scale(0.14,0.24) skewX(-18deg) + opacity 0 over 420ms ease-out.',
+  },
+
+  // Cursor & Pointer FX (+3 → 9)
+  {
+    num: '142', id: 'glare-foil-card', group: 'landing', tag: 'CUR', name: 'Glare Foil Card',
+    desc: 'Tilt your cursor over the dark pass card and a soft holographic coral-white sheen glides across the surface just like a foil sticker.',
+    spec: 'Track pointer ratio (gx, gy) under fine-pointer media query to tilt perspective(420px) rotateX/Y (±10°) and shift a screen-blended radial-gradient sheen.',
+  },
+  {
+    num: '143', id: 'dock-magnification', group: 'landing', tag: 'CUR', name: 'Dock Magnification',
+    desc: 'Slide across the row of app tiles and the hovered icon swells upward while its neighbors lift slightly with it, just like the macOS dock.',
+    spec: 'Compute distance from hovered index; scale each bottom-anchored icon max(1, 1.46 - dist*0.24) and translateY(-max(0, 10 - dist*5)px) with spring transitions.',
+  },
+  {
+    num: '144', id: 'magnetic-text-repel', group: 'landing', tag: 'CUR', name: 'Magnetic Text Repel',
+    desc: 'Individual letters playfully hop and tilt out of your cursor’s way as you brush across the word, then spring neatly back into line.',
+    spec: 'Split headline into inline-block <span> letters; push neighbors left/right and alternate vertical hop + gentle rotation away from cursor index on pointermove.',
+  },
+
+  // Image & Media Reveals (+3 → 9)
+  {
+    num: '145', id: 'shutter-slats-reveal', group: 'landing', tag: 'IMG', name: 'Shutter Slats Reveal',
+    desc: 'Horizontal blinds flip cleanly open one quick beat after another to uncover the bold artwork waiting behind them.',
+    spec: 'Stack 5 horizontal cover bars with transform-origin:top; stagger scaleY(1→0) with 55ms delay per slat over 360ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '146', id: 'photo-tilt-stack', group: 'landing', tag: 'IMG', name: 'Photo Tilt Stack',
+    desc: 'Three instant prints rest loosely in a pile until hover or click fans them gracefully apart like spreading photos across a table.',
+    spec: 'Layer 3 absolutely positioned framed prints with resting rotations (-6°, 2°, 7°); on hover/active translate outward ±44px and tilt (-14°, 0°, 14°) with spring easing.',
+  },
+  {
+    num: '147', id: 'film-strip-scrub', group: 'landing', tag: 'IMG', name: 'Film Strip Scrub',
+    desc: 'Slide the range handle to pull a perforated film strip smoothly across bright numbered frames like previewing a reel.',
+    spec: 'Horizontal flex strip with dotted top/bottom sprocket borders; scrub translateX smoothly via slider progress inside overflow:hidden dark viewport.',
+  },
+
+  // Loaders & Progress (+3 → 9)
+  {
+    num: '148', id: 'morphing-gooey-dots', group: 'transition', tag: 'LDR', name: 'Morphing Gooey Dots',
+    desc: 'A charcoal dot and coral dot drift together, stretch into one liquid shape as they touch, and softly pull apart again.',
+    spec: 'Wrap two counter-oscillating circles inside an SVG feGaussianBlur (stdDeviation=6) + feColorMatrix alpha threshold filter (18 -7) for crisp gooey merging.',
+  },
+  {
+    num: '149', id: 'shimmer-text-sweep', group: 'transition', tag: 'LDR', name: 'Shimmer Text Sweep',
+    desc: 'A calm beam of bright light glides continuously across the waiting text so busy states feel alive without frantic spinning.',
+    spec: 'Clip a 220%-wide horizontal linear-gradient onto text via background-clip:text and animate background-position from 160% to -60% over 2s linear infinite.',
+  },
+  {
+    num: '150', id: 'segmented-upload-bar', group: 'transition', tag: 'LDR', name: 'Segmented Upload Bar',
+    desc: 'Discrete rounded blocks light up one by one in warm coral as progress climbs, then turn reassuring green when the upload finishes.',
+    spec: 'Render 8 discrete pill bars; light each sequentially with scaleY(1.1) spring pop and transition all segments to #1b7847 green on completion.',
+  },
+
+  // SVG & Path Drawing (+3 → 9)
+  {
+    num: '151', id: 'animated-connection-beam', group: 'landing', tag: 'SVG', name: 'Animated Connection Beam',
+    desc: 'A glowing coral pulse rides continuously along a curved connector line linking two UI nodes — ideal for integration diagrams.',
+    spec: 'Overlay an SVG <path pathLength="1"> with stroke-dasharray:0.24 0.76 on a faint guide curve; loop stroke-dashoffset 1→0 over 1.6s linear infinite.',
+  },
+  {
+    num: '152', id: 'orbiting-circles', group: 'landing', tag: 'SVG', name: 'Orbiting Circles',
+    desc: 'Two small colored nodes orbit steadily along thin dashed rings in opposite directions around a central hub badge.',
+    spec: 'Position nodes at top center of concentric circular track containers; rotate inner ring clockwise (4.8s) and outer ring counter-clockwise (7.5s) linearly.',
+  },
+  {
+    num: '153', id: 'voice-waveform', group: 'landing', tag: 'SVG', name: 'Voice Waveform',
+    desc: 'A live coral sound wave breathes rhythmically while active and relaxes cleanly into a flat muted line when switched to idle.',
+    spec: 'SVG sinusoidal <path> alternating scaleY(0.35→1.05) around center when aria-pressed="true", flattening cleanly to scaleY(0.18) muted gray on idle.',
+  },
+
+  // 3D & Perspective (+3 → 9)
+  {
+    num: '154', id: 'wireframe-globe-spin', group: 'landing', tag: '3D', name: 'Wireframe Globe Spin',
+    desc: 'Colored meridian rings sweep smoothly across a compact globe sphere in pure CSS — click anytime to pause its rotation.',
+    spec: 'Three oval meridian borders inside overflow:hidden circle animating staggered scaleX(0.05→0.95→0.05) offsets to simulate continuous 3D globe spin.',
+  },
+  {
+    num: '155', id: 'folder-float-fan', group: 'landing', tag: '3D', name: 'Folder Float Fan',
+    desc: 'Hover or click the coral paper folder and its front flap tilts forward while three note sheets spring happily up and fan out.',
+    spec: 'Perspective container tilting front flap rotateX(-28deg) from bottom hinge while 3 stacked document sheets translate upward (-24px/-30px) and fan ±11°.',
+  },
+  {
+    num: '156', id: 'accordion-fold-card', group: 'landing', tag: '3D', name: 'Accordion Fold Card',
+    desc: 'A three-panel paper brochure relaxes open from zigzag creases into a crisp flat spread when hovered or clicked.',
+    spec: 'Three side-by-side panels inside perspective(420px); hinge outer panels along inner edges from rotateY(±36deg) to 0deg over 360ms ease-out.',
+  },
+
+  // Ambient & Background FX (+3 → 9)
+  {
+    num: '157', id: 'meteor-shower', group: 'landing', tag: 'FX', name: 'Meteor Shower',
+    desc: 'Warm coral-and-cream shooting streaks drift diagonally across a quiet dark backdrop with tapered glowing tails.',
+    spec: 'Angled 2px linear-gradient streaks (rotate 34deg) translating diagonally downward across overflow:hidden dark frame at staggered delays over 2.6s linear infinite.',
+  },
+  {
+    num: '158', id: 'lamp-light-header', group: 'landing', tag: 'FX', name: 'Lamp Light Header',
+    desc: 'A soft overhead light bar casts a gentle conic glow straight onto a headline — inspired by calm dark-mode hero headers.',
+    spec: 'Layer a glowing horizontal white/coral bar over a soft conic-gradient() beam gently breathing scaleX(0.84→1.06) and opacity behind foreground display text.',
+  },
+  {
+    num: '159', id: 'twinkling-sparkles', group: 'landing', tag: 'FX', name: 'Twinkling Sparkles',
+    desc: 'Four tiny coral stars softly bloom, twist, and fade around a display word at staggered beats for understated charm.',
+    spec: 'Position 4-point star glyphs around label and animate scale(0.45→1.2) + rotate(24deg) + opacity(0.2→1) asynchronously over 1.8s ease-in-out infinite.',
+  },
+
+  // Charts & Data Viz (+3 → 9)
+  {
+    num: '160', id: 'stacked-segment-bar', group: 'landing', tag: 'DATA', name: 'Stacked Segment Bar',
+    desc: 'Click the proportion bar and all three colored slices glide effortlessly to new widths while the percentage labels update in sync.',
+    spec: 'Single pill bar split into flex children with width transitions (420ms cubic-bezier(0.22,1,0.36,1)) paired with live numeric legend labels.',
+  },
+  {
+    num: '161', id: 'funnel-drop-off', group: 'landing', tag: 'DATA', name: 'Funnel Drop-Off',
+    desc: 'Centered horizontal bars taper neatly downward from Visit to Try to Copy so conversion drop-off reads in a single glance.',
+    spec: 'Center-anchored bars scaling horizontally from center (scaleX(var(--w))) with 70ms row stagger over 420ms cubic-bezier(0.22,1,0.36,1).',
+  },
+  {
+    num: '162', id: 'radial-multi-ring', group: 'landing', tag: 'DATA', name: 'Radial Multi-Ring',
+    desc: 'Three concentric coral, blue, and green rings sweep smoothly outward one beat apart like classic daily activity rings.',
+    spec: 'Three nested SVG <circle pathLength="100"> arcs rotated -90deg animating stroke-dashoffset from 100 to target percentages with 80ms stagger.',
+  },
+
+  // Forms & Inputs (+3 → 9)
+  {
+    num: '163', id: 'copy-command-pill', group: 'transition', tag: 'FRM', name: 'Copy Command Pill',
+    desc: 'A crisp terminal command pill flips its tiny copy icon to a reassuring green check and rim on tap so developers feel instant confirmation.',
+    spec: 'Dark monospace pill button swapping copy glyph to ✓, coloring badge + border #1b7847 green with spring scale(1.12), then cleanly resetting after 1s.',
+  },
+  {
+    num: '164', id: 'credit-card-flip', group: 'transition', tag: 'FRM', name: 'Credit Card Flip',
+    desc: 'Flip the compact payment card smoothly in 3D to peek at the magnetic stripe and CVV code on the reverse side.',
+    spec: 'Preserve-3d card container rotating rotateY(180deg) over 520ms cubic-bezier(0.22,1,0.36,1) with backface-visibility:hidden front/back faces.',
+  },
+  {
+    num: '165', id: 'char-limit-ring', group: 'transition', tag: 'FRM', name: 'Char Limit Ring',
+    desc: 'As you type, the mini circular gauge fills from green to amber to coral and gives a gentle shake the moment zero characters remain.',
+    spec: 'Live input length updates SVG circle stroke-dashoffset (pathLength=100) and remaining count; switch color tokens at <=4 left and trigger shake at 0.',
+  },
+
+  // Layout, Lists & Feedback (+3 → 9)
+  {
+    num: '166', id: 'dynamic-island-pill', group: 'transition', tag: 'LYT', name: 'Dynamic Island Pill',
+    desc: 'A sleek floating status pill smoothly widens, narrows, and recolors between Ready, Playing, and Saved states with bouncy spring timing.',
+    spec: 'Single pill transitioning min-width (96px→162px→118px) with spring easing and calm semantic background tint swaps across status states.',
+  },
+  {
+    num: '167', id: 'flowing-menu-marquee', group: 'transition', tag: 'LYT', name: 'Flowing Menu Marquee',
+    desc: 'Hover or click the menu row and a bright coral marquee ribbon sweeps up to cover the button with smooth repeating kinetic text.',
+    spec: 'Overflow:hidden row sliding a coral overlay band from translateY(104%→0) containing a seamless translateX(0→-50%) repeating marquee track.',
+  },
+  {
+    num: '168', id: 'bento-slot-swap', group: 'transition', tag: 'LYT', name: 'Bento Slot Swap',
+    desc: 'Click any tile in the compact bento strip and it expands calmly to take the spotlight while the other slots compress neatly beside it.',
+    spec: 'Flexbox row where the active aria-pressed="true" tile expands flex:2.6 while sibling slots compress to flex:1 over 380ms cubic-bezier(0.22,1,0.36,1).',
   },
 ];
 
