@@ -150,7 +150,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px 12px;
+  gap: 14px 28px;
   margin-block: 24px 16px;
 }
 
@@ -159,7 +159,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 158px;
   min-height: 42px;
   padding: 0 16px;
   border-radius: 999px;
@@ -172,6 +174,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   box-shadow: 0 3px 0 #3f2616;
+  flex-shrink: 0;
   transition: border-color 220ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
 }
 .wave-btn:hover {
@@ -179,14 +182,14 @@
   border-color: #3f2616;
 }
 .wave-btn[aria-pressed="true"] {
-  background: #1b7847;
-  border-color: #145c36;
+  background: var(--blue);
+  border-color: #1b47b5;
   color: #fffdf6;
-  box-shadow: 0 3px 0 #0f4729;
+  box-shadow: 0 3px 0 #0f2a76;
 }
 .wave-btn[aria-pressed="true"]:hover {
-  background: #17693e;
-  border-color: #0f4729;
+  background: #2156cf;
+  border-color: #0f2a76;
 }
 .wave-btn.is-jelly {
   animation: wave-jelly 520ms var(--ease);
@@ -210,8 +213,8 @@
   transition: background 220ms ease, box-shadow 220ms ease;
 }
 .wave-btn[aria-pressed="true"] .wave-dot {
-  background: #7ef2a6;
-  box-shadow: 0 0 8px rgba(126, 242, 166, 0.72);
+  background: #b8d4ff;
+  box-shadow: 0 0 8px rgba(184, 212, 255, 0.8);
 }
 /* #66 Live Pulse Beacon ring when Auto wave is ON */
 .wave-btn[aria-pressed="true"] .wave-dot::after {
@@ -219,7 +222,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid #7ef2a6;
+  border: 2px solid #b8d4ff;
   animation: beacon-ring 1.6s ease-out infinite;
 }
 
