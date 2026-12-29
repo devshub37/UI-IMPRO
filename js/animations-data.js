@@ -741,12 +741,12 @@ export const ANIMATIONS = [
   },
   {
     num: '118', id: 'kpi-delta-tick', group: 'landing', tag: 'DATA', name: 'KPI Delta Tick',
-    desc: 'Tap to switch periods and the headline metric rolls smoothly to its new figure while the growth pill hops gently in fresh color. Keeps dashboards feeling alive and clear.',
+    desc: 'Tap to switch periods and the number rolls smoothly while the growth badge hops in color. Keeps dashboards alive and clear.',
     spec: 'Compact metric readout with vertical micro-slide opacity swap and tabular-nums alignment paired with a pill badge shifting color and subtle bounce on state change.',
   },
   {
     num: '119', id: 'progress-meter-gauge', group: 'landing', tag: 'DATA', name: 'Progress Meter Gauge',
-    desc: 'A semicircular dial fills steadily with color while its crisp pointer needle sweeps to the score. Immediately recognizable for health checks, speeds, and goal meters.',
+    desc: 'A curved dial fills steadily with color while its needle sweeps to the score. Instant visual cue for health checks, speeds, and goals.',
     spec: '180° SVG arc animating stroke-dashoffset alongside a CSS-rotated needle pivoting from center bottom (-90deg→+90deg) over 620ms cubic-bezier(0.22,1,0.36,1).',
   },
   {
@@ -805,7 +805,7 @@ export const ANIMATIONS = [
   },
   {
     num: '130', id: 'grid-filter-reflow', group: 'transition', tag: 'LYT', name: 'Grid Filter Reflow',
-    desc: 'Pick a color tag and matching tiles smoothly step forward while the rest dim and shrink cleanly back. Makes small category filters feel playful and instantaneous.',
+    desc: 'Pick a tag and matching tiles step forward while the rest dim and tuck back. Makes category filters feel quick and playful.',
     spec: 'Toggle category pills to transition matching grid items to scale(1) opacity(1) while filtered-out tiles smoothly recede to scale(0.76) opacity(0.18) with aria-pressed state.',
   },
   {
