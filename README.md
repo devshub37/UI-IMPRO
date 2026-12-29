@@ -2,7 +2,7 @@
   <a href="https://ui-impro.vercel.app">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg">
-      <img src="./assets/readme/hero.svg" alt="UI IMPRO — Make Your UI Feel Alive. Website animations, live interactive demos, and one-click copyable prompts." width="100%">
+      <img src="./assets/readme/hero.svg" alt="UI IMPRO — Make Your UI Feel Alive. Website animations, live interactive demos, and copyable prompts." width="100%">
     </picture>
   </a>
 </p>
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  An interactive single-page specimen of <strong>pure web animations</strong> across <strong>14 categories</strong> — switch seamlessly between <strong>Warm Paper Day</strong> and <strong>Obsidian Night</strong>, try live demos in place, bundle favorites in your cart, and copy implementation-ready prompts in one click.
+  An interactive single-page specimen of <strong>pure web animations</strong> across <strong>14 categories</strong> — switch seamlessly between <strong>Warm Paper Day</strong> and <strong>Obsidian Night</strong>, try live demos in place, bundle favorites in your cart, and copy implementation-ready prompts.
 </p>
 
 ---
@@ -117,7 +117,7 @@ The page itself runs on curated effects from its own catalog:
 | Area | Effect |
 | :--- | :--- |
 | **Header** | **Magnetic (`#04`)** brand mark · **Press Down (`#01`) + Shine (`#09`)** on **Your cart** · **Day / Night (`#31`)** sun↔moon morph switch with circular iris reveal · **Scroll Progress Bar (`#52`)** |
-| **Hero & Navigation** | **Split Text Reveal (`#47`)** headline · **Search Expand (`#35`)** pill · **Tab Pill Glide (`#38`)** single-row filter bar with **`More`** mega menu (`#86`, `#41`, `#71`, `#14`) |
+| **Hero & Navigation** | **Split Text Reveal (`#47`)** headline · **Search Expand (`#35`)** pill · **Chip Scroll Snap** gliding coral section rail with **`More`** mega menu (`#86`, `#41`, `#71`, `#14`) |
 | **Floating & Drawers** | Compact bottom-left **`Auto`** pill (**Jelly `#03` + Live Pulse Beacon `#66`**) · **Drawer Slide-Over (`#94`)** cart · **Toast Slide Stack (`#127`)** notifications |
 | **Sheets & Accessibility** | **List Item Slide-In (`#128`)** card sheets · **Text Roll (`#13`)** `↑ Top` links · full `prefers-reduced-motion` guard |
 

@@ -252,7 +252,7 @@ function sectionItems(sec) {
   return ANIMATIONS.filter((a) => a.tag === sec.tag);
 }
 
-// Priority order for filling the single-row section tab; leftovers compress into "More"
+// Priority order for the Chip Scroll Snap section tab bar
 const PRIMARY_SECTION_KEYS = ['buttons', 'ui', 'text', 'scroll', 'transitions', 'loaders', 'forms'];
 
 let syncFilterUI = () => {};
@@ -266,40 +266,88 @@ function renderFilterBar() {
     ...SECTIONS.filter((s) => !PRIMARY_SECTION_KEYS.includes(s.key)),
   ];
 
-  // #38 Tab Pill Glide — single sliding pill behind active filter tab
-  const pill = document.createElement('span');
-  pill.className = 'seg-pill';
-  pill.setAttribute('aria-hidden', 'true');
-  bar.append(pill);
+  // Chip Scroll Snap capsule viewport + GPU-translated inner pill track
+  const viewport = document.createElement('div');
+  viewport.className = 'seg-viewport';
+  viewport.dataset.fade = 'none';
 
-  let prevLeft = 0;
+  const track = document.createElement('div');
+  track.className = 'seg-track';
+  viewport.append(track);
+  bar.append(viewport);
 
-  const makePrimaryBtn = (key, label, count) => {
+  let currentTx = 0;
+
+  const setTrackX = (tx, instant = false) => {
+    const vpW = viewport.clientWidth;
+    const trW = track.scrollWidth;
+    const minTx = Math.min(0, vpW - trW);
+    const clamped = Math.max(minTx, Math.min(0, tx));
+    currentTx = clamped;
+
+    if (instant || reduced()) {
+      track.style.transition = 'none';
+    } else {
+      track.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
+    }
+    track.style.transform = `translate3d(${Math.round(clamped)}px, 0, 0)`;
+
+    const hasL = clamped < -2;
+    const hasR = clamped > minTx + 2;
+    viewport.dataset.fade = hasL && hasR ? 'both' : hasL ? 'left' : hasR ? 'right' : 'none';
+  };
+
+  const centerChip = (target, instant = false) => {
+    if (!target) { setTrackX(0, instant); return; }
+    const vpW = viewport.clientWidth;
+    const trW = track.scrollWidth;
+    if (trW <= vpW) {
+      setTrackX(0, instant);
+      return;
+    }
+    const chipCenter = target.offsetLeft + target.offsetWidth / 2;
+    setTrackX(vpW / 2 - chipCenter, instant);
+  };
+
+  const selectSection = (key, btnEl = null) => {
+    state.section = key;
+    setMenuOpen(false);
+    syncFilterUI(false);
+    if (btnEl && !reduced()) pulseEl(btnEl, 'is-pop', 300);
+    scheduleRenderSections();
+  };
+
+  const makeChip = (key, label, count) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'seg-btn';
     b.dataset.section = key;
     b.setAttribute('aria-pressed', String(state.section === key));
     b.innerHTML = `<span>${label}</span><span class="seg-count">${count}</span>`;
-    b.addEventListener('click', () => {
-      state.section = key;
-      setMenuOpen(false);
-      syncFilterUI(false);
-      scheduleRenderSections();
-    });
+    b.addEventListener('click', () => selectSection(key, b));
+    b.addEventListener('focus', () => centerChip(b, false));
     return b;
   };
 
-  const allBtn = makePrimaryBtn('all', 'All', ANIMATIONS.length);
-  bar.append(allBtn);
+  const allBtn = makeChip('all', 'All', ANIMATIONS.length);
+  track.append(allBtn);
 
-  const secButtons = orderedSections.map((sec) => {
-    const b = makePrimaryBtn(sec.key, sec.shortTitle, sectionItems(sec).length);
-    bar.append(b);
-    return { sec, btn: b };
+  orderedSections.forEach((sec) => {
+    track.append(makeChip(sec.key, sec.shortTitle, sectionItems(sec).length));
   });
 
-  // #86 Chevron Mega Menu + #41 Origin-Aware Menu for compressed leftover sections
+  // Gentle horizontal wheel/trackpad scrolling without hijacking vertical scroll
+  viewport.addEventListener('wheel', (e) => {
+    const trW = track.scrollWidth;
+    const vpW = viewport.clientWidth;
+    if (trW <= vpW) return;
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!delta) return;
+    e.preventDefault();
+    setTrackX(currentTx - delta, true);
+  }, { passive: false });
+
+  // #86 Chevron Mega Menu + #41 Origin-Aware Menu for quick jump to any section
   const moreWrap = document.createElement('div');
   moreWrap.className = 'seg-more-wrap';
   moreWrap.dataset.align = 'right';
@@ -310,91 +358,74 @@ function renderFilterBar() {
   moreBtn.id = 'seg-more-btn';
   moreBtn.setAttribute('aria-expanded', 'false');
   moreBtn.setAttribute('aria-controls', 'seg-more-menu');
-  moreBtn.setAttribute('aria-pressed', 'false');
+  moreBtn.setAttribute('aria-label', 'All categories menu');
+  moreBtn.innerHTML = '<span>More</span><span class="seg-chev" aria-hidden="true">⌄</span>';
 
   const moreMenu = document.createElement('div');
   moreMenu.className = 'seg-more-menu';
   moreMenu.id = 'seg-more-menu';
   moreMenu.setAttribute('role', 'region');
-  moreMenu.setAttribute('aria-label', 'More animation categories');
+  moreMenu.setAttribute('aria-label', 'Jump to animation category');
 
   const menuHead = document.createElement('div');
   menuHead.className = 'seg-more-head';
-  menuHead.innerHTML = '<span>More categories</span>';
+  menuHead.innerHTML = '<span>Jump to category</span>';
   moreMenu.append(menuHead);
 
   const menuGrid = document.createElement('div');
   menuGrid.className = 'seg-more-grid';
   moreMenu.append(menuGrid);
 
+  orderedSections.forEach((sec, idx) => {
+    const count = sectionItems(sec).length;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'seg-more-item';
+    item.dataset.section = sec.key;
+    item.style.setProperty('--i', String(idx));
+    item.setAttribute('aria-pressed', String(state.section === sec.key));
+    item.innerHTML = `
+      <span class="seg-more-num">${sec.num}</span>
+      <span class="seg-more-name">${sec.shortTitle}</span>
+      <span class="cell-tag" data-tag="${sec.tag}">${count}</span>
+      <span class="seg-more-arr" aria-hidden="true">→</span>`;
+    item.addEventListener('pointermove', (e) => {
+      if (!finePtr() || reduced()) return;
+      const r = item.getBoundingClientRect();
+      item.style.setProperty('--sx', `${e.clientX - r.left}px`);
+      item.style.setProperty('--sy', `${e.clientY - r.top}px`);
+    });
+    item.addEventListener('click', () => {
+      const chip = track.querySelector(`.seg-btn[data-section="${sec.key}"]`);
+      selectSection(sec.key, chip);
+    });
+    menuGrid.append(item);
+  });
+
+  const allResetItem = document.createElement('button');
+  allResetItem.type = 'button';
+  allResetItem.className = 'seg-more-item seg-more-all';
+  allResetItem.dataset.section = 'all';
+  allResetItem.style.setProperty('--i', String(orderedSections.length));
+  allResetItem.innerHTML = `
+    <span class="seg-more-num">ALL</span>
+    <span class="seg-more-name">Show all</span>
+    <span class="seg-more-arr" aria-hidden="true">↗</span>`;
+  allResetItem.addEventListener('pointermove', (e) => {
+    if (!finePtr() || reduced()) return;
+    const r = allResetItem.getBoundingClientRect();
+    allResetItem.style.setProperty('--sx', `${e.clientX - r.left}px`);
+    allResetItem.style.setProperty('--sy', `${e.clientY - r.top}px`);
+  });
+  allResetItem.addEventListener('click', () => selectSection('all', allBtn));
+  menuGrid.append(allResetItem);
+
   moreWrap.append(moreBtn, moreMenu);
   bar.append(moreWrap);
-
-  let moreSections = [];
-  let moreKeys = new Set();
-
-  const populateMoreMenu = (leftovers) => {
-    moreSections = leftovers;
-    moreKeys = new Set(leftovers.map((s) => s.key));
-    menuGrid.innerHTML = '';
-
-    leftovers.forEach((sec, idx) => {
-      const count = sectionItems(sec).length;
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'seg-more-item';
-      item.dataset.section = sec.key;
-      item.style.setProperty('--i', String(idx));
-      item.setAttribute('aria-pressed', String(state.section === sec.key));
-      item.innerHTML = `
-        <span class="seg-more-num">${sec.num}</span>
-        <span class="seg-more-name">${sec.shortTitle}</span>
-        <span class="cell-tag" data-tag="${sec.tag}">${count}</span>
-        <span class="seg-more-arr" aria-hidden="true">→</span>`;
-      // #71 Spotlight Card fine-pointer hover glow
-      item.addEventListener('pointermove', (e) => {
-        if (!finePtr() || reduced()) return;
-        const r = item.getBoundingClientRect();
-        item.style.setProperty('--sx', `${e.clientX - r.left}px`);
-        item.style.setProperty('--sy', `${e.clientY - r.top}px`);
-      });
-      item.addEventListener('click', () => {
-        state.section = sec.key;
-        setMenuOpen(false);
-        syncFilterUI(false);
-        scheduleRenderSections();
-      });
-      menuGrid.append(item);
-    });
-
-    const allResetItem = document.createElement('button');
-    allResetItem.type = 'button';
-    allResetItem.className = 'seg-more-item seg-more-all';
-    allResetItem.dataset.section = 'all';
-    allResetItem.style.setProperty('--i', String(leftovers.length));
-    allResetItem.innerHTML = `
-      <span class="seg-more-num">ALL</span>
-      <span class="seg-more-name">Show all</span>
-      <span class="seg-more-arr" aria-hidden="true">↗</span>`;
-    allResetItem.addEventListener('pointermove', (e) => {
-      if (!finePtr() || reduced()) return;
-      const r = allResetItem.getBoundingClientRect();
-      allResetItem.style.setProperty('--sx', `${e.clientX - r.left}px`);
-      allResetItem.style.setProperty('--sy', `${e.clientY - r.top}px`);
-    });
-    allResetItem.addEventListener('click', () => {
-      state.section = 'all';
-      setMenuOpen(false);
-      syncFilterUI(false);
-      scheduleRenderSections();
-    });
-    menuGrid.append(allResetItem);
-  };
 
   const updateMenuAlign = () => {
     const br = moreBtn.getBoundingClientRect();
     const menuW = Math.min(430, window.innerWidth - 28);
-    // Align from the side with enough viewport room so origin-aware popover stays on-screen
     if (br.right < menuW + 12) moreWrap.dataset.align = 'left';
     else moreWrap.dataset.align = 'right';
   };
@@ -405,123 +436,20 @@ function renderFilterBar() {
     moreBtn.setAttribute('aria-expanded', String(open));
   };
 
-  const movePill = (target, instant = false) => {
-    if (!target || target.hidden) { pill.style.opacity = '0'; return; }
-    // Measure layout offsets so transform animations (is-pop scale) never skew pill size or position
-    let left = 0;
-    let top = 0;
-    let el = target;
-    while (el && el !== bar) {
-      left += el.offsetLeft;
-      top += el.offsetTop;
-      el = el.offsetParent;
-    }
-    const width = target.offsetWidth;
-    const height = target.offsetHeight;
-    if (!width || !height) return;
-    const goingRight = left >= prevLeft;
-    prevLeft = left;
-    pill.style.opacity = '1';
-    if (instant || reduced()) {
-      pill.style.transition = 'none';
-    } else {
-      // Smooth, unhurried glide across filter tabs (#38 Tab Pill Glide)
-      pill.style.transition = 'left 580ms cubic-bezier(0.22, 1, 0.36, 1), top 580ms cubic-bezier(0.22, 1, 0.36, 1), width 580ms cubic-bezier(0.22, 1, 0.36, 1), height 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
-    }
-    pill.style.left = `${left}px`;
-    pill.style.top = `${top}px`;
-    pill.style.width = `${width}px`;
-    pill.style.height = `${height}px`;
-  };
-
-  const setMoreBtnContent = (activeSec, leftoverCount) => {
-    if (activeSec) {
-      moreBtn.setAttribute('aria-pressed', 'true');
-      moreBtn.innerHTML = `<span>${activeSec.shortTitle}</span><span class="seg-count">${sectionItems(activeSec).length}</span><span class="seg-chev" aria-hidden="true">⌄</span>`;
-    } else {
-      moreBtn.setAttribute('aria-pressed', 'false');
-      moreBtn.innerHTML = `<span>More</span><span class="seg-count">+${leftoverCount}</span><span class="seg-chev" aria-hidden="true">⌄</span>`;
-    }
-  };
-
-  const packSingleRow = () => {
-    const cs = getComputedStyle(bar);
-    const padL = parseFloat(cs.paddingLeft) || 0;
-    const padR = parseFloat(cs.paddingRight) || 0;
-    const gap = parseFloat(cs.columnGap || cs.gap) || 4;
-    const avail = bar.clientWidth - padL - padR;
-    if (avail <= 0) return null;
-
-    // Reveal all section buttons briefly to measure natural single-line widths
-    secButtons.forEach(({ btn }) => { btn.hidden = false; });
-    moreWrap.hidden = true;
-
-    const allW = allBtn.offsetWidth;
-    const widths = secButtons.map(({ btn }) => btn.offsetWidth);
-    const totalAll = allW + widths.reduce((sum, w) => sum + gap + w, 0);
-
-    if (totalAll <= avail) {
-      populateMoreMenu([]);
-      setMenuOpen(false);
-      return null;
-    }
-
-    moreWrap.hidden = false;
-    const activeCandidate = orderedSections.find((s) => s.key === state.section) || null;
-
-    // Two-pass fit so if the active section falls into "More", its wider pill label is reserved
-    let fitCount = 0;
-    for (let pass = 0; pass < 2; pass++) {
-      const reserveForActive = pass === 1 && activeCandidate && !orderedSections.slice(0, fitCount).some((s) => s.key === activeCandidate.key);
-      setMoreBtnContent(reserveForActive ? activeCandidate : null, orderedSections.length);
-      const moreW = moreBtn.offsetWidth;
-
-      let used = allW;
-      let count = 0;
-      for (let i = 0; i < widths.length; i++) {
-        const nextUsed = used + gap + widths[i];
-        if (nextUsed + gap + moreW <= avail) {
-          used = nextUsed;
-          count++;
-        } else {
-          break;
-        }
-      }
-      fitCount = count;
-    }
-
-    secButtons.forEach(({ btn }, i) => { btn.hidden = i >= fitCount; });
-    const leftovers = orderedSections.slice(fitCount);
-    populateMoreMenu(leftovers);
-
-    const activeMoreSec = moreKeys.has(state.section)
-      ? leftovers.find((s) => s.key === state.section)
-      : null;
-    setMoreBtnContent(activeMoreSec, leftovers.length);
-    return activeMoreSec;
-  };
-
   syncFilterUI = (instant = false) => {
-    const activeMoreSec = packSingleRow();
-
-    bar.querySelectorAll('.seg-btn:not(.seg-more-btn)').forEach((b) => {
+    track.querySelectorAll('.seg-btn').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.section === state.section));
     });
     moreMenu.querySelectorAll('.seg-more-item:not(.seg-more-all)').forEach((item) => {
       item.setAttribute('aria-pressed', String(item.dataset.section === state.section));
     });
-
-    const activeTarget = activeMoreSec
-      ? moreBtn
-      : bar.querySelector(`.seg-btn[data-section="${state.section}"]`);
-
-    requestAnimationFrame(() => movePill(activeTarget, instant));
+    const activeChip = track.querySelector(`.seg-btn[data-section="${state.section}"]`);
+    requestAnimationFrame(() => centerChip(activeChip, instant));
   };
 
   moreBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const open = !moreWrap.classList.contains('is-open');
-    setMenuOpen(open);
+    setMenuOpen(!moreWrap.classList.contains('is-open'));
   });
 
   document.addEventListener('click', (e) => {
@@ -646,7 +574,7 @@ function renderSections() {
 
     const meta = document.createElement('div');
     meta.className = 'poster-meta';
-    meta.innerHTML = `<div><div>1-click prompt copy</div></div><span class="poster-coral-dot" aria-hidden="true"></span>`;
+    meta.innerHTML = `<span class="poster-coral-dot" aria-hidden="true"></span>`;
     head.append(left, meta);
 
     const grid = document.createElement('div');

@@ -350,35 +350,52 @@
   }
 }
 
-/* ── Section Filter Bar (Single-row auto-fit + Compressed More Menu) ──── */
+/* ── Section Filter Bar (Chip Scroll Snap capsule + More Jump Menu) ──── */
 .seg-bar {
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 3px;
+  gap: 6px;
   margin-bottom: 24px;
-  padding: 5px;
-  border-radius: 14px;
+  padding: 5px 6px;
+  border-radius: 999px;
   background: rgba(20, 20, 20, 0.065);
-  border: 1px solid rgba(20, 20, 20, 0.08);
+  border: 1px solid rgba(20, 20, 20, 0.09);
   overflow: visible;
   z-index: 30;
 }
 
-/* #38 Tab Pill Glide — single sliding charcoal pill behind active filter tab */
-.seg-pill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 34px;
+.seg-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
   border-radius: 999px;
-  background: var(--ink);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  will-change: left, width, top, height;
+  padding-block: 3px;
+  margin-block: -3px;
+}
+.seg-viewport[data-fade="left"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+}
+.seg-viewport[data-fade="right"] {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+.seg-viewport[data-fade="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Inner pill rail gliding smoothly with transform: translate3d(...) */
+.seg-track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .seg-btn {
@@ -387,29 +404,34 @@
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   min-height: 34px;
-  padding: 0 9px;
+  padding: 0 13px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 460ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, border-color 220ms ease;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, transform 200ms var(--spring), opacity 200ms ease;
 }
 .seg-btn[hidden],
 .seg-more-wrap[hidden] { display: none !important; }
-@media (max-width: 1080px) {
-  .seg-btn { padding: 0 9px; font-size: 12px; gap: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .seg-btn:hover:not([aria-pressed="true"]) {
+    background: rgba(255, 253, 246, 0.78);
+    border-color: rgba(20, 20, 20, 0.14);
+  }
 }
-.seg-btn:hover:not([aria-pressed="true"]) {
-  background: rgba(255, 253, 246, 0.72);
-  border-color: rgba(20, 20, 20, 0.14);
+.seg-btn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 1px;
 }
-.seg-btn:active { transform: scale(0.97); }
+.seg-btn:active { transform: scale(0.96); }
 .seg-btn[aria-pressed="true"] {
+  background: var(--coral);
+  border-color: var(--coral);
   color: #fffdf6;
 }
 .seg-count {
@@ -418,9 +440,9 @@
   font-weight: 700;
   opacity: 0.68;
   font-variant-numeric: tabular-nums;
-  transition: color 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
 }
-.seg-btn[aria-pressed="true"] .seg-count { opacity: 0.92; color: #ffbaab; }
+.seg-btn[aria-pressed="true"] .seg-count { opacity: 0.96; color: #fff3ee; }
 .seg-btn.is-pop { animation: seg-pop 300ms var(--spring); }
 @keyframes seg-pop {
   0% { transform: scale(0.94); }
@@ -428,26 +450,29 @@
   100% { transform: scale(1); }
 }
 
-/* #86 Chevron Mega Menu + #41 Origin-Aware Menu for compressed leftover sections */
+.poster-coral-dot {
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .poster-meta { display: none; }
+}
+
+/* #86 Chevron Mega Menu + #41 Origin-Aware Menu for quick category jump */
 .seg-more-wrap {
   position: relative;
   z-index: 2;
   flex: 0 0 auto;
-  margin-left: auto;
+  margin-left: 2px;
 }
 
 .seg-more-btn {
   border: 1px dashed rgba(20, 20, 20, 0.24);
-  background: rgba(255, 253, 246, 0.52);
+  background: rgba(255, 253, 246, 0.62);
+  padding: 0 12px;
 }
-.seg-more-btn[aria-pressed="true"],
 .seg-more-wrap.is-open .seg-more-btn {
-  border-color: var(--coral);
-}
-.seg-more-btn[aria-pressed="true"] {
   border-style: solid;
-  border-color: transparent;
-  background: transparent;
+  border-color: var(--coral);
 }
 .seg-chev {
   display: inline-block;
@@ -2363,8 +2388,8 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   .search-wrap { width: 40px; height: 40px; }
   .search-toggle { width: 37px; height: 37px; }
 
-  .seg-bar { margin-bottom: 16px; padding: 4px; border-radius: 12px; }
-  .seg-btn { min-height: 32px; padding: 0 8px; font-size: 11.5px; }
+  .seg-bar { margin-bottom: 16px; padding: 4px 5px; border-radius: 999px; }
+  .seg-btn { min-height: 32px; padding: 0 11px; font-size: 11.5px; }
   .seg-more-wrap { position: static; }
   .seg-more-menu {
     left: 0;
@@ -2752,21 +2777,22 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
 }
 :root[data-theme="dark"] .seg-bar {
   background: rgba(244, 239, 230, 0.06);
-  border-color: rgba(244, 239, 230, 0.1);
+  border-color: rgba(244, 239, 230, 0.12);
 }
-:root[data-theme="dark"] .seg-pill {
-  background: #f4efe6;
-}
-:root[data-theme="dark"] .seg-btn:hover:not([aria-pressed="true"]) {
-  background: rgba(244, 239, 230, 0.1);
-  border-color: rgba(244, 239, 230, 0.16);
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .seg-btn:hover:not([aria-pressed="true"]) {
+    background: rgba(244, 239, 230, 0.1);
+    border-color: rgba(244, 239, 230, 0.16);
+  }
 }
 :root[data-theme="dark"] .seg-btn[aria-pressed="true"] {
-  color: #141414;
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fffdf6;
 }
-:root[data-theme="dark"] .seg-btn[aria-pressed="true"] .seg-count,
-:root[data-theme="dark"] .seg-more-btn[aria-pressed="true"] .seg-chev {
-  color: #c92c11;
+:root[data-theme="dark"] .seg-btn[aria-pressed="true"] .seg-count {
+  color: #fff3ee;
+  opacity: 0.96;
 }
 :root[data-theme="dark"] .seg-more-btn {
   background: rgba(35, 34, 31, 0.72);
@@ -2913,7 +2939,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   .hero-reveal, .hero-sub, .hero-cue-arr, .wave-btn, .wave-dot::after,
   .header-cta::after, .poster-sheet.is-reveal, .kb-scene, .orb-outer,
   .orb-inner, .psc-shim, .wbl-row i, .cb-cube, .bb-card, .gm-frame,
-  .fp-frame i, .toast, .seg-btn, .seg-pill, .seg-more-menu, .seg-more-item,
+  .fp-frame i, .toast, .seg-track, .seg-btn, .seg-more-menu, .seg-more-item,
   .seg-chev, .seg-more-arr, .cell-copy, .cell-add, .cart-btn .cart-badge, .header-gh,
   .cart-scrim, .cart-drawer, .search-wrap, .search-input,
   .theme-toggle, .tt-knob, .tt-rays, .tt-disk, .tt-cut, .tt-cloud, .tt-stars {
