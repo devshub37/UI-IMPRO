@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="UI IMPRO Warm Paper Stationery palette and typography tokens.">
+  <defs>
+    <clipPath id="tok-clip">
+      <rect x="0.75" y="0.75" width="1198.5" height="130.5" rx="14.25"/>
+    </clipPath>
+    <style>
+      .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#tok-clip)">
+    <rect x="0" y="0" width="1200" height="132" fill="#f5f1ea"/>
+    <line x1="0" y1="38" x2="1200" y2="38" stroke="#141414" stroke-opacity="0.11" stroke-width="1"/>
+
+    <circle cx="28" cy="19.5" r="4" fill="#ef4423"/>
+    <text x="41" y="23.5" fill="#141414" font-size="10.5" font-weight="700" letter-spacing="0.85" class="mono">WARM PAPER STATIONERY TOKENS</text>
+    <text x="1174" y="23.5" text-anchor="end" fill="#5c5850" font-size="10.5" font-weight="600" class="mono">Bricolage Grotesque · Plus Jakarta Sans · JetBrains Mono</text>
+
+    <!-- 8 swatch cards: w=136, gap=10, start=21 -->
+    <!-- Paper -->
+    <g transform="translate(21 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f0f1e6" stroke="#141414" stroke-opacity="0.1"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Paper</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#f0f1e6</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--paper</text>
+    </g>
+    <!-- Specimen -->
+    <g transform="translate(167 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f5f1ea" stroke="#141414" stroke-opacity="0.1"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Specimen</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#f5f1ea</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--specimen</text>
+    </g>
+    <!-- Card -->
+    <g transform="translate(313 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Card</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#fffdf6</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--card</text>
+    </g>
+    <!-- Ink -->
+    <g transform="translate(459 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#141414"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Ink</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#141414</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--ink</text>
+    </g>
+    <!-- Hero Pink -->
+    <g transform="translate(605 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#c2316b"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Hero Pink</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#c2316b</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">.hero</text>
+    </g>
+    <!-- Coral -->
+    <g transform="translate(751 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#ef4423"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Coral</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#ef4423</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--coral</text>
+    </g>
+    <!-- Wave Blue -->
+    <g transform="translate(897 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#2a67ee"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Wave Blue</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#2a67ee</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--blue</text>
+    </g>
+    <!-- Cart Green -->
+    <g transform="translate(1043 50)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#1b7847"/>
+      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Cart Green</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#1b7847</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">.cell-add</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="130.5" rx="14.25" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
+</svg>
