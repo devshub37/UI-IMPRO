@@ -2,6 +2,8 @@
 
 A clean, single-page interactive specimen showcasing **132 pure website animations** organized into **14 dedicated sections** covering every type of web animation — each with a plain-English description, live interactive demo, Auto Wave preview, and one-click prompt copy.
 
+**Live:** [ui-impro.vercel.app](https://ui-impro.vercel.app)
+
 ## All 14 Sections
 
 1. **Buttons & Micro-Interactions (`BTN`, 36)** — Press Down, Ripple, Jelly, Magnetic, 3D Tilt, Echo Ring, Fill Sweep, Border Draw, Shine, Pixel Fill, Spotlight, Liquid Fill, Text Roll, Arrow Slide, Flip, Peel, Tooltip, Gooey Split, Load to Check, Download, Hold to Confirm, Slide to Unlock, Copied, Error Shake, Like Burst, Add to Cart, Send, Delete, Bell Ring, Confetti, Day / Night, Play / Pause, Stepper, Share Split, Search Expand, Reactions.
@@ -27,7 +29,7 @@ The site applies curated animations from its own catalog:
 - **Press Down (`#01`) + Shine (`#09`)** on **Copy all prompts**
 - **Magnetic (`#04`)** on the `UI` brand mark
 - **Split Text Reveal (`#47`)** and **Scroll Cue Bounce (`#72`)** in the hero
-- **Spotlight Card (`#71`) + Arrow Slide (`#14`)** on directory jump cards
+- **Tab Pill Glide (`#38`), Chevron Mega Menu (`#86`), Origin-Aware Menu (`#41`), Spotlight Card (`#71`) & Arrow Slide (`#14`)** on the compact filter bar and `More` categories menu
 - **List Item Slide-In (`#129`)** on sections, **Text Roll (`#13`)** on `↑ Top` links, and **Toast Slide Stack (`#128`)** on copy notifications
 
 ## Run Locally

@@ -75,11 +75,30 @@ function sectionItems(sec) {
   return ANIMATIONS.filter((a) => a.tag === sec.tag);
 }
 
+// 7 most popular & frequently used sections kept visible alongside "All"; rest live in "More"
+const PRIMARY_SECTION_KEYS = ['buttons', 'ui', 'text', 'scroll', 'transitions', 'loaders', 'forms'];
+
+let syncFilterUI = () => {};
+
 function renderFilterBar() {
   const bar = document.getElementById('seg-bar');
   bar.innerHTML = '';
 
-  const makeBtn = (key, label, count) => {
+  const primarySections = PRIMARY_SECTION_KEYS
+    .map((key) => SECTIONS.find((s) => s.key === key))
+    .filter(Boolean);
+  const moreSections = SECTIONS.filter((s) => !PRIMARY_SECTION_KEYS.includes(s.key));
+  const moreKeys = new Set(moreSections.map((s) => s.key));
+
+  // #38 Tab Pill Glide — single sliding pill behind active filter tab
+  const pill = document.createElement('span');
+  pill.className = 'seg-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  bar.append(pill);
+
+  let prevLeft = 0;
+
+  const makePrimaryBtn = (key, label, count) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'seg-btn';
@@ -88,49 +107,205 @@ function renderFilterBar() {
     b.innerHTML = `<span>${label}</span><span class="seg-count">${count}</span>`;
     b.addEventListener('click', () => {
       state.section = key;
-      bar.querySelectorAll('.seg-btn').forEach((x) => {
-        const active = x.dataset.section === key;
-        x.setAttribute('aria-pressed', String(active));
-        if (active && !reduced()) pulseEl(x, 'is-pop', 320);
-      });
+      setMenuOpen(false);
+      syncFilterUI(false);
+      if (!reduced()) pulseEl(b, 'is-pop', 320);
       renderSections();
     });
     return b;
   };
 
-  bar.append(makeBtn('all', 'All', ANIMATIONS.length));
-  SECTIONS.forEach((sec) => {
-    bar.append(makeBtn(sec.key, sec.shortTitle, sectionItems(sec).length));
+  bar.append(makePrimaryBtn('all', 'All', ANIMATIONS.length));
+  primarySections.forEach((sec) => {
+    bar.append(makePrimaryBtn(sec.key, sec.shortTitle, sectionItems(sec).length));
   });
-}
 
-function renderDirectory() {
-  const grid = document.getElementById('dir-grid');
-  grid.innerHTML = '';
+  // #86 Chevron Mega Menu + #41 Origin-Aware Menu for the remaining 7 sections
+  const moreWrap = document.createElement('div');
+  moreWrap.className = 'seg-more-wrap';
+  moreWrap.dataset.align = 'right';
 
-  SECTIONS.forEach((sec) => {
+  const moreBtn = document.createElement('button');
+  moreBtn.type = 'button';
+  moreBtn.className = 'seg-btn seg-more-btn';
+  moreBtn.id = 'seg-more-btn';
+  moreBtn.setAttribute('aria-expanded', 'false');
+  moreBtn.setAttribute('aria-controls', 'seg-more-menu');
+  moreBtn.setAttribute('aria-pressed', 'false');
+
+  const moreMenu = document.createElement('div');
+  moreMenu.className = 'seg-more-menu';
+  moreMenu.id = 'seg-more-menu';
+  moreMenu.setAttribute('role', 'region');
+  moreMenu.setAttribute('aria-label', 'More animation categories');
+
+  const menuHead = document.createElement('div');
+  menuHead.className = 'seg-more-head';
+  menuHead.innerHTML = `<span>More categories</span><span class="seg-more-sub">${moreSections.length} sections</span>`;
+  moreMenu.append(menuHead);
+
+  const menuGrid = document.createElement('div');
+  menuGrid.className = 'seg-more-grid';
+
+  moreSections.forEach((sec, idx) => {
     const count = sectionItems(sec).length;
-    const link = document.createElement('a');
-    link.href = `#sec-${sec.key}`;
-    link.className = 'dir-link';
-    link.innerHTML = `
-      <div class="dir-link-top">
-        <span class="dir-num">${sec.num}</span>
-        <span class="cell-tag" data-tag="${sec.tag}">${count}</span>
-      </div>
-      <div class="dir-name">
-        <span>${sec.shortTitle}</span>
-        <span class="dir-arr" aria-hidden="true">→</span>
-      </div>`;
-    // #71 Spotlight Card fine-pointer glow
-    link.addEventListener('pointermove', (e) => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'seg-more-item';
+    item.dataset.section = sec.key;
+    item.style.setProperty('--i', String(idx));
+    item.setAttribute('aria-pressed', String(state.section === sec.key));
+    item.innerHTML = `
+      <span class="seg-more-num">${sec.num}</span>
+      <span class="seg-more-name">${sec.shortTitle}</span>
+      <span class="cell-tag" data-tag="${sec.tag}">${count}</span>
+      <span class="seg-more-arr" aria-hidden="true">→</span>`;
+    // #71 Spotlight Card fine-pointer hover glow
+    item.addEventListener('pointermove', (e) => {
       if (!finePtr() || reduced()) return;
-      const r = link.getBoundingClientRect();
-      link.style.setProperty('--sx', `${e.clientX - r.left}px`);
-      link.style.setProperty('--sy', `${e.clientY - r.top}px`);
+      const r = item.getBoundingClientRect();
+      item.style.setProperty('--sx', `${e.clientX - r.left}px`);
+      item.style.setProperty('--sy', `${e.clientY - r.top}px`);
     });
-    grid.append(link);
+    item.addEventListener('click', () => {
+      state.section = sec.key;
+      setMenuOpen(false);
+      syncFilterUI(false);
+      if (!reduced()) pulseEl(moreBtn, 'is-pop', 320);
+      renderSections();
+    });
+    menuGrid.append(item);
   });
+
+  const allResetItem = document.createElement('button');
+  allResetItem.type = 'button';
+  allResetItem.className = 'seg-more-item seg-more-all';
+  allResetItem.dataset.section = 'all';
+  allResetItem.style.setProperty('--i', String(moreSections.length));
+  allResetItem.innerHTML = `
+    <span class="seg-more-num">ALL</span>
+    <span class="seg-more-name">Show all 14</span>
+    <span class="seg-more-arr" aria-hidden="true">↗</span>`;
+  allResetItem.addEventListener('pointermove', (e) => {
+    if (!finePtr() || reduced()) return;
+    const r = allResetItem.getBoundingClientRect();
+    allResetItem.style.setProperty('--sx', `${e.clientX - r.left}px`);
+    allResetItem.style.setProperty('--sy', `${e.clientY - r.top}px`);
+  });
+  allResetItem.addEventListener('click', () => {
+    state.section = 'all';
+    setMenuOpen(false);
+    syncFilterUI(false);
+    renderSections();
+  });
+  menuGrid.append(allResetItem);
+
+  moreMenu.append(menuGrid);
+  moreWrap.append(moreBtn, moreMenu);
+  bar.append(moreWrap);
+
+  const updateMenuAlign = () => {
+    const br = moreBtn.getBoundingClientRect();
+    const menuW = Math.min(430, window.innerWidth - 28);
+    // Align from the side with enough viewport room so origin-aware popover stays on-screen
+    if (br.right < menuW + 12) moreWrap.dataset.align = 'left';
+    else moreWrap.dataset.align = 'right';
+  };
+
+  const setMenuOpen = (open) => {
+    if (open) updateMenuAlign();
+    moreWrap.classList.toggle('is-open', open);
+    moreBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  const movePill = (target, instant = false) => {
+    if (!target) { pill.style.opacity = '0'; return; }
+    // Measure layout offsets so transform animations (is-pop scale) never skew pill size or position
+    let left = 0;
+    let top = 0;
+    let el = target;
+    while (el && el !== bar) {
+      left += el.offsetLeft;
+      top += el.offsetTop;
+      el = el.offsetParent;
+    }
+    const width = target.offsetWidth;
+    const height = target.offsetHeight;
+    if (!width || !height) return;
+    const goingRight = left >= prevLeft;
+    prevLeft = left;
+    pill.style.opacity = '1';
+    if (instant || reduced()) {
+      pill.style.transition = 'none';
+    } else {
+      // Leading edge moves immediately; trailing edge catches up ~70ms later (#38 Tab Pill Glide)
+      pill.style.transition = goingRight
+        ? 'left 300ms 70ms cubic-bezier(0.22,1,0.36,1), width 240ms cubic-bezier(0.22,1,0.36,1), top 240ms cubic-bezier(0.22,1,0.36,1), height 240ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease'
+        : 'left 230ms cubic-bezier(0.22,1,0.36,1), width 300ms 70ms cubic-bezier(0.22,1,0.36,1), top 240ms cubic-bezier(0.22,1,0.36,1), height 240ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease';
+    }
+    pill.style.left = `${left}px`;
+    pill.style.top = `${top}px`;
+    pill.style.width = `${width}px`;
+    pill.style.height = `${height}px`;
+  };
+
+  syncFilterUI = (instant = false) => {
+    const activeMoreSec = moreKeys.has(state.section)
+      ? moreSections.find((s) => s.key === state.section)
+      : null;
+
+    bar.querySelectorAll('.seg-btn:not(.seg-more-btn)').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.section === state.section));
+    });
+    moreMenu.querySelectorAll('.seg-more-item:not(.seg-more-all)').forEach((item) => {
+      item.setAttribute('aria-pressed', String(item.dataset.section === state.section));
+    });
+
+    if (activeMoreSec) {
+      moreBtn.setAttribute('aria-pressed', 'true');
+      moreBtn.innerHTML = `<span>${activeMoreSec.shortTitle}</span><span class="seg-count">${sectionItems(activeMoreSec).length}</span><span class="seg-chev" aria-hidden="true">⌄</span>`;
+    } else {
+      moreBtn.setAttribute('aria-pressed', 'false');
+      moreBtn.innerHTML = `<span>More</span><span class="seg-count">+${moreSections.length}</span><span class="seg-chev" aria-hidden="true">⌄</span>`;
+    }
+
+    const activeTarget = activeMoreSec
+      ? moreBtn
+      : bar.querySelector(`.seg-btn[data-section="${state.section}"]`);
+
+    requestAnimationFrame(() => movePill(activeTarget, instant));
+  };
+
+  moreBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = !moreWrap.classList.contains('is-open');
+    setMenuOpen(open);
+    if (!reduced()) pulseEl(moreBtn, 'is-pop', 280);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!moreWrap.contains(e.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && moreWrap.classList.contains('is-open')) {
+      setMenuOpen(false);
+      moreBtn.focus();
+    }
+  });
+
+  let rzTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(() => {
+      if (moreWrap.classList.contains('is-open')) updateMenuAlign();
+      syncFilterUI(true);
+    }, 60);
+  });
+
+  syncFilterUI(true);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncFilterUI(true));
+  }
 }
 
 function observeReveals(nodes) {
@@ -158,11 +333,9 @@ function observeReveals(nodes) {
 
 function renderSections() {
   const root = document.getElementById('sections-root');
-  const dirCard = document.getElementById('dir-card');
   const totalMeta = document.getElementById('total-meta');
   const q = state.query.trim().toLowerCase();
 
-  dirCard.hidden = state.section !== 'all' || Boolean(q);
   root.innerHTML = '';
   liveCells = [];
 
@@ -191,9 +364,7 @@ function renderSections() {
       state.query = '';
       document.getElementById('anim-search').value = '';
       document.getElementById('search-clear').hidden = true;
-      document.querySelectorAll('.seg-btn').forEach((b) =>
-        b.setAttribute('aria-pressed', String(b.dataset.section === 'all'))
-      );
+      syncFilterUI(false);
       renderSections();
     });
     root.append(empty);
@@ -378,7 +549,6 @@ function wireChromeEffects() {
 
 function init() {
   renderFilterBar();
-  renderDirectory();
   renderSections();
   wireChromeEffects();
 
