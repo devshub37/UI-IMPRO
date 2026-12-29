@@ -144,19 +144,21 @@
   animation: scb-dip 1.6s ease-in-out infinite;
 }
 
-/* Toolbar: Auto wave on LEFT with #03 Jelly + #66 Live Pulse Beacon */
+/* Floating constant Auto wave button (bottom-left) with #03 Jelly + #66 Live Pulse Beacon */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
   gap: 14px 28px;
-  margin-block: 24px 16px;
+  margin-block: 20px 14px;
 }
 
 .wave-btn {
-  order: -1;
-  position: relative;
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 90;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -173,8 +175,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  box-shadow: 0 3px 0 #3f2616;
-  flex-shrink: 0;
+  box-shadow: 0 3px 0 #3f2616, 0 10px 22px -10px rgba(20, 20, 20, 0.38);
   transition: border-color 220ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
 }
 .wave-btn:hover {
@@ -185,7 +186,7 @@
   background: var(--blue);
   border-color: #1b47b5;
   color: #fffdf6;
-  box-shadow: 0 3px 0 #0f2a76;
+  box-shadow: 0 3px 0 #0f2a76, 0 10px 22px -10px rgba(15, 42, 118, 0.48);
 }
 .wave-btn[aria-pressed="true"]:hover {
   background: #2156cf;
@@ -617,7 +618,7 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
-  margin-bottom: 48px;
+  margin-bottom: 78px;
 }
 
 .poster-sheet {
@@ -2273,7 +2274,7 @@
   color: var(--ink);
 }
 .cart-clear-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-body.is-cart-open .toast-region { left: 16px; right: auto; }
+body.is-cart-open .toast-region { left: 18px; right: auto; bottom: 72px; }
 
 /* ── Phone & Compact 3-Column Responsive Layout ────────────────────────── */
 html { -webkit-text-size-adjust: 100%; }
@@ -2349,7 +2350,14 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   .hero p { font-size: 14px; line-height: 1.45; }
 
   .toolbar { margin-block: 14px 12px; gap: 10px 12px; }
-  .wave-btn { min-width: 142px; min-height: 38px; padding: 0 13px; font-size: 10.5px; }
+  .wave-btn {
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 10.5px;
+  }
   .search-wrap { width: 40px; height: 40px; }
   .search-toggle { width: 37px; height: 37px; }
 
@@ -2373,7 +2381,7 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   }
   .seg-more-grid { grid-template-columns: 1fr; }
 
-  .sections-root { gap: 18px; margin-bottom: 36px; }
+  .sections-root { gap: 18px; margin-bottom: 64px; }
   .poster-sheet { border-radius: 10px; scroll-margin-top: 66px; }
   .poster-head { padding: 14px 12px 12px; gap: 8px; align-items: flex-start; }
   .poster-title { font-size: 21px; }
