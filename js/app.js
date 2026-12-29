@@ -917,12 +917,15 @@ function init() {
     }
   });
 
-  // Auto wave toggle (left toolbar button) with #03 Jelly effect
+  // Floating bottom-left Auto toggle with #03 Jelly effect
   const waveBtn = document.getElementById('wave-toggle');
   const waveLbl = document.getElementById('wave-label');
   const syncWave = () => {
+    const label = `Auto wave: ${state.autoWave ? 'ON' : 'OFF'}`;
     waveBtn.setAttribute('aria-pressed', String(state.autoWave));
-    waveLbl.textContent = `Auto wave: ${state.autoWave ? 'ON' : 'OFF'}`;
+    waveBtn.setAttribute('aria-label', label);
+    waveBtn.title = label;
+    waveLbl.textContent = 'Auto';
     if (state.autoWave) startAutoWave();
     else stopAutoWave();
   };
