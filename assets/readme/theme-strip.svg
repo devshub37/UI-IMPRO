@@ -1,88 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="UI IMPRO Warm Paper Stationery palette and typography tokens.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 238" width="1200" height="238" role="img" aria-label="UI IMPRO Day (Warm Paper Stationery) and Night (Warm Obsidian) palette and typography tokens.">
   <defs>
     <clipPath id="tok-clip">
-      <rect x="0.75" y="0.75" width="1198.5" height="130.5" rx="14.25"/>
+      <rect x="0.75" y="0.75" width="1198.5" height="236.5" rx="14.25"/>
     </clipPath>
     <style>
-      .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    </style>
+  .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
   </defs>
-
   <g clip-path="url(#tok-clip)">
-    <rect x="0" y="0" width="1200" height="132" fill="#f5f1ea"/>
-    <line x1="0" y1="38" x2="1200" y2="38" stroke="#141414" stroke-opacity="0.11" stroke-width="1"/>
-
+    <rect width="1200" height="238" fill="#f5f1ea"/>
+    <line x1="0" y1="38" x2="1200" y2="38" stroke="#141414" stroke-opacity="0.12" stroke-width="1"/>
     <circle cx="28" cy="19.5" r="4" fill="#ef4423"/>
-    <text x="41" y="23.5" fill="#141414" font-size="10.5" font-weight="700" letter-spacing="0.85" class="mono">WARM PAPER STATIONERY TOKENS</text>
-    <text x="1174" y="23.5" text-anchor="end" fill="#5c5850" font-size="10.5" font-weight="600" class="mono">Bricolage Grotesque · Plus Jakarta Sans · JetBrains Mono</text>
-
-    <!-- 8 swatch cards: w=136, gap=10, start=21 -->
-    <!-- Paper -->
-    <g transform="translate(21 50)">
+    <text x="41" y="23.5" fill="#141414" font-size="10.5" font-weight="700" letter-spacing="0.85" class="mono">DAY &amp; NIGHT DESIGN SYSTEM TOKENS</text>
+    <text x="1174" y="23.5" text-anchor="end" fill="#5c5850" font-size="10.2" font-weight="600" class="mono">Bricolage Grotesque · Plus Jakarta Sans · JetBrains Mono</text>
+    <text x="22" y="57" fill="#5c5850" font-size="9.5" font-weight="700" letter-spacing="0.7" class="mono">☀ DAY — WARM PAPER STATIONERY</text>
+    
+    <g transform="translate(21 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f0f1e6" stroke="#141414" stroke-opacity="0.1"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Paper</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#f0f1e6</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--paper</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f0f1e6" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Paper</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#f0f1e6</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">--paper</text>
     </g>
-    <!-- Specimen -->
-    <g transform="translate(167 50)">
+    <g transform="translate(167 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f5f1ea" stroke="#141414" stroke-opacity="0.1"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Specimen</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#f5f1ea</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--specimen</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f5f1ea" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Specimen</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#f5f1ea</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">--specimen</text>
     </g>
-    <!-- Card -->
-    <g transform="translate(313 50)">
+    <g transform="translate(313 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Card</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#fffdf6</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--card</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#fffdf6" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Card</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#fffdf6</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">--card</text>
     </g>
-    <!-- Ink -->
-    <g transform="translate(459 50)">
+    <g transform="translate(459 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#141414"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Ink</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#141414</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--ink</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#141414" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Ink</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#141414</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">--ink</text>
     </g>
-    <!-- Hero Pink -->
-    <g transform="translate(605 50)">
+    <g transform="translate(605 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#c2316b"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Hero Pink</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#c2316b</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">.hero</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#c2316b" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Hero Pink</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#c2316b</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">.hero</text>
     </g>
-    <!-- Coral -->
-    <g transform="translate(751 50)">
+    <g transform="translate(751 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#ef4423"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Coral</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#ef4423</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--coral</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#ef4423" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Coral</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#ef4423</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">--coral</text>
     </g>
-    <!-- Wave Blue -->
-    <g transform="translate(897 50)">
+    <g transform="translate(897 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#2a67ee"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Wave Blue</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#2a67ee</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">--blue</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#2a67ee" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Wave Blue</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#2a67ee</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">--blue</text>
     </g>
-    <!-- Cart Green -->
-    <g transform="translate(1043 50)">
+    <g transform="translate(1043 66)">
       <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
-      <rect x="6" y="6" width="124" height="30" rx="5" fill="#1b7847"/>
-      <text x="10" y="51" fill="#141414" font-size="11.5" font-weight="700" class="disp">Cart Green</text>
-      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="10" font-weight="600" class="mono">#1b7847</text>
-      <text x="10" y="62.5" fill="#767168" font-size="8.5" font-weight="600" class="mono">.cell-add</text>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#1b7847" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Cart Green</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#1b7847</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">.cell-add</text>
+    </g>
+    <text x="22" y="154" fill="#5c5850" font-size="9.5" font-weight="700" letter-spacing="0.7" class="mono">☾ NIGHT — WARM OBSIDIAN (CREAM DEMO TRAYS)</text>
+    
+    <g transform="translate(21 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#121210" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Obsidian</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#121210</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">dark --paper</text>
+    </g>
+    <g transform="translate(167 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#1a1917" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Sheet</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#1a1917</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">dark --specimen</text>
+    </g>
+    <g transform="translate(313 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#23221f" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Surface</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#23221f</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">dark --card</text>
+    </g>
+    <g transform="translate(459 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f4efe6" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Chalk Ink</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#f4efe6</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">dark --ink</text>
+    </g>
+    <g transform="translate(605 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#6f193c" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Wine Hero</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#6f193c</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">dark .hero</text>
+    </g>
+    <g transform="translate(751 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#f5f1ea" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Stage Tray</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#f5f1ea</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">demo inset</text>
+    </g>
+    <g transform="translate(897 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#ffbaab" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Peach Hint</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#ffbaab</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">accent tint</text>
+    </g>
+    <g transform="translate(1043 162)">
+      <rect width="136" height="68" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12"/>
+      <rect x="6" y="6" width="124" height="30" rx="5" fill="#ef4423" stroke="#141414" stroke-opacity="0.14"/>
+      <text x="10" y="51" fill="#141414" font-size="11.2" font-weight="700" class="disp">Coral Rim</text>
+      <text x="126" y="51" text-anchor="end" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">#ef4423</text>
+      <text x="10" y="62.5" fill="#767168" font-size="8.2" font-weight="600" class="mono">active glow</text>
     </g>
   </g>
-
-  <rect x="0.75" y="0.75" width="1198.5" height="130.5" rx="14.25" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="236.5" rx="14.25" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
 </svg>

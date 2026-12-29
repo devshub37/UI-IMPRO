@@ -4,157 +4,130 @@
       <rect x="0.75" y="0.75" width="1198.5" height="320.5" rx="14.25"/>
     </clipPath>
     <style>
-      .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      .p-dot { animation: pd 2s ease-in-out infinite; }
+      @keyframes pd { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) { .p-dot { animation: none !important; } }
     </style>
   </defs>
-
   <g clip-path="url(#sheet-clip)">
-    <!-- Cream specimen sheet surface -->
-    <rect x="0" y="0" width="1200" height="322" fill="#f5f1ea"/>
-
-    <!-- Poster header -->
-    <circle cx="32" cy="36" r="4.5" fill="#ef4423"/>
+    <rect width="1200" height="322" fill="#f5f1ea"/>
+    <circle class="p-dot" cx="32" cy="36" r="4.5" fill="#ef4423"/>
     <text x="46" y="40" fill="#ef4423" font-size="11" font-weight="700" letter-spacing="0.9" class="mono">SPECIMEN SHEET · 01 — 14</text>
     <text x="262" y="42.5" fill="#141414" font-size="22" font-weight="700" letter-spacing="-0.6" class="disp">All 14 Animation Categories</text>
     <text x="1172" y="40" text-anchor="end" fill="#5c5850" font-size="10.5" font-weight="600" letter-spacing="0.8" class="mono">LIVE DEMOS · 1-CLICK PROMPT COPY</text>
-
-    <!-- Uniform 1px hairline grid rules (7 cols × 2 rows) -->
     <g stroke="#141414" stroke-opacity="0.12" stroke-width="1">
       <line x1="0" y1="72" x2="1200" y2="72"/>
       <line x1="0" y1="175" x2="1200" y2="175"/>
       <line x1="0" y1="278" x2="1200" y2="278"/>
-      <line x1="171.4" y1="72" x2="171.4" y2="278"/>
-      <line x1="342.8" y1="72" x2="342.8" y2="278"/>
-      <line x1="514.3" y1="72" x2="514.3" y2="278"/>
-      <line x1="685.7" y1="72" x2="685.7" y2="278"/>
-      <line x1="857.1" y1="72" x2="857.1" y2="278"/>
-      <line x1="1028.6" y1="72" x2="1028.6" y2="278"/>
+      <line x1="171.4" y1="72" x2="171.4" y2="278"/><line x1="342.9" y1="72" x2="342.9" y2="278"/><line x1="514.3" y1="72" x2="514.3" y2="278"/><line x1="685.7" y1="72" x2="685.7" y2="278"/><line x1="857.1" y1="72" x2="857.1" y2="278"/><line x1="1028.6" y1="72" x2="1028.6" y2="278"/>
     </g>
-
-    <!-- Row 1 (01–07) -->
-    <!-- 01 BTN -->
-    <g transform="translate(0 72)">
+    
+    <g transform="translate(0.0 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">01</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#d63516"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">BTN</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">BTN</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Buttons</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">PRESS · HOVER</text>
     </g>
-    <!-- 02 UI -->
     <g transform="translate(171.4 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">02</text>
       <rect x="121" y="12" width="34" height="19" rx="4" fill="#1b7847"/>
-      <text x="138" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">UI</text>
+      <text x="138.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">UI</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">UI Controls</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">TABS · MENUS</text>
     </g>
-    <!-- 03 TXT -->
-    <g transform="translate(342.8 72)">
+    <g transform="translate(342.9 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">03</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#eab01e" stroke="#d19b12" stroke-width="1"/>
-      <text x="134" y="25" text-anchor="middle" fill="#1a1406" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">TXT</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#1a1406" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">TXT</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Text &amp; Type</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">HEADLINES · ROLL</text>
     </g>
-    <!-- 04 SCR -->
     <g transform="translate(514.3 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">04</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#7b2d6f"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">SCR</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">SCR</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Scroll FX</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">PROGRESS · DEPTH</text>
     </g>
-    <!-- 05 TRN -->
     <g transform="translate(685.7 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">05</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#2a67ee"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">TRN</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">TRN</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Transitions</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">WIPES · DRAWERS</text>
     </g>
-    <!-- 06 CUR -->
     <g transform="translate(857.1 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">06</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#6d3be8"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">CUR</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">CUR</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Cursor FX</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">TRAILS · DOCK</text>
     </g>
-    <!-- 07 IMG -->
     <g transform="translate(1028.6 72)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">07</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#c2316b"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">IMG</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">IMG</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Media &amp; Images</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">FOCUS · MASKS</text>
     </g>
-
-    <!-- Row 2 (08–14) -->
-    <!-- 08 LDR -->
-    <g transform="translate(0 175)">
+    <g transform="translate(0.0 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">08</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#11697a"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">LDR</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">LDR</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Loaders</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">SPINNERS · STEPS</text>
     </g>
-    <!-- 09 SVG -->
     <g transform="translate(171.4 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">09</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#3f6a20"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">SVG</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">SVG</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">SVG &amp; Paths</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">STROKES · BEAMS</text>
     </g>
-    <!-- 10 3D -->
-    <g transform="translate(342.8 175)">
+    <g transform="translate(342.9 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">10</text>
       <rect x="121" y="12" width="34" height="19" rx="4" fill="#141414"/>
-      <text x="138" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">3D</text>
+      <text x="138.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">3D</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">3D &amp; Depth</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">FLIPS · GLOBE</text>
     </g>
-    <!-- 11 FX -->
     <g transform="translate(514.3 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">11</text>
       <rect x="121" y="12" width="34" height="19" rx="4" fill="#6e472b"/>
-      <text x="138" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">FX</text>
+      <text x="138.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">FX</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Ambient FX</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">AURORA · METEORS</text>
     </g>
-    <!-- 12 DATA -->
     <g transform="translate(685.7 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">12</text>
       <rect x="107" y="12" width="48" height="19" rx="4" fill="#0f766e"/>
-      <text x="131" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">DATA</text>
+      <text x="131.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">DATA</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Charts &amp; Data</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">BARS · RINGS</text>
     </g>
-    <!-- 13 FRM -->
     <g transform="translate(857.1 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">13</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#b54708"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">FRM</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">FRM</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Forms &amp; Inputs</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">LABELS · OTP</text>
     </g>
-    <!-- 14 LYT -->
     <g transform="translate(1028.6 175)">
       <text x="16" y="25" fill="#767168" font-size="10.5" font-weight="600" class="mono">14</text>
       <rect x="113" y="12" width="42" height="19" rx="4" fill="#24488a"/>
-      <text x="134" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">LYT</text>
+      <text x="134.0" y="25" text-anchor="middle" fill="#fffdf6" font-size="9.5" font-weight="700" letter-spacing="0.6" class="mono">LYT</text>
       <text x="16" y="61" fill="#141414" font-size="15.5" font-weight="700" letter-spacing="-0.3" class="disp">Layout &amp; Lists</text>
       <text x="16" y="83" fill="#5c5850" font-size="9.5" font-weight="600" class="mono">TOASTS · BENTO</text>
     </g>
-
-    <!-- Poster footer bar -->
     <rect x="0" y="278" width="1200" height="44" fill="#fffdf6"/>
-    <text x="28" y="304" fill="#5c5850" font-size="12" font-weight="500" class="sans">Hover, click, drag any live demo — tap <tspan font-weight="700" fill="#141414">+</tspan> to collect prompts in <tspan font-weight="700" fill="#141414">Your cart</tspan>, or <tspan font-weight="700" fill="#141414">Copy</tspan> for one.</text>
-    <rect x="1076" y="289" width="96" height="22" rx="11" fill="#f5f1ea" stroke="#141414" stroke-opacity="0.18" stroke-width="1"/>
+    <text x="28" y="304" fill="#5c5850" font-size="12" font-weight="500" class="sans">Hover, click, or drag any live demo — tap <tspan font-weight="700" fill="#141414">+</tspan> to collect prompts in <tspan font-weight="700" fill="#141414">Your cart</tspan>, or <tspan font-weight="700" fill="#141414">Copy</tspan> for one.</text>
+    <rect x="1076" y="289" width="96" height="22" rx="11" fill="#f5f1ea" stroke="rgba(20,20,20,0.18)" stroke-width="1"/>
     <text x="1124" y="303.5" text-anchor="middle" fill="#141414" font-size="10" font-weight="700" letter-spacing="0.5" class="mono">14 SECTIONS</text>
   </g>
-
   <rect x="0.75" y="0.75" width="1198.5" height="320.5" rx="14.25" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
 </svg>

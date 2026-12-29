@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 248" width="1200" height="248" role="img" aria-label="UI IMPRO live animated specimen preview cards: Press Down, Wave Bars Loader, Sliding Roll, and Day / Night Morph.">
+  <defs>
+    <clipPath id="sc-clip">
+      <rect x="0.75" y="0.75" width="1198.5" height="246.5" rx="15"/>
+    </clipPath>
+    <clipPath id="roll-clip">
+      <rect x="86" y="42" width="112" height="28" rx="6"/>
+    </clipPath>
+    <style>
+  .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      .press-top { animation: p-dn 2.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+      @keyframes p-dn { 0%, 58%, 100% { transform: translateY(0); } 72%, 84% { transform: translateY(5px); } }
+      .wb1 { animation: w-bar 1.1s ease-in-out infinite; transform-origin: 96px 56px; }
+      .wb2 { animation: w-bar 1.1s 0.14s ease-in-out infinite; transform-origin: 112px 56px; }
+      .wb3 { animation: w-bar 1.1s 0.28s ease-in-out infinite; transform-origin: 128px 56px; }
+      .wb4 { animation: w-bar 1.1s 0.42s ease-in-out infinite; transform-origin: 144px 56px; }
+      .wb5 { animation: w-bar 1.1s 0.56s ease-in-out infinite; transform-origin: 160px 56px; }
+      @keyframes w-bar { 0%, 100% { transform: scaleY(0.32); } 50% { transform: scaleY(1); } }
+      .roll-strip { animation: r-up 4.8s cubic-bezier(0.22,1,0.36,1) infinite; }
+      @keyframes r-up {
+        0%, 24% { transform: translateY(0px); }
+        33%, 57% { transform: translateY(-28px); }
+        66%, 90% { transform: translateY(-56px); }
+        100% { transform: translateY(0px); }
+      }
+      .dm-knob { animation: dm-mv 3.6s cubic-bezier(0.22,1,0.36,1) infinite; }
+      @keyframes dm-mv { 0%, 40%, 100% { transform: translateX(0px); } 52%, 90% { transform: translateX(28px); } }
+      .dm-bg { animation: dm-col 3.6s ease-in-out infinite; }
+      @keyframes dm-col { 0%, 40%, 100% { fill: #fffdf6; } 52%, 90% { fill: #141418; } }
+      .dm-circle { animation: dm-kc 3.6s ease-in-out infinite; }
+      @keyframes dm-kc { 0%, 40%, 100% { fill: #ef4423; } 52%, 90% { fill: #23221f; } }
+      .dm-rays { transform-origin: 18px 18px; animation: dm-ro 3.6s ease-in-out infinite; }
+      @keyframes dm-ro { 0%, 40%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 52%, 90% { opacity: 0; transform: scale(0.3) rotate(50deg); } }
+      .dm-cut { animation: dm-ct 3.6s cubic-bezier(0.22,1,0.36,1) infinite; }
+      @keyframes dm-ct { 0%, 40%, 100% { opacity: 0; transform: translate(8px, -8px); } 52%, 90% { opacity: 1; transform: translate(2.6px, -2.6px); } }
+      .dm-st { animation: dm-so 3.6s ease-in-out infinite; }
+      @keyframes dm-so { 0%, 40%, 100% { opacity: 0; } 52%, 90% { opacity: 1; } }
+      .live-dot { animation: ld 1.8s ease-in-out infinite; }
+      @keyframes ld { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) {
+        .press-top, .wb1, .wb2, .wb3, .wb4, .wb5, .roll-strip, .dm-knob, .dm-bg, .dm-circle, .dm-rays, .dm-cut, .dm-st, .live-dot { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#sc-clip)">
+    <rect x="0" y="0" width="1200" height="248" fill="#f5f1ea"/>
+    <line x1="0" y1="42" x2="1200" y2="42" stroke="#141414" stroke-opacity="0.12" stroke-width="1"/>
+    <circle class="live-dot" cx="28" cy="21" r="4.2" fill="#ef4423"/>
+    <text x="41" y="25" fill="#ef4423" font-size="10.5" font-weight="700" letter-spacing="0.9" class="mono">LIVE SPECIMEN PREVIEW</text>
+    <text x="1174" y="25" text-anchor="end" fill="#5c5850" font-size="10.5" font-weight="600" class="mono">PURE CSS · SVG · ZERO LIBRARIES</text>
+
+    <!-- Vertical cell separators -->
+    <g stroke="#141414" stroke-opacity="0.12" stroke-width="1">
+      <line x1="300" y1="42" x2="300" y2="248"/>
+      <line x1="600" y1="42" x2="600" y2="248"/>
+      <line x1="900" y1="42" x2="900" y2="248"/>
+    </g>
+
+    <!-- CARD 1: Press Down -->
+    <g transform="translate(0 42)">
+      <text x="18" y="24" fill="#767168" font-size="10" font-weight="600" class="mono">01</text>
+      <rect x="206" y="10" width="22" height="22" rx="6" fill="#fffdf6" stroke="#141414" stroke-opacity="0.18"/>
+      <text x="217" y="25" text-anchor="middle" fill="#141414" font-size="12" font-weight="700" class="mono">+</text>
+      <rect x="234" y="10" width="48" height="22" rx="6" fill="#fffdf6" stroke="#141414" stroke-opacity="0.18"/>
+      <text x="258" y="24.5" text-anchor="middle" fill="#141414" font-size="9" font-weight="700" class="mono">COPY</text>
+
+      <rect x="18" y="40" width="264" height="92" rx="9" fill="#f5f1ea" stroke="rgba(20,20,20,0.08)"/>
+      <g transform="translate(22 30)">
+        <rect x="78" y="42" width="100" height="36" rx="18" fill="#ef4423"/>
+        <g class="press-top">
+          <rect x="78" y="37" width="100" height="36" rx="18" fill="#141414"/>
+          <text x="128" y="60" text-anchor="middle" fill="#fffdf6" font-size="13" font-weight="700" class="sans">Press</text>
+        </g>
+      </g>
+
+      <rect x="18" y="142" width="264" height="48" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.10"/>
+      <text x="30" y="164" fill="#141414" font-size="13" font-weight="700" class="disp">Press Down</text>
+      <rect x="232" y="150" width="38" height="17" rx="4" fill="#d63516"/>
+      <text x="251" y="161.5" text-anchor="middle" fill="#fffdf6" font-size="8.5" font-weight="700" class="mono">BTN</text>
+      <text x="30" y="180" fill="#5c5850" font-size="10.5" font-weight="500" class="sans">Clicks crisply into its coral shadow.</text>
+    </g>
+
+    <!-- CARD 2: Wave Bars Loader -->
+    <g transform="translate(300 42)">
+      <text x="18" y="24" fill="#767168" font-size="10" font-weight="600" class="mono">02</text>
+      <rect x="206" y="10" width="22" height="22" rx="6" fill="#1b7847"/>
+      <text x="217" y="24.5" text-anchor="middle" fill="#fffdf6" font-size="11" font-weight="700" class="mono">✓</text>
+      <rect x="234" y="10" width="48" height="22" rx="6" fill="#fffdf6" stroke="#141414" stroke-opacity="0.18"/>
+      <text x="258" y="24.5" text-anchor="middle" fill="#141414" font-size="9" font-weight="700" class="mono">COPY</text>
+
+      <rect x="18" y="40" width="264" height="92" rx="9" fill="#f5f1ea" stroke="rgba(20,20,20,0.08)"/>
+      <g transform="translate(22 30)">
+        <rect class="wb1" x="92" y="34" width="8" height="44" rx="4" fill="#141414"/>
+        <rect class="wb2" x="108" y="34" width="8" height="44" rx="4" fill="#ef4423"/>
+        <rect class="wb3" x="124" y="34" width="8" height="44" rx="4" fill="#141414"/>
+        <rect class="wb4" x="140" y="34" width="8" height="44" rx="4" fill="#ef4423"/>
+        <rect class="wb5" x="156" y="34" width="8" height="44" rx="4" fill="#141414"/>
+      </g>
+
+      <rect x="18" y="142" width="264" height="48" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.10"/>
+      <text x="30" y="164" fill="#141414" font-size="13" font-weight="700" class="disp">Wave Bars Loader</text>
+      <rect x="232" y="150" width="38" height="17" rx="4" fill="#11697a"/>
+      <text x="251" y="161.5" text-anchor="middle" fill="#fffdf6" font-size="8.5" font-weight="700" class="mono">LDR</text>
+      <text x="30" y="180" fill="#5c5850" font-size="10.5" font-weight="500" class="sans">Rhythmic wait bars with zero JS.</text>
+    </g>
+
+    <!-- CARD 3: Sliding Word Roll -->
+    <g transform="translate(600 42)">
+      <text x="18" y="24" fill="#767168" font-size="10" font-weight="600" class="mono">03</text>
+      <rect x="206" y="10" width="22" height="22" rx="6" fill="#fffdf6" stroke="#141414" stroke-opacity="0.18"/>
+      <text x="217" y="25" text-anchor="middle" fill="#141414" font-size="12" font-weight="700" class="mono">+</text>
+      <rect x="234" y="10" width="48" height="22" rx="6" fill="#ef4423"/>
+      <text x="258" y="24.5" text-anchor="middle" fill="#fffdf6" font-size="8.5" font-weight="700" class="mono">DONE</text>
+
+      <rect x="18" y="40" width="264" height="92" rx="9" fill="#f5f1ea" stroke="rgba(20,20,20,0.08)"/>
+      <g transform="translate(22 30)">
+        <rect x="64" y="37" width="128" height="38" rx="19" fill="#141414"/>
+        <g clip-path="url(#roll-clip)" transform="translate(-14 0)">
+          <g class="roll-strip">
+            <text x="142" y="61" text-anchor="middle" fill="#fffdf6" font-size="13" font-weight="700" letter-spacing="0.8" class="mono">CRAFT</text>
+            <text x="142" y="89" text-anchor="middle" fill="#ffbaab" font-size="13" font-weight="700" letter-spacing="0.8" class="mono">MOTION</text>
+            <text x="142" y="117" text-anchor="middle" fill="#fffdf6" font-size="13" font-weight="700" letter-spacing="0.8" class="mono">ALIVE</text>
+          </g>
+        </g>
+      </g>
+
+      <rect x="18" y="142" width="264" height="48" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.10"/>
+      <text x="30" y="164" fill="#141414" font-size="13" font-weight="700" class="disp">Slot Word Shuffle</text>
+      <rect x="232" y="150" width="38" height="17" rx="4" fill="#eab01e"/>
+      <text x="251" y="161.5" text-anchor="middle" fill="#1a1406" font-size="8.5" font-weight="700" class="mono">TXT</text>
+      <text x="30" y="180" fill="#5c5850" font-size="10.5" font-weight="500" class="sans">Smooth vertical slot roll cadence.</text>
+    </g>
+
+    <!-- CARD 4: Day / Night Morph -->
+    <g transform="translate(900 42)">
+      <text x="18" y="24" fill="#767168" font-size="10" font-weight="600" class="mono">04</text>
+      <rect x="206" y="10" width="22" height="22" rx="6" fill="#fffdf6" stroke="#141414" stroke-opacity="0.18"/>
+      <text x="217" y="25" text-anchor="middle" fill="#141414" font-size="12" font-weight="700" class="mono">+</text>
+      <rect x="234" y="10" width="48" height="22" rx="6" fill="#fffdf6" stroke="#141414" stroke-opacity="0.18"/>
+      <text x="258" y="24.5" text-anchor="middle" fill="#141414" font-size="9" font-weight="700" class="mono">COPY</text>
+
+      <rect x="18" y="40" width="264" height="92" rx="9" fill="#f5f1ea" stroke="rgba(20,20,20,0.08)"/>
+      <g transform="translate(114 66)">
+        <rect y="4" width="72" height="40" rx="20" fill="rgba(20,20,20,0.16)"/>
+        <rect class="dm-bg" width="72" height="40" rx="20" stroke="#141414" stroke-opacity="0.24" stroke-width="1.5"/>
+        <circle class="dm-st" cx="17" cy="14" r="2.2" fill="#ffbaab"/>
+        <circle class="dm-st" cx="25" cy="26" r="1.5" fill="#fffdf6"/>
+        <g class="dm-knob" transform="translate(2 2)">
+          <circle class="dm-circle" cx="18" cy="18" r="15"/>
+          <g class="dm-rays" stroke="#fffdf6" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="7.5" x2="18" y2="10"/><line x1="18" y1="26" x2="18" y2="28.5"/>
+            <line x1="7.5" y1="18" x2="10" y2="18"/><line x1="26" y1="18" x2="28.5" y2="18"/>
+            <line x1="10.6" y1="10.6" x2="12.3" y2="12.3"/><line x1="23.7" y1="23.7" x2="25.4" y2="25.4"/>
+            <line x1="25.4" y1="10.6" x2="23.7" y2="12.3"/><line x1="12.3" y1="23.7" x2="10.6" y2="25.4"/>
+          </g>
+          <circle cx="18" cy="18" r="5" fill="#fffdf6"/>
+          <circle class="dm-cut" cx="18" cy="18" r="4.6" fill="#23221f"/>
+        </g>
+      </g>
+
+      <rect x="18" y="142" width="264" height="48" rx="9" fill="#fffdf6" stroke="#141414" stroke-opacity="0.10"/>
+      <text x="30" y="164" fill="#141414" font-size="13" font-weight="700" class="disp">Day / Night Morph</text>
+      <rect x="232" y="150" width="38" height="17" rx="4" fill="#d63516"/>
+      <text x="251" y="161.5" text-anchor="middle" fill="#fffdf6" font-size="8.5" font-weight="700" class="mono">BTN</text>
+      <text x="30" y="180" fill="#5c5850" font-size="10.5" font-weight="500" class="sans">Sun rays tuck into a glowing moon.</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="246.5" rx="15" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
+</svg>

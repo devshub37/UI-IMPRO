@@ -1,111 +1,161 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-label="UI IMPRO — Make Your UI Feel Alive. Website animations, live interactive demos, and one-click copyable prompts.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 396" width="1200" height="396" role="img" aria-label="UI IMPRO — Make Your UI Feel Alive. Website animations, live interactive demos, and one-click copyable prompts.">
   <defs>
     <clipPath id="card-clip">
-      <rect x="0.75" y="0.75" width="1198.5" height="354.5" rx="15.25"/>
+      <rect x="0.75" y="0.75" width="1198.5" height="394.5" rx="16"/>
     </clipPath>
-    <radialGradient id="hero-glow" cx="50%" cy="0%" r="72%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="68%" stop-color="#ffffff" stop-opacity="0"/>
+    <clipPath id="cart-clip">
+      <rect x="912" y="16" width="134" height="32" rx="8"/>
+    </clipPath>
+    <radialGradient id="hero-glow" cx="50%" cy="0%" r="74%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
     <style>
-      .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .disp { font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .sans { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      .prog-bar { animation: prog-sweep 7s ease-in-out infinite; }
+      @keyframes prog-sweep { 0% { width: 120px; } 50% { width: 920px; } 100% { width: 120px; } }
+      .cart-sheen { animation: sheen-go 4.8s ease-in-out infinite; }
+      @keyframes sheen-go { 0%, 62% { transform: translateX(-180px) skewX(-22deg); } 100% { transform: translateX(220px) skewX(-22deg); } }
+      .sun-spin { transform-origin: 12px 12px; animation: spin-slow 12s linear infinite; }
+      @keyframes spin-slow { to { transform: rotate(360deg); } }
+      .twk-1 { animation: twk 2.4s ease-in-out infinite; }
+      .twk-2 { animation: twk 2.4s 1.1s ease-in-out infinite; }
+      @keyframes twk { 0%, 100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+      .glow-b { animation: glow-p 5.5s ease-in-out infinite alternate; }
+      @keyframes glow-p { from { opacity: 0.72; } to { opacity: 1; } }
+      .wave-ring { transform-origin: 36px 362px; animation: ring-p 1.9s cubic-bezier(0.22,1,0.36,1) infinite; }
+      @keyframes ring-p { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(2.05); opacity: 0; } }
+      .brand-dot { animation: dot-b 2.2s ease-in-out infinite; }
+      @keyframes dot-b { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+      .hl-float { animation: hl-in 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+      @keyframes hl-in { from { opacity: 0.85; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      .tab-dot { animation: tab-blink 2s ease-in-out infinite; }
+      @keyframes tab-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .prog-bar, .cart-sheen, .sun-spin, .twk-1, .twk-2, .glow-b, .wave-ring, .brand-dot, .hl-float, .tab-dot { animation: none !important; }
+      }
     </style>
   </defs>
 
   <g clip-path="url(#card-clip)">
-    <!-- ── Sticky Header Bar (#f5f1ea) ── -->
+    <!-- Header -->
     <rect x="0" y="0" width="1200" height="64" fill="#f5f1ea"/>
     <line x1="0" y1="64" x2="1200" y2="64" stroke="#141414" stroke-opacity="0.12" stroke-width="1"/>
-    <!-- #52 Scroll Progress Bar pinned under sticky header -->
-    <rect x="0" y="61" width="430" height="3" fill="#ef4423"/>
+    <rect class="prog-bar" x="0" y="61" width="380" height="3" fill="#ef4423"/>
 
-    <!-- Brand mark (#04 Magnetic UI mark + coral dot) -->
-    <rect x="36" y="18" width="28" height="28" rx="7" fill="#141414"/>
-    <text x="50" y="36.5" text-anchor="middle" fill="#f5f1ea" font-size="12" font-weight="700" class="disp">UI</text>
-    <circle cx="64" cy="18" r="4.2" fill="#ef4423"/>
-    <text x="76" y="37" fill="#141414" font-size="16.5" font-weight="700" letter-spacing="-0.3" class="disp">UI IMPRO</text>
+    <!-- Brand mark -->
+    <rect x="34" y="18" width="28" height="28" rx="7" fill="#141414"/>
+    <text x="48" y="36.5" text-anchor="middle" fill="#f5f1ea" font-size="12" font-weight="700" class="disp">UI</text>
+    <circle class="brand-dot" cx="62" cy="18" r="4.2" fill="#ef4423"/>
+    <text x="74" y="37" fill="#141414" font-size="16.5" font-weight="700" letter-spacing="-0.3" class="disp">UI IMPRO</text>
 
-    <!-- Header actions: Your cart (#01 Press Down + #09 Shine) + GitHub button -->
-    <rect x="986" y="19" width="134" height="32" rx="8" fill="#ef4423"/>
-    <rect x="986" y="16" width="134" height="32" rx="8" fill="#141414"/>
-    <g transform="translate(999 24) scale(0.68)" fill="none" stroke="#fffdf6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="9" cy="20" r="1.5"/>
-      <circle cx="18" cy="20" r="1.5"/>
+    <!-- Your cart button + animated sheen -->
+    <rect x="912" y="19" width="134" height="32" rx="8" fill="#ef4423"/>
+    <rect x="912" y="16" width="134" height="32" rx="8" fill="#141414"/>
+    <g clip-path="url(#cart-clip)">
+      <rect class="cart-sheen" x="940" y="12" width="44" height="40" fill="url(#sheen)"/>
+    </g>
+    <g transform="translate(925 24) scale(0.68)" fill="none" stroke="#fffdf6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
       <path d="M2.5 3.5h3l2.2 11a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2l1.2-7H6.2"/>
     </g>
-    <text x="1022" y="36" fill="#fffdf6" font-size="12" font-weight="600" class="sans">Your cart</text>
-    <rect x="1091" y="22" width="20" height="20" rx="10" fill="#ef4423"/>
-    <text x="1101" y="35.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" class="mono">0</text>
+    <text x="948" y="36" fill="#fffdf6" font-size="12" font-weight="600" class="sans">Your cart</text>
+    <rect x="1017" y="22" width="20" height="20" rx="10" fill="#ef4423"/>
+    <text x="1027" y="35.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" class="mono">3</text>
 
-    <rect x="1132" y="19" width="32" height="32" rx="8" fill="#141414" fill-opacity="0.14"/>
-    <rect x="1132" y="16" width="32" height="32" rx="8" fill="#fffdf6" stroke="#141414" stroke-opacity="0.22" stroke-width="1.2"/>
-    <g transform="translate(1139 23) scale(0.75)" fill="#141414">
+    <!-- Real Day/Night toggle -->
+    
+          <g transform="translate(1058 17)">
+            <rect y="3" width="54" height="30" rx="15" fill="rgba(20,20,20,0.14)"/>
+            <rect width="54" height="30" rx="15" fill="#fffdf6" stroke="rgba(20,20,20,0.22)" stroke-width="1.3"/>
+            <ellipse cx="41" cy="16" rx="6" ry="3.2" fill="#141414" fill-opacity="0.11"/>
+            <circle cx="38" cy="13.2" r="3" fill="#141414" fill-opacity="0.11"/>
+            <g transform="translate(3 3)">
+              <circle cx="12" cy="12" r="12" fill="#ef4423"/>
+              <g class="sun-spin" stroke="#fffdf6" stroke-width="1.8" stroke-linecap="round">
+                <line x1="12" y1="4.2" x2="12" y2="6.2"/><line x1="12" y1="17.8" x2="12" y2="19.8"/>
+                <line x1="4.2" y1="12" x2="6.2" y2="12"/><line x1="17.8" y1="12" x2="19.8" y2="12"/>
+                <line x1="6.5" y1="6.5" x2="7.9" y2="7.9"/><line x1="16.1" y1="16.1" x2="17.5" y2="17.5"/>
+                <line x1="17.5" y1="6.5" x2="16.1" y2="7.9"/><line x1="7.9" y1="16.1" x2="6.5" y2="17.5"/>
+              </g>
+              <circle cx="12" cy="12" r="3.6" fill="#fffdf6"/>
+            </g>
+          </g>
+
+    <!-- GitHub icon button -->
+    <rect x="1126" y="19" width="32" height="32" rx="8" fill="#141414" fill-opacity="0.14"/>
+    <rect x="1126" y="16" width="32" height="32" rx="8" fill="#fffdf6" stroke="#141414" stroke-opacity="0.22" stroke-width="1.2"/>
+    <g transform="translate(1133 23) scale(0.75)" fill="#141414">
       <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
     </g>
 
-    <!-- ── Pink Ruled-Paper Hero Banner (#c2316b) ── -->
-    <rect x="0" y="64" width="1200" height="220" fill="#c2316b"/>
-    <rect x="0" y="64" width="1200" height="220" fill="url(#hero-glow)"/>
+    <!-- Ruled-Paper Hero -->
+    <rect x="0" y="64" width="1200" height="214" fill="#c2316b"/>
+    <rect class="glow-b" x="0" y="64" width="1200" height="214" fill="url(#hero-glow)"/>
     <g stroke="#680e34" stroke-opacity="0.24" stroke-width="1">
-      <line x1="0" y1="96" x2="1200" y2="96"/>
-      <line x1="0" y1="128" x2="1200" y2="128"/>
-      <line x1="0" y1="160" x2="1200" y2="160"/>
-      <line x1="0" y1="192" x2="1200" y2="192"/>
-      <line x1="0" y1="224" x2="1200" y2="224"/>
-      <line x1="0" y1="256" x2="1200" y2="256"/>
+      <line x1="0" y1="96" x2="1200" y2="96"/><line x1="0" y1="128" x2="1200" y2="128"/>
+      <line x1="0" y1="160" x2="1200" y2="160"/><line x1="0" y1="192" x2="1200" y2="192"/>
+      <line x1="0" y1="224" x2="1200" y2="224"/><line x1="0" y1="256" x2="1200" y2="256"/>
     </g>
-    <line x1="0" y1="284" x2="1200" y2="284" stroke="#680e34" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="0" y1="278" x2="1200" y2="278" stroke="#680e34" stroke-opacity="0.34" stroke-width="1"/>
 
-    <!-- Eyebrow pill -->
-    <rect x="424" y="88" width="352" height="26" rx="13" fill="#fffdf6" fill-opacity="0.14" stroke="#fffdf6" stroke-opacity="0.36" stroke-width="1"/>
-    <text x="600" y="105" text-anchor="middle" fill="#fffdf6" font-size="10.5" font-weight="700" letter-spacing="1.2" class="mono">14 SECTIONS · LIVE DEMOS · 1-CLICK PROMPTS</text>
+    <!-- Eyebrow -->
+    <rect x="424" y="88" width="352" height="25" rx="12.5" fill="#fffdf6" fill-opacity="0.14" stroke="#fffdf6" stroke-opacity="0.36" stroke-width="1"/>
+    <circle class="tab-dot" cx="441" cy="100.5" r="3" fill="#ffbaab"/>
+    <text x="606" y="104.5" text-anchor="middle" fill="#fffdf6" font-size="10.2" font-weight="700" letter-spacing="1.15" class="mono">14 SECTIONS · LIVE DEMOS · 1-CLICK PROMPTS</text>
 
-    <!-- Main headline -->
-    <text x="600" y="182" text-anchor="middle" fill="#fffdf6" font-size="60" font-weight="700" letter-spacing="-2.1" class="disp">Make Your UI Feel Alive.</text>
+    <!-- Headline -->
+    <text class="disp hl-float" x="600" y="176" text-anchor="middle" fill="#fffdf6" font-size="60" font-weight="700" letter-spacing="-2.1">Make Your UI Feel Alive.</text>
 
-    <!-- Hero subtitle -->
-    <text x="600" y="220" text-anchor="middle" fill="#ffeef5" font-size="17.5" font-weight="500" class="sans">Live animations that turn plain clicks, scrolls, and transitions into smoother experiences</text>
-    <text x="600" y="246" text-anchor="middle" fill="#ffeef5" font-size="17.5" font-weight="500" class="sans">— try any demo and copy its prompt in one click.</text>
+    <!-- Subtitle -->
+    <text x="600" y="216" text-anchor="middle" fill="#ffeef5" font-size="17" font-weight="500" class="sans">Live animations that turn plain clicks, scrolls, and transitions into smoother experiences</text>
+    <text x="600" y="241" text-anchor="middle" fill="#ffeef5" font-size="17" font-weight="500" class="sans">— try any demo and copy its prompt in one click.</text>
 
-    <!-- ── Warm Paper Toolbar & Filter Strip (#f0f1e6) ── -->
-    <rect x="0" y="284" width="1200" height="72" fill="#f0f1e6"/>
-    <line x1="0" y1="320" x2="1200" y2="320" stroke="#2a2622" stroke-opacity="0.065" stroke-width="1"/>
-
-    <!-- Auto wave: ON button (#2a67ee + #66 Live Pulse Beacon) -->
-    <rect x="36" y="305" width="170" height="36" rx="18" fill="#0f2a76"/>
-    <rect x="36" y="302" width="170" height="36" rx="18" fill="#2a67ee" stroke="#1b47b5" stroke-width="1.5"/>
-    <circle cx="58" cy="320" r="8.5" fill="none" stroke="#b8d4ff" stroke-opacity="0.65" stroke-width="1.5"/>
-    <circle cx="58" cy="320" r="4" fill="#b8d4ff"/>
-    <text x="75" y="324" fill="#fffdf6" font-size="11" font-weight="700" letter-spacing="0.45" class="mono">AUTO WAVE: ON</text>
-
-    <!-- Compact filter bar preview (#38 Tab Pill Glide + More +7) -->
-    <rect x="234" y="302" width="870" height="36" rx="12" fill="#141414" fill-opacity="0.065" stroke="#141414" stroke-opacity="0.09" stroke-width="1"/>
-    <rect x="239" y="306" width="82" height="28" rx="14" fill="#141414"/>
-    <text x="271" y="324" text-anchor="middle" fill="#fffdf6" font-size="12" font-weight="600" class="sans">All</text>
-    <text x="299" y="323.5" text-anchor="middle" fill="#ffbaab" font-size="10" font-weight="700" class="mono">330</text>
-
-    <text x="372" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">Buttons <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">42</tspan></text>
-    <text x="480" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">UI Controls <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">30</tspan></text>
-    <text x="596" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">Text &amp; Type <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">27</tspan></text>
-    <text x="706" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">Scroll FX <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">24</tspan></text>
-    <text x="810" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">Transitions <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">18</tspan></text>
-    <text x="909" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">Loaders <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">24</tspan></text>
-
-    <rect x="996" y="306" width="102" height="28" rx="14" fill="#fffdf6" fill-opacity="0.65" stroke="#141414" stroke-opacity="0.28" stroke-dasharray="3 2" stroke-width="1"/>
-    <text x="1040" y="324" text-anchor="middle" fill="#141414" font-size="12" font-weight="600" class="sans">More <tspan fill="#5c5850" font-size="10" font-weight="700" class="mono">+7</tspan></text>
-    <path d="M1076 318.5l3.5 3.5 3.5-3.5" fill="none" stroke="#5c5850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-    <!-- Right-aligned expanding search pill (#35 Search Expand) -->
-    <rect x="1128" y="305" width="36" height="36" rx="18" fill="#141414" fill-opacity="0.16"/>
-    <rect x="1128" y="302" width="36" height="36" rx="18" fill="#141414"/>
-    <g transform="translate(1137.5 311.5) scale(0.72)" fill="none" stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round">
-      <circle cx="11" cy="11" r="7"/>
-      <path d="m20 20-3.5-3.5"/>
+    <!-- Ruled warm paper workspace preview -->
+    <rect x="0" y="278" width="1200" height="118" fill="#f0f1e6"/>
+    <g stroke="#2a2622" stroke-opacity="0.065" stroke-width="1">
+      <line x1="0" y1="312" x2="1200" y2="312"/>
+      <line x1="0" y1="348" x2="1200" y2="348"/>
+      <line x1="0" y1="384" x2="1200" y2="384"/>
     </g>
+
+    <!-- Single-row full-width section tab bar -->
+    <rect x="24" y="295" width="1098" height="36" rx="12" fill="#141414" fill-opacity="0.06" stroke="#141414" stroke-opacity="0.09" stroke-width="1"/>
+    <rect x="29" y="299" width="66" height="28" rx="14" fill="#141414"/>
+    <text x="51" y="317" text-anchor="middle" fill="#fffdf6" font-size="11" font-weight="700" class="sans">All</text>
+    <text x="76" y="316.5" text-anchor="middle" fill="#ffbaab" font-size="9.5" font-weight="700" class="mono">330</text>
+    <text x="135" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Buttons <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">42</tspan></text><text x="214" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">UI Controls <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">30</tspan></text><text x="307" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Text &amp; Type <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">27</tspan></text><text x="397" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Scroll FX <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">24</tspan></text><text x="485" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Transitions <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">18</tspan></text><text x="572" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Loaders <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">24</tspan></text><text x="668" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Forms &amp; Inputs <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">21</tspan></text><text x="763" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Cursor FX <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">21</tspan></text><text x="864" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">Media &amp; Images <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">18</tspan></text><text x="971" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">SVG &amp; Paths <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">21</tspan></text>
+    <!-- More +4 -->
+    <rect x="1032" y="299" width="84" height="28" rx="14" fill="#fffdf6" fill-opacity="0.72" stroke="#141414" stroke-opacity="0.26" stroke-dasharray="3 2" stroke-width="1"/>
+    <text x="1068" y="317" text-anchor="middle" fill="#141414" font-size="11" font-weight="600" class="sans">More <tspan fill="#5c5850" font-size="9.5" font-weight="700" class="mono">+4</tspan></text>
+    <path d="M1098 311.5l3 3 3-3" fill="none" stroke="#5c5850" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Expanding search pill -->
+    <rect x="1136" y="298" width="36" height="36" rx="18" fill="#141414" fill-opacity="0.16"/>
+    <rect x="1136" y="295" width="36" height="36" rx="18" fill="#141414"/>
+    <g transform="translate(1145.5 304.5) scale(0.72)" fill="none" stroke="#fffdf6" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </g>
+
+    <!-- Floating bottom-left compact AUTO pill (matching live site!) -->
+    <circle class="wave-ring" cx="36" cy="362" r="9" fill="none" stroke="#2a67ee" stroke-width="2"/>
+    <rect x="18" y="348" width="84" height="34" rx="17" fill="#0f2a76"/>
+    <rect x="18" y="345" width="84" height="34" rx="17" fill="#2a67ee" stroke="#1b47b5" stroke-width="1.4"/>
+    <circle cx="36" cy="362" r="4.2" fill="#d6e7ff"/>
+    <text x="50" y="366" fill="#fffdf6" font-size="11.5" font-weight="700" letter-spacing="0.6" class="mono">AUTO</text>
+
+    <!-- Subtle hint on right matching the floating site mood -->
+    <rect x="1032" y="348" width="140" height="28" rx="14" fill="#fffdf6" stroke="#141414" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="1102" y="365.5" text-anchor="middle" fill="#5c5850" font-size="10.2" font-weight="700" letter-spacing="0.35" class="mono">↗ LIVE AT VERCEL</text>
   </g>
 
-  <!-- Crisp outer hairline frame -->
-  <rect x="0.75" y="0.75" width="1198.5" height="354.5" rx="15.25" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="394.5" rx="16" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.5"/>
 </svg>
