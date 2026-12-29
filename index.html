@@ -21,12 +21,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/css/specimen.css?v=31">
-  <link rel="stylesheet" href="/css/specimen-extra.css?v=34">
+  <link rel="stylesheet" href="/css/specimen-extra.css?v=35">
   <link rel="stylesheet" href="/css/specimen-pack2.css?v=31">
   <link rel="stylesheet" href="/css/specimen-pack3a.css?v=31">
   <link rel="stylesheet" href="/css/specimen-pack3b.css?v=31">
   <link rel="stylesheet" href="/css/specimen-pack3c.css?v=31">
   <link rel="stylesheet" href="/css/specimen-pack3d.css?v=31">
+  <script>
+    try {
+      if (localStorage.getItem('ui-impro-theme-v1') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = '#121210';
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -43,6 +52,26 @@
           </svg>
           <span><span class="cart-label-prefix">Your </span>cart</span>
           <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="Switch to night mode" title="Switch to night mode">
+          <span class="tt-stars" aria-hidden="true"><i></i><i></i></span>
+          <span class="tt-cloud" aria-hidden="true"></span>
+          <span class="tt-knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="tt-svg">
+              <g class="tt-rays" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="2.2" x2="12" y2="5.1"/>
+                <line x1="12" y1="18.9" x2="12" y2="21.8"/>
+                <line x1="2.2" y1="12" x2="5.1" y2="12"/>
+                <line x1="18.9" y1="12" x2="21.8" y2="12"/>
+                <line x1="5.07" y1="5.07" x2="7.12" y2="7.12"/>
+                <line x1="16.88" y1="16.88" x2="18.93" y2="18.93"/>
+                <line x1="18.93" y1="5.07" x2="16.88" y2="7.12"/>
+                <line x1="7.12" y1="16.88" x2="5.07" y2="18.93"/>
+              </g>
+              <circle class="tt-disk" cx="12" cy="12" r="4.8" fill="currentColor"/>
+              <circle class="tt-cut" cx="19" cy="6" r="4.8"/>
+            </svg>
+          </span>
         </button>
         <a href="https://github.com/devshub37/UI-IMPRO" class="header-gh" target="_blank" rel="noopener noreferrer" aria-label="View UI IMPRO on GitHub" title="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -116,6 +145,6 @@
 
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=33"></script>
+  <script type="module" src="/js/app.js?v=35"></script>
 </body>
 </html>

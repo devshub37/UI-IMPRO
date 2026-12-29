@@ -975,6 +975,9 @@ function init() {
   // Cart drawer (replaces Copy all prompts)
   wireCartDrawer();
 
+  // Top-right Day / Night theme toggle
+  wireThemeToggle();
+
   // Keep 3-column mobile/tablet stages fitted cleanly on resize and font load
   const rootEl = document.getElementById('sections-root');
   let fitTimer = null;
@@ -995,6 +998,52 @@ function init() {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => fitAllStages());
   }
+}
+
+function wireThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const THEME_KEY = 'ui-impro-theme-v1';
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (dark, persist = false) => {
+    if (dark) document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    const label = dark ? 'Switch to day mode' : 'Switch to night mode';
+    btn.setAttribute('aria-checked', String(dark));
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    if (meta) meta.content = dark ? '#121210' : '#f5f1ea';
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch { /* ignore */ }
+    }
+  };
+
+  applyTheme(document.documentElement.dataset.theme === 'dark', false);
+
+  btn.addEventListener('click', () => {
+    const nextDark = document.documentElement.dataset.theme !== 'dark';
+    const commit = () => {
+      applyTheme(nextDark, true);
+      showToast(nextDark ? 'Night mode on' : 'Day mode on');
+    };
+
+    if (!reduced() && typeof document.startViewTransition === 'function') {
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const maxR = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      document.documentElement.style.setProperty('--vt-x', `${x}px`);
+      document.documentElement.style.setProperty('--vt-y', `${y}px`);
+      document.documentElement.style.setProperty('--vt-r', `${Math.ceil(maxR)}px`);
+      document.startViewTransition(commit);
+    } else {
+      commit();
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', init);
