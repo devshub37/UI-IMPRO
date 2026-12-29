@@ -2420,16 +2420,18 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   }
 
   .cell-meta {
-    min-height: 68px;
-    padding: 6px 6px;
-    gap: 4px;
+    min-height: 56px;
+    padding: 6px 7px;
+    gap: 0;
+    justify-content: center;
     border-radius: 7px;
   }
   .cell-foot {
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
-    padding-bottom: 4px;
+    gap: 4px;
+    padding-bottom: 0;
+    border-bottom: 0;
   }
   .cell-name {
     font-size: 10.5px;
@@ -2438,18 +2440,11 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   }
   .cell-tag {
     font-size: 7.5px;
-    padding: 1px 4px;
+    padding: 1px 5px;
     letter-spacing: 0.04em;
     line-height: 1.25;
   }
-  .cell-desc {
-    font-size: 9.5px;
-    line-height: 1.3;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+  .cell-desc { display: none; }
 
   .poster-foot {
     padding: 12px;
@@ -2508,9 +2503,8 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   .cell-add svg { width: 11px; height: 11px; }
   .cell-copy { min-height: 22px; padding: 0 5px; font-size: 8px; }
   .cell-stage { min-height: 70px; padding-block: 4px; }
-  .cell-meta { padding: 5px; min-height: 62px; }
-  .cell-name { font-size: 10px; }
-  .cell-desc { font-size: 9px; -webkit-line-clamp: 2; }
+  .cell-meta { padding: 5px 6px; min-height: 52px; }
+  .cell-name { font-size: 9.5px; }
 }
 
 /* Reduced Motion Guard for all added animations & chrome effects */
