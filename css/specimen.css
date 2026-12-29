@@ -147,14 +147,14 @@ button { cursor: pointer; }
 
 /* ── Compact Clean Hero ────────────────────────────────────────────────── */
 .hero {
-  background-color: var(--blue);
+  background-color: #c2316b;
   background-image:
-    radial-gradient(75% 65% at 50% 0%, rgba(255, 255, 255, 0.16), transparent 62%),
-    repeating-linear-gradient(transparent 0 35px, rgba(15, 42, 118, 0.24) 35px 36px);
+    radial-gradient(75% 65% at 50% 0%, rgba(255, 255, 255, 0.18), transparent 62%),
+    repeating-linear-gradient(transparent 0 35px, rgba(104, 14, 52, 0.24) 35px 36px);
   color: #fffdf6;
   padding-block: clamp(32px, 5vw, 52px);
   text-align: center;
-  border-bottom: 1px solid rgba(15, 42, 118, 0.3);
+  border-bottom: 1px solid rgba(104, 14, 52, 0.32);
 }
 
 .hero h1 {
@@ -167,10 +167,10 @@ button { cursor: pointer; }
 }
 
 .hero p {
-  margin: 0 auto 20px;
+  margin: 0 auto;
   max-width: 52ch;
   font-size: clamp(15px, 1.3vw, 17px);
-  color: #eef3ff;
+  color: #ffeef5;
 }
 
 /* Simple inline toolbar right inside hero or top of sheet */

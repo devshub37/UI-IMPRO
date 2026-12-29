@@ -141,7 +141,7 @@ function renderFilterBar() {
 
   const menuHead = document.createElement('div');
   menuHead.className = 'seg-more-head';
-  menuHead.innerHTML = `<span>More categories</span><span class="seg-more-sub">${moreSections.length} sections</span>`;
+  menuHead.innerHTML = '<span>More categories</span>';
   moreMenu.append(menuHead);
 
   const menuGrid = document.createElement('div');
@@ -184,7 +184,7 @@ function renderFilterBar() {
   allResetItem.style.setProperty('--i', String(moreSections.length));
   allResetItem.innerHTML = `
     <span class="seg-more-num">ALL</span>
-    <span class="seg-more-name">Show all 14</span>
+    <span class="seg-more-name">Show all</span>
     <span class="seg-more-arr" aria-hidden="true">↗</span>`;
   allResetItem.addEventListener('pointermove', (e) => {
     if (!finePtr() || reduced()) return;
@@ -333,7 +333,6 @@ function observeReveals(nodes) {
 
 function renderSections() {
   const root = document.getElementById('sections-root');
-  const totalMeta = document.getElementById('total-meta');
   const q = state.query.trim().toLowerCase();
 
   root.innerHTML = '';
@@ -352,13 +351,10 @@ function renderSections() {
     return items.length ? { sec, items, total: allInSec.length } : null;
   }).filter(Boolean);
 
-  const totalShown = matchedSections.reduce((sum, s) => sum + s.items.length, 0);
-  totalMeta.textContent = `${totalShown} ${totalShown === 1 ? 'animation' : 'animations'} · ${matchedSections.length} ${matchedSections.length === 1 ? 'section' : 'sections'}`;
-
   if (!matchedSections.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-card';
-    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all ${ANIMATIONS.length}</button>`;
+    empty.innerHTML = `<p>No animations matched “${q.replace(/[<>&"]/g, '')}”.</p><button type="button" class="header-cta" id="reset-btn">Show all</button>`;
     empty.querySelector('#reset-btn').addEventListener('click', () => {
       state.section = 'all';
       state.query = '';
@@ -587,7 +583,7 @@ function init() {
 
   // Copy all prompts
   document.getElementById('copy-all-btn').addEventListener('click', (e) => {
-    copyText(buildAllAnimationsPrompt(), e.currentTarget, `Copied all ${ANIMATIONS.length} animation prompts`);
+    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all animation prompts');
   });
 }
 
