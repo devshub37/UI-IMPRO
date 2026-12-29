@@ -1,9 +1,11 @@
 import {
   ANIMATIONS,
+  NEW_BADGE_WINDOW_MS,
   SECTIONS,
   buildAnimationPrompt,
   buildSectionPrompt,
   buildSelectedPrompts,
+  isAnimationNew,
 } from './animations-data.js';
 import { buildSpecimenControl } from './specimen.js';
 
@@ -39,6 +41,35 @@ let waveTimer = null;
 let liveCells = [];
 let revealObserver = null;
 let renderTimer = null;
+
+let newBadgeTimer = null;
+
+function pruneExpiredNewBadges() {
+  const now = Date.now();
+  document.querySelectorAll('.cell-new[data-added-at]').forEach((badge) => {
+    if (!isAnimationNew({ addedAt: badge.dataset.addedAt }, now)) {
+      badge.remove();
+    }
+  });
+}
+
+function scheduleNewBadgeExpiry() {
+  clearTimeout(newBadgeTimer);
+  newBadgeTimer = null;
+  const now = Date.now();
+  let nextExpiry = Infinity;
+  for (const anim of ANIMATIONS) {
+    if (!isAnimationNew(anim, now)) continue;
+    const expiry = Date.parse(anim.addedAt) + NEW_BADGE_WINDOW_MS;
+    if (expiry < nextExpiry) nextExpiry = expiry;
+  }
+  if (!Number.isFinite(nextExpiry)) return;
+  const delay = Math.min(2147483647, Math.max(0, nextExpiry - now + 50));
+  newBadgeTimer = setTimeout(() => {
+    pruneExpiredNewBadges();
+    scheduleNewBadgeExpiry();
+  }, delay);
+}
 
 function scheduleRenderSections() {
   clearTimeout(renderTimer);
@@ -592,7 +623,7 @@ function renderSections() {
     const allInSec = sectionItems(sec);
     const items = q
       ? allInSec.filter((a) =>
-          `${a.num} ${a.name} ${a.tag} ${a.isNew ? 'new' : ''} ${sec.title} ${sec.shortTitle} ${a.desc || ''} ${a.spec} ${a.quote || ''}`
+          `${a.num} ${a.name} ${a.tag} ${isAnimationNew(a) ? 'new' : ''} ${sec.title} ${sec.shortTitle} ${a.desc || ''} ${a.spec} ${a.quote || ''}`
             .toLowerCase()
             .includes(q)
         )
@@ -682,9 +713,10 @@ function renderSections() {
       const numWrap = document.createElement('div');
       numWrap.className = 'cell-num-wrap';
       numWrap.append(num);
-      if (anim.isNew) {
+      if (isAnimationNew(anim)) {
         const newTag = document.createElement('span');
         newTag.className = 'cell-new';
+        newTag.dataset.addedAt = anim.addedAt;
         newTag.textContent = 'New';
         numWrap.append(newTag);
       }
@@ -985,6 +1017,15 @@ function init() {
 
   // Top-right Day / Night theme toggle
   wireThemeToggle();
+
+  // Auto-remove NEW badges exactly 24 hours after each animation's addedAt timestamp
+  scheduleNewBadgeExpiry();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      pruneExpiredNewBadges();
+      scheduleNewBadgeExpiry();
+    }
+  });
 
   // Keep 3-column mobile/tablet stages fitted cleanly on resize and font load
   const rootEl = document.getElementById('sections-root');

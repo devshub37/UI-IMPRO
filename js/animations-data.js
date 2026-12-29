@@ -9,6 +9,18 @@ import { PACK3_ANIMATIONS } from './animations-pack3.js';
 import { PACK4_ANIMATIONS } from './animations-pack4.js';
 import { PACK5_ANIMATIONS } from './animations-pack5.js';
 
+export const NEW_BADGE_WINDOW_MS = 24 * 60 * 60 * 1000;
+export const PACK5_ADDED_AT = '2026-12-29T16:16:14Z';
+
+export function isAnimationNew(anim, now = Date.now()) {
+  if (!anim?.addedAt) return false;
+  const addedMs = Date.parse(anim.addedAt);
+  if (!Number.isFinite(addedMs)) return false;
+  const elapsed = now - addedMs;
+  // Tolerate small client clock skew right after deploy while expiring strictly at +24h
+  return elapsed >= -5 * 60 * 1000 && elapsed < NEW_BADGE_WINDOW_MS;
+}
+
 export const SECTIONS = [
   {
     key: 'buttons', num: '01', tag: 'BTN', group: 'button',
@@ -1098,7 +1110,7 @@ export const ANIMATIONS = [
   },
   ...PACK3_ANIMATIONS,
   ...PACK4_ANIMATIONS,
-  ...PACK5_ANIMATIONS.map((anim) => ({ ...anim, isNew: true })),
+  ...PACK5_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK5_ADDED_AT })),
 ].map((anim, i) => ({ ...anim, num: String(i + 1).padStart(2, '0') }));
 
 export function buildSectionPrompt(section, items) {
