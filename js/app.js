@@ -755,32 +755,68 @@ function renderSections() {
   observeReveals(revealedNodes);
 }
 
-// Scales oversized specimen demos down to fit inside narrow 3-column mobile/tablet cells
+// Extra headroom on phones for demos that expand, fan out, or swing past their resting box
+const STAGE_RESERVE = {
+  'perspective-door-open': { w: 222, h: 104 },
+  'book-page-turn': { w: 174, h: 90 },
+  'gooey-split': { w: 196, h: 64 },
+  'dynamic-island-pill': { w: 170, h: 48 },
+  'polaroid-print-out': { w: 124, h: 134 },
+  'circular-text-spin': { w: 136, h: 136 },
+  'chevron-mega-menu': { w: 132, h: 112 },
+  'origin-menu': { w: 186, h: 158 },
+  'inline-edit-morph': { w: 162, h: 48 },
+  'reactions': { w: 168, h: 108 },
+  'tooltip': { w: 132, h: 98 },
+  'ticket-stub-detach': { w: 122, h: 112 },
+  'vinyl-record-sleeve': { w: 136, h: 92 },
+  'folder-float-fan': { w: 140, h: 110 },
+  'isometric-layer-lift': { w: 122, h: 128 },
+  'gradual-spacing-expand': { w: 148, h: 48 },
+  'tilt-stack-shadows': { w: 134, h: 82 },
+  'stacked-deck': { w: 178, h: 116 },
+  'photo-tilt-stack': { w: 204, h: 102 },
+  'coin-spin-flip': { w: 92, h: 98 },
+  'tear-ticket-button': { w: 140, h: 64 },
+  'shine': { w: 138, h: 64 },
+  'echo-ring': { w: 168, h: 84 },
+  'letters-assemble': { w: 140, h: 62 },
+  'perspective-lean-text': { w: 132, h: 56 },
+  'breadcrumb-expand': { w: 162, h: 38 },
+  'button-progress': { w: 158, h: 54 },
+};
+
+// Scales oversized specimen demos down to fit inside narrow mobile/tablet cells
 function fitAllStages() {
   const slots = document.querySelectorAll('#sections-root .cell-stage-slot');
   if (!slots.length) return;
   const vw = window.innerWidth;
-  const maxH = vw <= 380 ? 78 : vw <= 640 ? 90 : Infinity;
-  const padX = vw <= 640 ? 10 : 8;
+  const useReserve = vw <= 820;
+  const maxH = vw <= 380 ? 116 : vw <= 640 ? 128 : Infinity;
+  const padX = vw <= 640 ? 12 : 8;
 
   // Batch write reset -> read natural sizes -> batch write scaled boxes (no layout thrash)
   const items = [];
   for (const slot of slots) {
     const stage = slot.parentElement;
     const fit = slot.firstElementChild;
+    const cell = stage && stage.parentElement;
     if (!stage || !fit) continue;
     slot.style.width = '';
     slot.style.height = '';
     fit.style.width = '';
     fit.style.height = '';
     fit.style.transform = '';
-    items.push({ stage, slot, fit });
+    items.push({ stage, slot, fit, id: cell ? cell.dataset.id : '' });
   }
 
-  const metrics = items.map(({ stage, slot, fit }) => {
+  const metrics = items.map(({ stage, slot, fit, id }) => {
     const child = fit.firstElementChild;
-    const natW = Math.max(fit.offsetWidth, child ? child.offsetWidth : 0);
-    const natH = Math.max(fit.offsetHeight, child ? child.offsetHeight : 0);
+    const rawW = Math.max(fit.offsetWidth, child ? child.offsetWidth : 0);
+    const rawH = Math.max(fit.offsetHeight, child ? child.offsetHeight : 0);
+    const reserve = useReserve ? STAGE_RESERVE[id] : null;
+    const natW = reserve ? Math.max(rawW, reserve.w) : rawW;
+    const natH = reserve ? Math.max(rawH, reserve.h) : rawH;
     const availW = Math.max(0, stage.clientWidth - padX);
     return { slot, fit, natW, natH, availW };
   });

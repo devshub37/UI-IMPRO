@@ -1728,8 +1728,8 @@
 .otp-box.is-pop { animation: star-pop 240ms var(--spring); }
 
 /* 124 Tag Chip Pop */
-.tc-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
-.tc-list { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 5px; min-height: 28px; }
+.tc-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+.tc-list { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 5px; min-height: 28px; max-width: 100%; }
 .tc-chip {
   display: inline-flex;
   align-items: center;
@@ -2391,60 +2391,75 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   .sec-intro { font-size: 12px; }
   .poster-meta { text-align: left; font-size: 9.5px; gap: 6px; }
 
-  /* 3 animations side by side on phone */
-  .specimen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* 2 animations side by side on phone — spacious stages + full descriptions */
+  .specimen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec-cell {
     min-height: 0;
-    padding: 7px 6px 8px;
-    gap: 4px;
+    padding: 10px 9px 10px;
+    gap: 6px;
     overflow: hidden;
   }
-  .cell-top { gap: 3px; min-width: 0; }
-  .cell-num { font-size: 9px; line-height: 1; }
-  .cell-actions { gap: 3px; flex-shrink: 0; }
-  .cell-add { width: 24px; height: 24px; }
-  .cell-add svg { width: 12px; height: 12px; }
-  .cell-copy { min-height: 24px; padding: 0 7px; font-size: 8.5px; letter-spacing: 0.02em; }
+  .cell-top { gap: 6px; min-width: 0; }
+  .cell-num { font-size: 10px; line-height: 1; }
+  .cell-actions { gap: 4px; flex-shrink: 0; }
+  .cell-add { width: 28px; height: 28px; }
+  .cell-add svg { width: 13px; height: 13px; }
+  .cell-copy { min-height: 28px; padding: 0 9px; font-size: 9.5px; letter-spacing: 0.03em; }
 
   .cell-stage {
     width: 100%;
-    min-height: 78px;
-    padding-block: 6px;
+    min-height: 128px;
+    padding: 14px 6px;
     overflow: hidden;
   }
   .spec-cell.is-demo .cell-stage::after {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     left: 60%;
     top: 62%;
   }
 
+  /* Keep dynamic expanding/swinging demos centered inside 2-column phone frames */
+  .se-box.is-open { width: min(176px, 146px); }
+  .pdo-wrap { transition: transform 460ms var(--ease); }
+  .pdo-wrap.is-open { transform: translateX(36px); }
+  .c3-bk { transition: transform 460ms var(--ease); }
+  .c3-bk.is-open { transform: translateX(26px); }
+  .tc-wrap, .tc-list { max-width: 152px; }
+
   .cell-meta {
-    min-height: 56px;
-    padding: 6px 7px;
-    gap: 0;
-    justify-content: center;
-    border-radius: 7px;
+    min-height: 118px;
+    padding: 8px 9px;
+    gap: 5px;
+    justify-content: flex-start;
+    border-radius: 8px;
   }
   .cell-foot {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    gap: 4px;
-    padding-bottom: 0;
-    border-bottom: 0;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed rgba(20, 20, 20, 0.12);
   }
   .cell-name {
-    font-size: 10.5px;
-    line-height: 1.18;
+    font-size: 12px;
+    line-height: 1.2;
+    min-width: 0;
     overflow-wrap: break-word;
   }
   .cell-tag {
-    font-size: 7.5px;
-    padding: 1px 5px;
-    letter-spacing: 0.04em;
+    font-size: 8.5px;
+    padding: 1.5px 5px;
+    letter-spacing: 0.05em;
     line-height: 1.25;
   }
-  .cell-desc { display: none; }
+  .cell-desc {
+    display: block;
+    font-size: 11px;
+    line-height: 1.42;
+    color: #4f4b44;
+  }
 
   .poster-foot {
     padding: 12px;
@@ -2497,14 +2512,18 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
     text-overflow: ellipsis;
   }
 
-  .spec-cell { padding: 6px 4px 6px; }
-  .cell-num { font-size: 8.5px; }
-  .cell-add { width: 22px; height: 22px; }
-  .cell-add svg { width: 11px; height: 11px; }
-  .cell-copy { min-height: 22px; padding: 0 5px; font-size: 8px; }
-  .cell-stage { min-height: 70px; padding-block: 4px; }
-  .cell-meta { padding: 5px 6px; min-height: 52px; }
-  .cell-name { font-size: 9.5px; }
+  .spec-cell { padding: 8px 7px 9px; }
+  .cell-num { font-size: 9px; }
+  .cell-add { width: 26px; height: 26px; }
+  .cell-add svg { width: 12px; height: 12px; }
+  .cell-copy { min-height: 26px; padding: 0 8px; font-size: 9px; }
+  .cell-stage { min-height: 116px; padding: 12px 4px; }
+  .tc-wrap, .tc-list { max-width: 132px; }
+  .se-box.is-open { width: 130px; }
+  .cell-meta { padding: 7px 8px; min-height: 94px; }
+  .cell-foot { flex-direction: column; gap: 3px; }
+  .cell-name { font-size: 11.5px; }
+  .cell-desc { font-size: 10.5px; line-height: 1.38; }
 }
 
 /* Reduced Motion Guard for all added animations & chrome effects */
