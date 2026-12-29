@@ -2630,8 +2630,12 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
 /* Night state inside toggle */
 .theme-toggle[aria-checked="true"] {
   background: #141418;
-  border-color: rgba(244, 239, 230, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 3px 0 rgba(239, 68, 35, 0.55);
+}
+.theme-toggle[aria-checked="true"]:hover {
+  border-color: #ffffff;
+  box-shadow: 0 3px 0 var(--coral);
 }
 .theme-toggle[aria-checked="true"] .tt-knob {
   transform: translateX(25px);
