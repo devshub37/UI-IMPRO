@@ -3,22 +3,195 @@ import {
   SECTIONS,
   buildAnimationPrompt,
   buildSectionPrompt,
-  buildAllAnimationsPrompt,
+  buildSelectedPrompts,
 } from './animations-data.js';
 import { buildSpecimenControl } from './specimen.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePtr = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+const CART_KEY = 'ui-impro-cart-v1';
+
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    const valid = new Set(ANIMATIONS.map((a) => a.id));
+    return new Set(Array.isArray(raw) ? raw.filter((id) => valid.has(id)) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveCart(set) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify([...set]));
+  } catch { /* ignore storage errors */ }
+}
+
 const state = {
   section: 'all', // 'all' | section.key
   query: '',
   autoWave: !reduced(),
+  cart: loadCart(),
 };
 
 let waveTimer = null;
 let liveCells = [];
 let revealObserver = null;
+let renderTimer = null;
+
+function scheduleRenderSections() {
+  clearTimeout(renderTimer);
+  if (reduced()) {
+    renderSections();
+    return;
+  }
+  // Let the sliding tab pill start gliding smoothly at 60fps before rebuilding card DOM
+  renderTimer = setTimeout(() => {
+    requestAnimationFrame(renderSections);
+  }, 90);
+}
+
+function syncAddButton(btn, anim) {
+  const inCart = state.cart.has(anim.id);
+  btn.setAttribute('aria-pressed', String(inCart));
+  btn.setAttribute('aria-label', inCart ? `Remove ${anim.name} from cart` : `Add ${anim.name} to cart`);
+  btn.title = inCart ? 'Remove from cart' : 'Add to cart';
+  btn.textContent = inCart ? '✓' : '+';
+}
+
+function cartItems() {
+  return ANIMATIONS.filter((a) => state.cart.has(a.id));
+}
+
+function syncCartUI(bump = false) {
+  const count = state.cart.size;
+  const countEl = document.getElementById('cart-count');
+  const cartBtn = document.getElementById('cart-btn');
+  const subEl = document.getElementById('cart-sub');
+  const bodyEl = document.getElementById('cart-body');
+  const copyBtn = document.getElementById('cart-copy-btn');
+  const clearBtn = document.getElementById('cart-clear-btn');
+
+  if (countEl) countEl.textContent = String(count);
+  if (bump && cartBtn && !reduced()) pulseEl(cartBtn, 'is-bump', 380);
+  if (subEl) subEl.textContent = `${count} selected`;
+  if (copyBtn) copyBtn.disabled = count === 0;
+  if (clearBtn) clearBtn.disabled = count === 0;
+
+  if (bodyEl) {
+    bodyEl.innerHTML = '';
+    const items = cartItems();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'cart-empty';
+      empty.textContent = 'Your cart is empty. Click + on any animation to select multiple at once.';
+      bodyEl.append(empty);
+    } else {
+      items.forEach((anim) => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        const num = document.createElement('span');
+        num.className = 'cart-item-num';
+        num.textContent = anim.num;
+        const name = document.createElement('span');
+        name.className = 'cart-item-name';
+        name.textContent = anim.name;
+        const tag = document.createElement('span');
+        tag.className = 'cell-tag';
+        tag.dataset.tag = anim.tag;
+        tag.textContent = anim.tag;
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'cart-item-rm';
+        rm.textContent = '×';
+        rm.setAttribute('aria-label', `Remove ${anim.name} from cart`);
+        rm.addEventListener('click', () => toggleCartItem(anim));
+        row.append(num, name, tag, rm);
+        bodyEl.append(row);
+      });
+    }
+  }
+
+  document.querySelectorAll('.cell-add[data-id]').forEach((btn) => {
+    const anim = ANIMATIONS.find((a) => a.id === btn.dataset.id);
+    if (anim) syncAddButton(btn, anim);
+  });
+}
+
+function toggleCartItem(anim, btnEl = null) {
+  const adding = !state.cart.has(anim.id);
+  if (adding) state.cart.add(anim.id);
+  else state.cart.delete(anim.id);
+  saveCart(state.cart);
+  syncCartUI(adding);
+  if (btnEl && !reduced()) pulseEl(btnEl, 'is-pop', 320);
+  showToast(adding ? `Added “${anim.name}” to cart` : `Removed “${anim.name}” from cart`);
+}
+
+function wireCartDrawer() {
+  const openBtn = document.getElementById('cart-btn');
+  const closeBtn = document.getElementById('cart-close');
+  const scrim = document.getElementById('cart-scrim');
+  const drawer = document.getElementById('cart-drawer');
+  const copyBtn = document.getElementById('cart-copy-btn');
+  const clearBtn = document.getElementById('cart-clear-btn');
+
+  const setOpen = (open) => {
+    if (open) {
+      scrim.hidden = false;
+      drawer.hidden = false;
+      requestAnimationFrame(() => {
+        scrim.classList.add('is-open');
+        drawer.classList.add('is-open');
+      });
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('is-cart-open');
+      closeBtn.focus();
+    } else {
+      scrim.classList.remove('is-open');
+      drawer.classList.remove('is-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('is-cart-open');
+      setTimeout(() => {
+        if (!drawer.classList.contains('is-open')) {
+          scrim.hidden = true;
+          drawer.hidden = true;
+        }
+      }, reduced() ? 0 : 320);
+    }
+  };
+
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => { setOpen(false); openBtn.focus(); });
+  scrim.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      setOpen(false);
+      openBtn.focus();
+    }
+  });
+
+  copyBtn.addEventListener('click', () => {
+    const items = cartItems();
+    if (!items.length) return;
+    copyText(
+      buildSelectedPrompts(items),
+      copyBtn,
+      `Copied ${items.length} selected ${items.length === 1 ? 'prompt' : 'prompts'}`
+    );
+  });
+
+  clearBtn.addEventListener('click', () => {
+    if (!state.cart.size) return;
+    state.cart.clear();
+    saveCart(state.cart);
+    syncCartUI(false);
+    showToast('Cleared cart');
+  });
+
+  syncCartUI(false);
+}
 
 function pulseEl(el, cls, ms = 540) {
   el.classList.remove(cls);
@@ -109,8 +282,7 @@ function renderFilterBar() {
       state.section = key;
       setMenuOpen(false);
       syncFilterUI(false);
-      if (!reduced()) pulseEl(b, 'is-pop', 320);
-      renderSections();
+      scheduleRenderSections();
     });
     return b;
   };
@@ -171,8 +343,7 @@ function renderFilterBar() {
       state.section = sec.key;
       setMenuOpen(false);
       syncFilterUI(false);
-      if (!reduced()) pulseEl(moreBtn, 'is-pop', 320);
-      renderSections();
+      scheduleRenderSections();
     });
     menuGrid.append(item);
   });
@@ -196,7 +367,7 @@ function renderFilterBar() {
     state.section = 'all';
     setMenuOpen(false);
     syncFilterUI(false);
-    renderSections();
+    scheduleRenderSections();
   });
   menuGrid.append(allResetItem);
 
@@ -238,10 +409,8 @@ function renderFilterBar() {
     if (instant || reduced()) {
       pill.style.transition = 'none';
     } else {
-      // Leading edge moves immediately; trailing edge catches up ~70ms later (#38 Tab Pill Glide)
-      pill.style.transition = goingRight
-        ? 'left 300ms 70ms cubic-bezier(0.22,1,0.36,1), width 240ms cubic-bezier(0.22,1,0.36,1), top 240ms cubic-bezier(0.22,1,0.36,1), height 240ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease'
-        : 'left 230ms cubic-bezier(0.22,1,0.36,1), width 300ms 70ms cubic-bezier(0.22,1,0.36,1), top 240ms cubic-bezier(0.22,1,0.36,1), height 240ms cubic-bezier(0.22,1,0.36,1), opacity 160ms ease';
+      // Smooth, unhurried glide across filter tabs (#38 Tab Pill Glide)
+      pill.style.transition = 'left 580ms cubic-bezier(0.22, 1, 0.36, 1), top 580ms cubic-bezier(0.22, 1, 0.36, 1), width 580ms cubic-bezier(0.22, 1, 0.36, 1), height 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
     }
     pill.style.left = `${left}px`;
     pill.style.top = `${top}px`;
@@ -280,7 +449,6 @@ function renderFilterBar() {
     e.stopPropagation();
     const open = !moreWrap.classList.contains('is-open');
     setMenuOpen(open);
-    if (!reduced()) pulseEl(moreBtn, 'is-pop', 280);
   });
 
   document.addEventListener('click', (e) => {
@@ -418,7 +586,18 @@ function renderSections() {
       copyBtn.addEventListener('click', () =>
         copyText(buildAnimationPrompt(anim), copyBtn, `Copied “${anim.name}” prompt`)
       );
-      top.append(num, copyBtn);
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'cell-add';
+      addBtn.dataset.id = anim.id;
+      syncAddButton(addBtn, anim);
+      addBtn.addEventListener('click', () => toggleCartItem(anim, addBtn));
+
+      const actionsWrap = document.createElement('div');
+      actionsWrap.className = 'cell-actions';
+      actionsWrap.append(addBtn, copyBtn);
+      top.append(num, actionsWrap);
 
       const stage = document.createElement('div');
       stage.className = 'cell-stage';
@@ -581,10 +760,8 @@ function init() {
   });
   syncWave();
 
-  // Copy all prompts
-  document.getElementById('copy-all-btn').addEventListener('click', (e) => {
-    copyText(buildAllAnimationsPrompt(), e.currentTarget, 'Copied all animation prompts');
-  });
+  // Cart drawer (replaces Copy all prompts)
+  wireCartDrawer();
 }
 
 document.addEventListener('DOMContentLoaded', init);

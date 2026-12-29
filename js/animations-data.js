@@ -851,6 +851,26 @@ export function buildAnimationPrompt(anim) {
   ].join('\n');
 }
 
+export function buildSelectedPrompts(items) {
+  if (!items.length) return '';
+  return [
+    `Implement ${items.length === 1 ? 'this 1 selected website animation' : `these ${items.length} selected website animations`} in this project.`,
+    'Match the project’s existing colors, radius, and typography tokens.',
+    '',
+    ...items.flatMap((a) => [
+      `## ${a.num}. ${a.name}`,
+      a.desc,
+      `SPEC: ${a.spec}`,
+      '',
+    ]),
+    'GUARDRAILS',
+    '- Animate transform, opacity, or clip-path only (no layout thrashing).',
+    '- Keep hover/pointer tracking inside @media (hover: hover) and (pointer: fine).',
+    '- Respect prefers-reduced-motion: reduce (instant state change or <= 100ms fade).',
+    '- Preserve accessible semantic HTML (<button>, ARIA states, visible :focus-visible ring).',
+  ].join('\n');
+}
+
 export function buildAllAnimationsPrompt() {
   return [
     `Use this curated library of ${ANIMATIONS.length} website animations across ${SECTIONS.length} categories as a motion reference.`,
