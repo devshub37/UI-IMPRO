@@ -1,18 +1,14 @@
-# UI Craft Prompt Pack
+# 43 Website Animations — Live Specimen & Prompts
 
-A simple, single-page scrollable showcase of **all 50 UI/UX rules** from the UI Craft Prompt Pack v1.0, styled in a warm tactile paper, ruled royal blue, and pastel stationery theme.
+A clean, single-page interactive specimen showcasing **43 pure website animations** — **36 button micro-interactions** (`01`–`36`) and **7 unique UI transitions** (`37`–`43`) — styled in a warm cream poster grid (`#F5F1EA`), charcoal pills (`#141414`), and coral-vermilion accents (`#EF4423`), with a one-click prompt copy button on every cell.
 
-## Features
+## What's Inside
 
-- **One simple scrollable page**: All 50 designs (`R1.01`–`R4.10`) sit right on one page grouped under 4 pastel-coded sections:
-  - **Part 1 · Layout, forms & flow** (`10` designs)
-  - **Part 2 · Conversion & e-commerce UX** (`10` designs)
-  - **Part 3 · 20-point pre-launch fixlist** (`20` designs)
-  - **Part 4 · High-craft motion transitions** (`10` designs)
-- **Live Animated + Interactable Demos**: Every card plays its animated demo automatically (**Animate** mode) and includes a one-click **Try live** toggle to interact directly with the real working component. Use **Try live all** / **Animate all** to switch all 50 at once.
-- **One-Click Copy Prompt**: Every design card has a prominent **Copy prompt** button (plus **Copy code** where the pack provides a reference snippet) and an inline **View prompt & steps** dropdown with the full prompt and `DONE WHEN` checks.
-- **Simple Search & Part Filter**: Forgiving typo-tolerant search (e.g. `"choclate"` finds `R2.05`), plus part filter pills (`All (50)`, `Flow`, `Conversion`, `Fixlist`, `Motion`).
-- **Activation & Follow-up Prompts**: Main activation prompt right inside the hero macOS window card, plus 6 reusable follow-up prompts and creator reel credits below.
+- **36 Button Micro-Interactions (`01`–`36`)** — Press Down, Ripple, Jelly, Magnetic, 3D Tilt, Echo Ring, Fill Sweep, Border Draw, Shine, Pixel Fill, Spotlight, Liquid Fill, Text Roll, Arrow Slide, Flip, Peel, Tooltip, Gooey Split, Load to Check, Download, Hold to Confirm, Slide to Unlock, Copied, Error Shake, Like Burst, Add to Cart, Send, Delete, Bell Ring, Confetti, Day / Night, Play / Pause, Stepper, Share Split, Search Expand, Reactions.
+- **7 Signature UI Transitions (`37`–`43`)** — Toggle Squash, Tab Pill Glide, Skeleton Handoff, Button to Progress, Origin-Aware Menu, Velocity Tilt, Liquid Heart.
+- **Interactive + Auto Wave**: Hover, click, hold, or drag any cell directly, or leave **Auto wave: ON** to watch cells animate asynchronously just like the specimen reel.
+- **One-Click Prompts**: Every cell has a **Copy** button that copies a tailored implementation prompt (with reduced-motion and accessibility guardrails), plus **Copy all prompts** in the header.
+- **Focused & Minimal**: Search, `All (43)` / `Buttons (36)` / `Transitions (7)` filter, and zero non-animation clutter.
 
 ## Run Locally
 
@@ -26,4 +22,5 @@ Then open [http://127.0.0.1:4180](http://127.0.0.1:4180).
 
 ## Credits
 
-Source reel ideas belong to `@theecommguy` (Parts 1, 2, 4) and `@krishanu.builds` (Part 3). Links and dates are listed in the page's **Sources & credits** section.
+- **01–36:** `@builtbyzeroth` / `@AWEG_IO` — [36 Ways to Press a Button](https://www.instagram.com/reel/Dhe3LcHRSDH/)
+- **37–43:** `@theecommguy` — [High-craft UI Transitions](https://www.instagram.com/reel/Dg_YniKNg2k/)

@@ -1,0 +1,805 @@
+// Builds and wires all 43 interactive specimen demos (01–36 buttons + 37–43 UI transitions).
+// Returns { element, triggerDemo } so Auto-Wave mode can animate cells asynchronously just like the reel.
+
+const uid = (p) => `${p}-${Math.random().toString(36).slice(2, 7)}`;
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePtr = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+function pulseClass(el, cls, ms = 750) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  clearTimeout(Number(el.dataset.pt || 0));
+  el.dataset.pt = String(setTimeout(() => el.classList.remove(cls), ms));
+}
+
+export function buildSpecimenControl(anim) {
+  const wrap = document.createElement('div');
+  wrap.style.display = 'inline-flex';
+  wrap.style.alignItems = 'center';
+  wrap.style.justifyContent = 'center';
+
+  let triggerDemo = () => {};
+
+  switch (anim.id) {
+    case 'press-down': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-press';
+      b.textContent = 'Press';
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 420);
+      break;
+    }
+
+    case 'ripple': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-ripple';
+      b.innerHTML = '<span>Tap</span>';
+      const spawn = (x, y) => {
+        const d = document.createElement('i');
+        d.className = 'ripple-dot';
+        const r = b.getBoundingClientRect();
+        const sz = Math.max(r.width, r.height);
+        d.style.width = d.style.height = `${sz}px`;
+        d.style.left = `${x}px`;
+        d.style.top = `${y}px`;
+        b.append(d);
+        setTimeout(() => d.remove(), 600);
+      };
+      b.addEventListener('click', (e) => {
+        const r = b.getBoundingClientRect();
+        spawn(e.clientX - r.left, e.clientY - r.top);
+      });
+      wrap.append(b);
+      triggerDemo = () => spawn(56, 22);
+      break;
+    }
+
+    case 'jelly': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-jelly';
+      b.textContent = 'Boing';
+      b.addEventListener('click', () => pulseClass(b, 'is-active', 560));
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 560);
+      break;
+    }
+
+    case 'magnetic': {
+      wrap.className = 'mag-wrap';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-magnetic';
+      b.innerHTML = '<span>Pull</span>';
+      const lbl = b.querySelector('span');
+      wrap.addEventListener('pointermove', (e) => {
+        if (!finePtr() || reduced()) return;
+        const r = b.getBoundingClientRect();
+        const dx = Math.max(-10, Math.min(10, (e.clientX - (r.left + r.width / 2)) * 0.3));
+        const dy = Math.max(-8, Math.min(8, (e.clientY - (r.top + r.height / 2)) * 0.3));
+        b.style.transform = `translate(${dx}px, ${dy}px)`;
+        lbl.style.transform = `translate(${dx * 0.6}px, ${dy * 0.6}px)`;
+      });
+      wrap.addEventListener('pointerleave', () => {
+        b.style.transform = '';
+        lbl.style.transform = '';
+      });
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-demo', 780);
+      break;
+    }
+
+    case 'tilt-3d': {
+      wrap.className = 'tilt-wrap';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-tilt';
+      b.textContent = 'Tilt';
+      b.addEventListener('pointermove', (e) => {
+        if (!finePtr() || reduced()) return;
+        const r = b.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        b.style.transform = `rotateX(${-py * 24}deg) rotateY(${px * 26}deg)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-demo', 800);
+      break;
+    }
+
+    case 'echo-ring': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-echo';
+      b.innerHTML = '<span>Ping</span><i class="echo-ring"></i><i class="echo-ring"></i>';
+      b.addEventListener('click', () => pulseClass(b, 'is-active', 820));
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 820);
+      break;
+    }
+
+    case 'fill-sweep': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-sweep';
+      b.innerHTML = '<span>Hover</span>';
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 860);
+      break;
+    }
+
+    case 'border-draw': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-border-draw';
+      b.innerHTML = '<span>Explore</span><svg class="bd-svg" viewBox="0 0 120 48" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="117" height="45" rx="22.5" ry="22.5"/></svg>';
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 960);
+      break;
+    }
+
+    case 'shine': {
+      wrap.className = 'shine-wrap';
+      wrap.innerHTML = '<button type="button" class="sb sb--outline b-shine"><span>Go Pro</span><i class="shine-bar"></i></button><span class="spark spark-1" aria-hidden="true">✦</span><span class="spark spark-2" aria-hidden="true">✦</span>';
+      const b = wrap.querySelector('button');
+      b.addEventListener('click', () => pulseClass(wrap, 'is-active', 720));
+      triggerDemo = () => {
+        pulseClass(wrap, 'is-active', 720);
+        pulseClass(b, 'is-active', 720);
+      };
+      break;
+    }
+
+    case 'pixel-fill': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-pixel';
+      const cells = Array.from({ length: 16 }, (_, i) => `<i style="transition-delay:${(i % 8) * 28 + Math.floor(i / 8) * 35}ms"></i>`).join('');
+      b.innerHTML = `<span class="px-grid" aria-hidden="true">${cells}</span><span>Start</span>`;
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 860);
+      break;
+    }
+
+    case 'spotlight': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-spot';
+      b.innerHTML = '<span>Look</span>';
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        b.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 820);
+      break;
+    }
+
+    case 'liquid-fill': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-liqfill';
+      b.innerHTML = '<i class="liqfill-wave" aria-hidden="true"></i><span>Fill up</span>';
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 980);
+      break;
+    }
+
+    case 'text-roll': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-roll';
+      b.innerHTML = `<span class="roll-window"><span>Let's go</span><span>Let's go</span></span>`;
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 860);
+      break;
+    }
+
+    case 'arrow-slide': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-arrow';
+      b.innerHTML = '<span>Next</span><span class="arr" aria-hidden="true">→</span>';
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 820);
+      break;
+    }
+
+    case 'flip': {
+      wrap.className = 'flip-wrap';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb b-flip';
+      b.innerHTML = '<span class="flip-face flip-front">Buy</span><span class="flip-face flip-back">Thanks!</span>';
+      b.addEventListener('click', () => b.classList.toggle('is-flipped'));
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 960);
+      break;
+    }
+
+    case 'peel': {
+      wrap.className = 'peel-wrap';
+      wrap.innerHTML = '<div class="peel-under" aria-hidden="true">♥</div><button type="button" class="sb sb--solid b-peel">Peel</button>';
+      wrap.querySelector('button').addEventListener('click', () => pulseClass(wrap, 'is-active', 920));
+      triggerDemo = () => pulseClass(wrap, 'is-active', 920);
+      break;
+    }
+
+    case 'tooltip': {
+      wrap.className = 'tip-wrap';
+      wrap.innerHTML = '<span class="tip-bubble">Ctrl + S</span><button type="button" class="sb sb--outline">Save</button>';
+      wrap.querySelector('button').addEventListener('click', () => pulseClass(wrap, 'is-active', 980));
+      triggerDemo = () => pulseClass(wrap, 'is-active', 980);
+      break;
+    }
+
+    case 'gooey-split': {
+      wrap.className = 'goo-wrap';
+      wrap.innerHTML = '<button type="button" class="sb sb--solid b-goo">New</button><button type="button" class="goo-plus" aria-label="Quick add">+</button>';
+      wrap.querySelector('.b-goo').addEventListener('click', () => wrap.classList.toggle('is-active'));
+      triggerDemo = () => pulseClass(wrap, 'is-active', 1000);
+      break;
+    }
+
+    case 'load-to-check': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-loadcheck';
+      b.innerHTML = '<span>Submit</span>';
+      let busy = false;
+      const run = () => {
+        if (busy) return;
+        busy = true;
+        b.classList.add('is-loading');
+        setTimeout(() => {
+          b.classList.remove('is-loading');
+          b.classList.add('is-done');
+          b.innerHTML = '<span>✓</span>';
+          setTimeout(() => {
+            b.classList.remove('is-done');
+            b.innerHTML = '<span>Submit</span>';
+            busy = false;
+          }, 1050);
+        }, 720);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'download': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-download';
+      b.innerHTML = '<i class="dl-fill" aria-hidden="true"></i><span>Get</span>';
+      const lbl = b.querySelector('span');
+      let busy = false;
+      const run = () => {
+        if (busy) return;
+        busy = true;
+        let p = 0;
+        const iv = setInterval(() => {
+          p = Math.min(100, p + 12);
+          b.style.setProperty('--dp', (p / 100).toFixed(2));
+          lbl.textContent = p < 100 ? `↓ ${p}%` : '✓ Got it';
+          if (p >= 100) {
+            clearInterval(iv);
+            setTimeout(() => {
+              b.style.setProperty('--dp', '0');
+              lbl.textContent = 'Get';
+              busy = false;
+            }, 950);
+          }
+        }, 80);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'hold-confirm': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-hold';
+      b.innerHTML = '<span>Hold</span><svg class="hold-svg" viewBox="0 0 124 52" preserveAspectRatio="none"><rect x="2" y="2" width="120" height="48" rx="24"/></svg>';
+      const lbl = b.querySelector('span');
+      let raf = null, prog = 0, holding = false, done = false;
+      const tick = () => {
+        if (done) return;
+        prog = holding ? Math.min(1, prog + 0.032) : Math.max(0, prog - 0.07);
+        b.style.setProperty('--ho', String(Math.round(340 * (1 - prog))));
+        if (prog >= 1) {
+          done = true; b.classList.add('is-done'); lbl.textContent = '✓ Done';
+          setTimeout(() => { done = false; prog = 0; b.classList.remove('is-done'); b.style.setProperty('--ho', '340'); lbl.textContent = 'Hold'; }, 1000);
+          raf = null; return;
+        }
+        if (holding || prog > 0) raf = requestAnimationFrame(tick); else raf = null;
+      };
+      const start = (e) => { e.preventDefault(); holding = true; if (!raf) raf = requestAnimationFrame(tick); };
+      const stop = () => { holding = false; if (!raf) raf = requestAnimationFrame(tick); };
+      b.addEventListener('pointerdown', start);
+      b.addEventListener('pointerup', stop);
+      b.addEventListener('pointerleave', stop);
+      b.addEventListener('pointercancel', stop);
+      b.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) start(e); });
+      b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') stop(); });
+      wrap.append(b);
+      triggerDemo = () => { holding = true; if (!raf) raf = requestAnimationFrame(tick); setTimeout(stop, 820); };
+      break;
+    }
+
+    case 'slide-unlock': {
+      const tr = document.createElement('div');
+      tr.className = 'slide-track';
+      tr.setAttribute('role', 'button');
+      tr.setAttribute('tabindex', '0');
+      tr.innerHTML = '<i class="slide-fill"></i><span class="slide-knob">🔒</span><span class="slide-label">Slide</span>';
+      const knob = tr.querySelector('.slide-knob');
+      const lbl = tr.querySelector('.slide-label');
+      let open = false;
+      const setOpen = (v) => {
+        open = v;
+        tr.style.setProperty('--sp', v ? '1' : '0');
+        knob.textContent = v ? '🔓' : '🔒';
+        lbl.textContent = v ? 'Open' : 'Slide';
+      };
+      tr.addEventListener('click', () => setOpen(!open));
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); } });
+      wrap.append(tr);
+      triggerDemo = () => { setOpen(true); setTimeout(() => setOpen(false), 950); };
+      break;
+    }
+
+    case 'copied': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-copied';
+      b.textContent = 'Copy';
+      const run = () => {
+        b.classList.add('is-done');
+        b.textContent = '✓ Copied';
+        setTimeout(() => { b.classList.remove('is-done'); b.textContent = 'Copy'; }, 1050);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'error-shake': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-shake';
+      b.textContent = 'Log in';
+      const run = () => {
+        b.textContent = 'Nope';
+        pulseClass(b, 'is-err', 680);
+        setTimeout(() => { b.textContent = 'Log in'; }, 720);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'like-burst': {
+      let n = 128;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-like';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span class="like-heart">♡</span><span class="mono">${n}</span>`;
+      const h = b.querySelector('.like-heart');
+      const cnt = b.querySelector('.mono');
+      const burst = () => {
+        for (let i = 0; i < 8; i++) {
+          const ang = (i / 8) * Math.PI * 2;
+          const d = document.createElement('i');
+          d.className = 'burst-dot';
+          d.style.setProperty('--bx', `${Math.cos(ang) * 26}px`);
+          d.style.setProperty('--by', `${Math.sin(ang) * 26}px`);
+          b.append(d);
+          setTimeout(() => d.remove(), 560);
+        }
+      };
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        h.textContent = on ? '♥' : '♡';
+        n += on ? 1 : -1;
+        cnt.textContent = String(n);
+        if (on) burst();
+      });
+      wrap.append(b);
+      triggerDemo = () => {
+        b.setAttribute('aria-pressed', 'true');
+        h.textContent = '♥'; cnt.textContent = String(n + 1); burst();
+        setTimeout(() => { b.setAttribute('aria-pressed', 'false'); h.textContent = '♡'; cnt.textContent = String(n); }, 850);
+      };
+      break;
+    }
+
+    case 'add-to-cart': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-cart';
+      b.innerHTML = '<span class="cart-ico">🛒</span><span class="cart-txt">Add</span>';
+      const txt = b.querySelector('.cart-txt');
+      const run = () => {
+        b.classList.add('is-added');
+        txt.textContent = 'Added';
+        setTimeout(() => { b.classList.remove('is-added'); txt.textContent = 'Add'; }, 1000);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'send': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-send';
+      b.innerHTML = '<span class="send-txt">Send</span><span class="send-ico">➤</span>';
+      const txt = b.querySelector('.send-txt');
+      const run = () => {
+        b.classList.add('is-sent');
+        txt.textContent = 'Sent!';
+        setTimeout(() => { b.classList.remove('is-sent'); txt.textContent = 'Send'; }, 900);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'delete-drop': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-del';
+      const chars = 'Delete'.split('').map((c, i) => `<span style="transition-delay:${i * 38}ms">${c}</span>`).join('');
+      b.innerHTML = `<span aria-hidden="true">🗑</span><span class="del-chars">${chars}</span>`;
+      b.addEventListener('click', () => pulseClass(b, 'is-active', 780));
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 780);
+      break;
+    }
+
+    case 'bell-ring': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-bell';
+      b.innerHTML = '<span class="bell-ico">🔔</span><span>Notify</span><span class="bell-badge">3</span>';
+      b.addEventListener('click', () => pulseClass(b, 'is-active', 1200));
+      wrap.append(b);
+      triggerDemo = () => pulseClass(b, 'is-active', 1200);
+      break;
+    }
+
+    case 'confetti': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-confetti';
+      b.innerHTML = '<span>Claim</span>';
+      const lbl = b.querySelector('span');
+      const fire = () => {
+        lbl.textContent = 'Yay!';
+        for (let i = 0; i < 12; i++) {
+          const bit = document.createElement('i');
+          bit.className = 'conf-bit';
+          bit.style.background = i % 2 ? '#ef4423' : '#141414';
+          const cx = (Math.random() - 0.5) * 96;
+          const cy = -28 - Math.random() * 44;
+          bit.style.setProperty('--cx', `${cx}px`);
+          bit.style.setProperty('--cy', `${cy}px`);
+          b.append(bit);
+          setTimeout(() => bit.remove(), 760);
+        }
+        setTimeout(() => { lbl.textContent = 'Claim'; }, 850);
+      };
+      b.addEventListener('click', fire);
+      wrap.append(b);
+      triggerDemo = fire;
+      break;
+    }
+
+    case 'day-night': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.role = 'switch';
+      b.className = 'sb b-daynight';
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', 'Toggle day or night');
+      b.innerHTML = '<span class="dn-knob">☀</span>';
+      const k = b.querySelector('.dn-knob');
+      const toggle = () => {
+        const on = b.getAttribute('aria-checked') !== 'true';
+        b.setAttribute('aria-checked', String(on));
+        k.textContent = on ? '☾' : '☀';
+      };
+      b.addEventListener('click', toggle);
+      wrap.append(b);
+      triggerDemo = toggle;
+      break;
+    }
+
+    case 'play-pause': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--outline b-play';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="pp-ico">▶</span><span class="pp-lbl">Play</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+      const ico = b.querySelector('.pp-ico');
+      const lbl = b.querySelector('.pp-lbl');
+      const toggle = () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        ico.textContent = on ? '⏸' : '▶';
+        lbl.textContent = on ? 'Pause' : 'Play';
+      };
+      b.addEventListener('click', toggle);
+      wrap.append(b);
+      triggerDemo = () => {
+        b.setAttribute('aria-pressed', 'true'); ico.textContent = '⏸'; lbl.textContent = 'Pause';
+        setTimeout(() => { b.setAttribute('aria-pressed', 'false'); ico.textContent = '▶'; lbl.textContent = 'Play'; }, 1200);
+      };
+      break;
+    }
+
+    case 'stepper': {
+      let count = 0;
+      const paint = () => {
+        wrap.innerHTML = '';
+        if (count === 0) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sb sb--solid';
+          b.textContent = 'Add';
+          b.addEventListener('click', () => { count = 1; paint(); });
+          wrap.append(b);
+        } else {
+          const box = document.createElement('div');
+          box.className = 'step-pill';
+          box.innerHTML = `<button type="button" aria-label="Decrease">−</button><span class="step-val">${count}</span><button type="button" class="step-plus" aria-label="Increase">+</button>`;
+          const [dec, inc] = box.querySelectorAll('button');
+          dec.addEventListener('click', () => { count = Math.max(0, count - 1); paint(); });
+          inc.addEventListener('click', () => { count = Math.min(9, count + 1); paint(); });
+          wrap.append(box);
+        }
+      };
+      paint();
+      triggerDemo = () => { count = 1; paint(); setTimeout(() => { count = 2; paint(); setTimeout(() => { count = 0; paint(); }, 700); }, 500); };
+      break;
+    }
+
+    case 'share-split': {
+      let split = false;
+      const paint = () => {
+        wrap.innerHTML = '';
+        if (!split) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sb sb--solid';
+          b.textContent = 'Share';
+          b.addEventListener('click', () => { split = true; paint(); });
+          wrap.append(b);
+        } else {
+          const row = document.createElement('div');
+          row.className = 'share-wrap';
+          [['🔗', 'Link'], ['✉', 'Email'], ['💬', 'Message']].forEach(([ico, lbl]) => {
+            const c = document.createElement('button');
+            c.type = 'button'; c.className = 'share-ico-btn'; c.setAttribute('aria-label', lbl); c.textContent = ico;
+            c.addEventListener('click', () => { split = false; paint(); });
+            row.append(c);
+          });
+          wrap.append(row);
+        }
+      };
+      paint();
+      triggerDemo = () => { split = true; paint(); setTimeout(() => { split = false; paint(); }, 1050); };
+      break;
+    }
+
+    case 'search-expand': {
+      const box = document.createElement('div');
+      box.className = 'se-box';
+      const sid = uid('se');
+      box.innerHTML = `<button type="button" class="se-btn" aria-label="Expand search">🔍</button><label for="${sid}" class="sr-only">Search</label><input id="${sid}" class="se-inp" type="text" placeholder="Search…" />`;
+      const btn = box.querySelector('button');
+      const inp = box.querySelector('input');
+      btn.addEventListener('click', () => {
+        const open = box.classList.toggle('is-open');
+        if (open) setTimeout(() => inp.focus(), 80);
+        else inp.value = '';
+      });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Escape') { box.classList.remove('is-open'); inp.value = ''; btn.focus(); } });
+      wrap.append(box);
+      triggerDemo = () => {
+        box.classList.add('is-open');
+        inp.value = 'cat';
+        setTimeout(() => { box.classList.remove('is-open'); inp.value = ''; }, 1100);
+      };
+      break;
+    }
+
+    case 'reactions': {
+      wrap.className = 'react-wrap';
+      wrap.innerHTML = `<div class="react-picker" role="menu"><button type="button">♥</button><button type="button">😊</button><button type="button">★</button></div><button type="button" class="sb sb--outline">React</button>`;
+      const trigger = wrap.querySelector('.sb');
+      trigger.addEventListener('click', () => wrap.classList.toggle('is-open'));
+      wrap.querySelectorAll('.react-picker button').forEach((rb) => {
+        rb.addEventListener('click', () => {
+          trigger.textContent = rb.textContent;
+          wrap.classList.remove('is-open');
+          setTimeout(() => { trigger.textContent = 'React'; }, 1200);
+        });
+      });
+      triggerDemo = () => pulseClass(wrap, 'is-open', 1050);
+      break;
+    }
+
+    // ── 7 UNIQUE SIGNATURE UI TRANSITIONS (@theecommguy) ───────────────────
+    case 'toggle-squash': {
+      const b = document.createElement('button');
+      b.type = 'button'; b.role = 'switch';
+      b.className = 'sb b-squash';
+      b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', 'Toggle squash');
+      b.innerHTML = '<span class="sq-knob"></span>';
+      const toggle = () => {
+        const on = b.getAttribute('aria-checked') !== 'true';
+        b.setAttribute('aria-checked', String(on));
+        b.classList.remove('is-on-anim', 'is-off-anim');
+        if (!reduced()) { void b.offsetWidth; b.classList.add(on ? 'is-on-anim' : 'is-off-anim'); }
+      };
+      b.addEventListener('click', toggle);
+      wrap.append(b);
+      triggerDemo = toggle;
+      break;
+    }
+
+    case 'tab-pill-glide': {
+      wrap.innerHTML = '<div class="tg-track" role="tablist"><span class="tg-pill"></span><button type="button" role="tab" class="tg-tab" aria-selected="true">Day</button><button type="button" role="tab" class="tg-tab" aria-selected="false">Week</button><button type="button" role="tab" class="tg-tab" aria-selected="false">Year</button></div>';
+      const track = wrap.querySelector('.tg-track');
+      const pill = wrap.querySelector('.tg-pill');
+      const tabs = [...wrap.querySelectorAll('.tg-tab')];
+      let curL = 0, idx = 0;
+      const move = (target, instant = false) => {
+        const tr = track.getBoundingClientRect(), r = target.getBoundingClientRect();
+        if (!tr.width) return;
+        const left = r.left - tr.left;
+        const right = left >= curL;
+        curL = left;
+        pill.style.transition = instant || reduced() ? 'none' : right
+          ? 'left 300ms 75ms cubic-bezier(0.22,1,0.36,1), width 240ms cubic-bezier(0.22,1,0.36,1)'
+          : 'left 230ms cubic-bezier(0.22,1,0.36,1), width 300ms 75ms cubic-bezier(0.22,1,0.36,1)';
+        pill.style.left = `${left}px`; pill.style.width = `${r.width}px`;
+      };
+      requestAnimationFrame(() => move(tabs[0], true));
+      tabs.forEach((t, i) => t.addEventListener('click', () => {
+        idx = i; tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t))); move(t, false);
+      }));
+      triggerDemo = () => { idx = (idx + 1) % tabs.length; tabs.forEach((x, i) => x.setAttribute('aria-selected', String(i === idx))); move(tabs[idx], false); };
+      break;
+    }
+
+    case 'skeleton-handoff': {
+      const box = document.createElement('div');
+      box.className = 'sk-box is-loaded';
+      box.setAttribute('role', 'button');
+      box.setAttribute('tabindex', '0');
+      box.innerHTML = '<div class="sk-row"><span class="sk-shim"></span><span class="sk-txt"><strong>UI Craft</strong> · Ready</span></div><div class="sk-row" style="width:78%;"><span class="sk-shim"></span><span class="sk-txt">Click to replay shimmer</span></div>';
+      const replay = () => { box.classList.remove('is-loaded'); setTimeout(() => box.classList.add('is-loaded'), 820); };
+      box.addEventListener('click', replay);
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replay(); } });
+      wrap.append(box);
+      triggerDemo = replay;
+      break;
+    }
+
+    case 'button-progress': {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sb sb--solid b-prog';
+      b.innerHTML = '<i class="b-prog-bar"></i><span>Upload</span>';
+      const lbl = b.querySelector('span');
+      let busy = false;
+      const run = () => {
+        if (busy) return;
+        busy = true;
+        let p = 0;
+        const iv = setInterval(() => {
+          p = Math.min(1, p + 0.16);
+          b.style.setProperty('--pp', p.toFixed(2));
+          lbl.textContent = p < 1 ? `Uploading ${Math.round(p * 100)}%` : 'Done ✓';
+          if (p >= 1) {
+            clearInterval(iv);
+            setTimeout(() => { b.style.setProperty('--pp', '0'); lbl.textContent = 'Upload'; busy = false; }, 950);
+          }
+        }, 100);
+      };
+      b.addEventListener('click', run);
+      wrap.append(b);
+      triggerDemo = run;
+      break;
+    }
+
+    case 'origin-menu': {
+      wrap.className = 'om-wrap';
+      wrap.innerHTML = '<button type="button" class="sb sb--outline om-btn" data-o="l">Left ▾</button><button type="button" class="sb sb--outline om-btn" data-o="r">Right ▾</button><div class="om-pop om-pop--l"><button type="button">Copy</button><button type="button">Share</button></div><div class="om-pop om-pop--r"><button type="button">Edit</button><button type="button">Archive</button></div>';
+      const close = () => wrap.querySelectorAll('.om-pop').forEach((p) => p.classList.remove('is-open'));
+      wrap.querySelectorAll('[data-o]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = wrap.querySelector(`.om-pop--${btn.dataset.o}`);
+          const open = p.classList.contains('is-open');
+          close();
+          if (!open) p.classList.add('is-open');
+        });
+      });
+      wrap.querySelectorAll('.om-pop button').forEach((mi) => mi.addEventListener('click', close));
+      let side = 'l';
+      triggerDemo = () => {
+        close();
+        const p = wrap.querySelector(`.om-pop--${side}`);
+        p.classList.add('is-open');
+        side = side === 'l' ? 'r' : 'l';
+        setTimeout(close, 950);
+      };
+      break;
+    }
+
+    case 'velocity-tilt': {
+      const b = document.createElement('div');
+      b.className = 'vt-bubble';
+      b.textContent = '⇄ Drag fast';
+      let drag = false, sx = 0, lx = 0, lt = 0, ox = 0;
+      b.addEventListener('pointerdown', (e) => { drag = true; sx = e.clientX - ox; lx = e.clientX; lt = performance.now(); b.setPointerCapture(e.pointerId); b.style.transition = 'none'; });
+      b.addEventListener('pointermove', (e) => {
+        if (!drag || reduced()) return;
+        const now = performance.now(), vx = (e.clientX - lx) / Math.max(8, now - lt);
+        ox = Math.max(-44, Math.min(44, e.clientX - sx));
+        b.style.transform = `translateX(${ox}px) rotate(${Math.max(-12, Math.min(12, vx * 10)).toFixed(1)}deg)`;
+        lx = e.clientX; lt = now;
+      });
+      const rel = () => { drag = false; ox = 0; b.style.transition = 'transform 320ms cubic-bezier(0.34,1.38,0.64,1)'; b.style.transform = 'translateX(0) rotate(0)'; };
+      b.addEventListener('pointerup', rel); b.addEventListener('pointercancel', rel);
+      wrap.append(b);
+      triggerDemo = () => {
+        b.style.transition = 'transform 260ms ease-out';
+        b.style.transform = 'translateX(32px) rotate(11deg)';
+        setTimeout(() => { b.style.transform = 'translateX(-28px) rotate(-10deg)'; setTimeout(rel, 260); }, 260);
+      };
+      break;
+    }
+
+    case 'liquid-heart': {
+      const cid = uid('lh');
+      let count = 42;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sb sb--outline lh-btn'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<svg class="lh-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${cid}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath></defs><g clip-path="url(#${cid})"><rect class="lh-wave" x="-6" y="0" width="36" height="28" fill="#ef4423"/></g><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#141414" stroke-width="1.8"/></svg><span class="mono">${count}</span>`;
+      const cnt = b.querySelector('.mono');
+      const flip = () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        count += on ? 1 : -1; cnt.textContent = String(count);
+      };
+      b.addEventListener('click', flip);
+      wrap.append(b);
+      triggerDemo = () => {
+        b.setAttribute('aria-pressed', 'true'); cnt.textContent = String(count + 1);
+        setTimeout(() => { b.setAttribute('aria-pressed', 'false'); cnt.textContent = String(count); }, 950);
+      };
+      break;
+    }
+  }
+
+  return { element: wrap, triggerDemo };
+}
