@@ -1,4 +1,4 @@
-// Pack 3A (169–204): BTN (+6), UI (+9), TXT (+12), SCR (+9) — 36 demos.
+// Pack 3A: BTN, UI, TXT & SCR demos (dispatched by anim.id).
 export function buildPack3ADemo(anim, wrap, { uid, finePtr, pulseClass }) {
   let triggerDemo = () => {};
 
@@ -374,23 +374,8 @@ export function buildPack3ADemo(anim, wrap, { uid, finePtr, pulseClass }) {
       triggerDemo = () => pulseClass(btn, 'is-on', 800);
       break;
     }
-    case 'word-pull-up-stack': {
-      const box = document.createElement('button');
-      box.type = 'button';
-      box.className = 'a3-wpu';
-      box.innerHTML = ['<span><i>Plan</i></span>', '<span><i>Build</i></span>', '<span><i>Ship</i></span>'].join('');
-      const replay = () => {
-        box.classList.add('is-off');
-        void box.offsetWidth;
-        setTimeout(() => box.classList.remove('is-off'), 70);
-      };
-      box.addEventListener('click', replay);
-      wrap.append(box);
-      triggerDemo = replay;
-      break;
-    }
 
-    // ── 04 SCR (+9 → 21) ───────────────────────────────────────────────────
+    // ── 04 SCR ─────────────────────────────────────────────────────────────
     case 'reading-progress-ring': {
       const f = document.createElement('div');
       f.className = 'lp-frame a3-rpr-f';
@@ -422,25 +407,6 @@ export function buildPack3ADemo(anim, wrap, { uid, finePtr, pulseClass }) {
     }
     case 'opposing-marquee-rows': {
       wrap.innerHTML = '<div class="lp-frame a3-omr"><div class="a3-omr-r r1"><i>FAST · CRISP · PURE · FAST · CRISP · PURE · </i></div><div class="a3-omr-r r2"><i>SCROLL · MOTION · WEB · SCROLL · MOTION · WEB · </i></div></div>';
-      break;
-    }
-    case 'depth-layer-cards': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame a3-dlc-f';
-      const sid = uid('dlc');
-      f.innerHTML = `<i class="l l1"></i><i class="l l2"></i><i class="l l3"></i><label for="${sid}" class="sr-only">Scrub depth layers</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="35">`;
-      const [l1, l2, l3] = f.querySelectorAll('.l');
-      const inp = f.querySelector('input');
-      const setP = (v) => {
-        const d = (v - 50) * 0.45;
-        l1.style.transform = `translateY(${d * 0.35}px)`;
-        l2.style.transform = `translateY(${d * 0.75}px)`;
-        l3.style.transform = `translateY(${d * 1.2}px)`;
-      };
-      setP(35);
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      wrap.append(f);
-      triggerDemo = () => { inp.value = '90'; setP(90); setTimeout(() => { inp.value = '15'; setP(15); }, 820); };
       break;
     }
     case 'scroll-skew-ribbon': {
@@ -477,24 +443,6 @@ export function buildPack3ADemo(anim, wrap, { uid, finePtr, pulseClass }) {
       triggerDemo = () => { inp.value = '100'; setP(100); setTimeout(() => { inp.value = '44'; setP(44); }, 950); };
       break;
     }
-    case 'text-color-scrub': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame a3-tcs-f';
-      const sid = uid('tcs');
-      const words = ['Built', 'for', 'smooth', 'motion'];
-      f.innerHTML = `<div class="a3-tcs-txt">${words.map((w) => `<span>${w}</span>`).join(' ')}</div><label for="${sid}" class="sr-only">Highlight quote progress</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="50">`;
-      const spans = [...f.querySelectorAll('span')];
-      const inp = f.querySelector('input');
-      const setP = (v) => {
-        const k = Math.round((v / 100) * spans.length);
-        spans.forEach((s, i) => s.classList.toggle('is-lit', i < k));
-      };
-      setP(50);
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      wrap.append(f);
-      triggerDemo = () => { inp.value = '100'; setP(100); setTimeout(() => { inp.value = '25'; setP(25); }, 920); };
-      break;
-    }
     case 'floating-footer-reveal': {
       const f = document.createElement('div');
       f.className = 'lp-frame a3-ffr-f';
@@ -513,6 +461,8 @@ export function buildPack3ADemo(anim, wrap, { uid, finePtr, pulseClass }) {
       wrap.innerHTML = '<div class="a3-vtr"><div><span>New release</span><span>Live demos</span><span>Copy ready</span><span>New release</span></div></div>';
       break;
     }
+    default:
+      return null;
   }
 
   return triggerDemo;

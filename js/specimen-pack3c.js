@@ -1,4 +1,4 @@
-// Pack 3C (244–273): SVG (+9), 3D (+9), FX (+12) — 30 demos.
+// Pack 3C: SVG, 3D & FX demos (dispatched by anim.id).
 export function buildPack3CDemo(anim, wrap, { pulseClass }) {
   let triggerDemo = () => {};
 
@@ -56,18 +56,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       wrap.innerHTML = '<svg class="c3-ecg" viewBox="0 0 150 48" role="img" aria-label="ECG pulse"><path class="bg" d="M4 26 H44 L54 12 L64 38 L76 6 L86 30 L94 26 H146"/><path class="fg" pathLength="100" d="M4 26 H44 L54 12 L64 38 L76 6 L86 30 L94 26 H146"/></svg>';
       break;
     }
-    case 'pencil-check-sketch': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'c3-pcs';
-      btn.setAttribute('aria-label', 'Replay sketch checkmark');
-      btn.innerHTML = '<svg viewBox="0 0 56 56"><rect class="bx" pathLength="1" x="8" y="8" width="40" height="40" rx="10"/><path class="tk" pathLength="1" d="M18 29 L25 36 L39 20"/></svg>';
-      const replay = () => { btn.classList.add('is-re'); void btn.offsetWidth; setTimeout(() => btn.classList.remove('is-re'), 60); };
-      btn.addEventListener('click', replay);
-      wrap.append(btn);
-      triggerDemo = replay;
-      break;
-    }
     case 'folder-tab-line-draw': {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -98,18 +86,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       triggerDemo = () => pulseClass(f, 'is-out', 1050);
       break;
     }
-    case 'book-page-turn': {
-      const f = document.createElement('div');
-      f.className = 'c3-bk';
-      f.setAttribute('role', 'button');
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('aria-label', 'Open pocket notebook');
-      f.innerHTML = '<div class="pg">Hi!</div><div class="cov">BOOK</div>';
-      f.addEventListener('click', () => f.classList.toggle('is-open'));
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-open', 980);
-      break;
-    }
     case 'coin-spin-flip': {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -138,18 +114,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       triggerDemo = () => pulseClass(box, 'is-up', 960);
       break;
     }
-    case 'pyramid-layer-pop': {
-      const box = document.createElement('div');
-      box.className = 'c3-pyr';
-      box.setAttribute('role', 'button');
-      box.setAttribute('tabindex', '0');
-      box.setAttribute('aria-label', 'Lift pyramid layers');
-      box.innerHTML = '<i class="l1"></i><i class="l2"></i><i class="l3"></i>';
-      box.addEventListener('click', () => box.classList.toggle('is-up'));
-      wrap.append(box);
-      triggerDemo = () => pulseClass(box, 'is-up', 960);
-      break;
-    }
     case 'mailbox-flag-flip': {
       const f = document.createElement('div');
       f.className = 'c3-mbx';
@@ -160,24 +124,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       f.addEventListener('click', () => f.classList.toggle('is-up'));
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-up', 940);
-      break;
-    }
-    case 'slatted-flip-sign': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'c3-sfs';
-      btn.setAttribute('aria-label', 'Flip slatted sign');
-      const states = ['OPEN', 'BACK'];
-      let i = 0;
-      btn.innerHTML = [...'OPEN'].map((ch) => `<span>${ch}</span>`).join('');
-      const letters = [...btn.querySelectorAll('span')];
-      const flip = () => {
-        i = 1 - i;
-        letters.forEach((s, k) => setTimeout(() => { pulseClass(s, 'is-f', 360); setTimeout(() => { s.textContent = states[i][k]; }, 140); }, k * 65));
-      };
-      btn.addEventListener('click', flip);
-      wrap.append(btn);
-      triggerDemo = flip;
       break;
     }
     case 'isometric-switch-tile': {
@@ -221,10 +167,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       wrap.innerHTML = '<div class="lp-frame c3-gcf"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><span>Drift</span></div>';
       break;
     }
-    case 'gradient-border-spin': {
-      wrap.innerHTML = '<div class="c3-gbs"><span>Prism rim</span></div>';
-      break;
-    }
     case 'soft-breath-blob': {
       wrap.innerHTML = '<div class="c3-sbb"></div>';
       break;
@@ -241,6 +183,8 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       wrap.innerHTML = '<div class="lp-frame c3-bub"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><span>Fizz</span></div>';
       break;
     }
+    default:
+      return null;
   }
 
   return triggerDemo;

@@ -758,7 +758,6 @@ function renderSections() {
 // Extra headroom on phones for demos that expand, fan out, or swing past their resting box
 const STAGE_RESERVE = {
   'perspective-door-open': { w: 222, h: 104 },
-  'book-page-turn': { w: 174, h: 90 },
   'gooey-split': { w: 196, h: 64 },
   'dynamic-island-pill': { w: 170, h: 48 },
   'polaroid-print-out': { w: 124, h: 134 },
@@ -768,7 +767,6 @@ const STAGE_RESERVE = {
   'inline-edit-morph': { w: 162, h: 48 },
   'reactions': { w: 168, h: 108 },
   'tooltip': { w: 132, h: 98 },
-  'ticket-stub-detach': { w: 122, h: 112 },
   'vinyl-record-sleeve': { w: 136, h: 92 },
   'folder-float-fan': { w: 140, h: 110 },
   'isometric-layer-lift': { w: 122, h: 128 },

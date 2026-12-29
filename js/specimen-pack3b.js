@@ -1,4 +1,4 @@
-// Pack 3B (205–243): TRN (+9), CUR (+9), IMG (+9), LDR (+12) — 39 demos.
+// Pack 3B: TRN, CUR, IMG & LDR demos (dispatched by anim.id).
 export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass }) {
   let triggerDemo = () => {};
 
@@ -39,48 +39,6 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-open', 1020);
-      break;
-    }
-    case 'card-to-sheet-expand': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame b3-cts';
-      f.setAttribute('role', 'button');
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('aria-label', 'Expand corner card to sheet');
-      f.innerHTML = '<div class="b3-cts-tile"><span>Open</span></div>';
-      const toggle = () => f.classList.toggle('is-open');
-      f.addEventListener('click', toggle);
-      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-open', 980);
-      break;
-    }
-    case 'ticket-stub-detach': {
-      const f = document.createElement('div');
-      f.className = 'b3-tsd';
-      f.setAttribute('role', 'button');
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('aria-label', 'Detach ticket stub');
-      f.innerHTML = '<div class="b3-tsd-top">PASS</div><div class="b3-tsd-bot">STUB</div>';
-      const toggle = () => f.classList.toggle('is-off');
-      f.addEventListener('click', toggle);
-      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-off', 960);
-      break;
-    }
-    case 'rounded-corner-morph': {
-      const f = document.createElement('button');
-      f.type = 'button';
-      f.className = 'b3-rcm';
-      f.textContent = 'Save';
-      const toggle = () => {
-        const on = f.classList.toggle('is-open');
-        f.textContent = on ? 'Saved ✓' : 'Save';
-      };
-      f.addEventListener('click', toggle);
-      wrap.append(f);
-      triggerDemo = toggle;
       break;
     }
     case 'crossfade-slide-deck': {
@@ -226,17 +184,6 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = () => { move(138, 2.1); setTimeout(() => move(46, 2.1), 420); setTimeout(() => move(90, 1), 860); };
       break;
     }
-    case 'magnifier-zoom-loupe': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame b3-mzl';
-      f.innerHTML = '<div class="b3-mzl-art">UI</div><div class="b3-mzl-lens">UI</div>';
-      const lens = f.querySelector('.b3-mzl-lens');
-      const set = (x, y) => { lens.style.left = `${x}px`; lens.style.top = `${y}px`; };
-      f.addEventListener('pointermove', (e) => { if (!finePtr()) return; const r = f.getBoundingClientRect(); set(e.clientX - r.left, e.clientY - r.top); });
-      wrap.append(f);
-      triggerDemo = () => { set(118, 42); setTimeout(() => set(66, 42), 500); };
-      break;
-    }
     case 'hover-corner-glow': {
       const card = document.createElement('div');
       card.className = 'b3-hcg';
@@ -252,19 +199,7 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       break;
     }
 
-    // ── 07 IMG (+9 → 18) ───────────────────────────────────────────────────
-    case 'louver-vertical-blinds': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame b3-lvb';
-      f.setAttribute('role', 'button');
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('aria-label', 'Open vertical louver blinds');
-      f.innerHTML = `<span class="b3-lvb-art">VIEW</span><div class="b3-lvb-row">${Array.from({ length: 5 }, (_, i) => `<i style="transition-delay:${i * 55}ms"></i>`).join('')}</div>`;
-      f.addEventListener('click', () => f.classList.toggle('is-open'));
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-open', 980);
-      break;
-    }
+    // ── 07 IMG ─────────────────────────────────────────────────────────────
     case 'pixelated-unblur': {
       const f = document.createElement('div');
       f.className = 'lp-frame b3-pxu';
@@ -287,51 +222,6 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.addEventListener('click', () => f.classList.toggle('is-fold'));
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-fold', 940);
-      break;
-    }
-    case 'duotone-color-shift': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame b3-duo';
-      f.setAttribute('role', 'button');
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('aria-label', 'Toggle duotone tint');
-      f.innerHTML = '<i class="sun"></i><i class="hill"></i><span class="tint"></span>';
-      f.addEventListener('click', () => f.classList.toggle('is-color'));
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-color', 960);
-      break;
-    }
-    case 'split-frame-compare': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame b3-sfc';
-      f.setAttribute('role', 'button');
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('aria-label', 'Toggle diagonal compare wipe');
-      f.innerHTML = '<div class="w">WIRE</div><div class="c">COLOR</div>';
-      f.addEventListener('click', () => f.classList.toggle('is-full'));
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-full', 980);
-      break;
-    }
-    case 'gallery-filmstrip-hover': {
-      const box = document.createElement('div');
-      box.className = 'b3-gfh';
-      const cols = ['#141414', '#ef4423', '#2a67ee'];
-      let idx = 0;
-      const bars = cols.map((c, k) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.style.background = c;
-        b.textContent = `0${k + 1}`;
-        b.addEventListener('click', () => set(k));
-        b.addEventListener('pointerenter', () => { if (finePtr()) set(k); });
-        box.append(b);
-        return b;
-      });
-      const set = (k) => { idx = k % 3; bars.forEach((b, j) => b.classList.toggle('is-wide', j === idx)); };
-      set(0);
-      wrap.append(box);
-      triggerDemo = () => set(idx + 1);
       break;
     }
     case 'vignette-focus-ring': {
@@ -420,6 +310,8 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       wrap.innerHTML = '<div class="b3-ftp" role="status" aria-label="Loading"><i class="a"></i><i class="b"></i></div>';
       break;
     }
+    default:
+      return null;
   }
 
   return triggerDemo;

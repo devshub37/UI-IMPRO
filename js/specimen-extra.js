@@ -1,5 +1,5 @@
-// Builds interactive specimen demos 91–132 across expanded animation categories.
-// Imported by specimen.js; delegates demos 133–168 to specimen-pack2.js.
+// Builds interactive specimen demos across expanded animation categories.
+// Imported by specimen.js; delegates Pack 2, Pack 3A–3D & Pack 4 to specimen-pack2.js.
 
 import { buildPack2SpecimenControl } from './specimen-pack2.js';
 
@@ -410,14 +410,9 @@ export function buildExtraSpecimenControl(anim, wrap, helpers) {
       break;
     }
 
-    // ── AMBIENT & BACKGROUND FX (+3 → 6) ───────────────────────────────────
+    // ── AMBIENT & BACKGROUND FX (+2 → 5) ───────────────────────────────────
     case 'border-beam-orbit': {
       wrap.innerHTML = '<div class="bb-card"><span>Beam orbit</span></div>';
-      break;
-    }
-
-    case 'gradient-mesh-drift': {
-      wrap.innerHTML = '<div class="lp-frame gm-frame"><span class="gm-lbl">Warm mesh</span></div>';
       break;
     }
 

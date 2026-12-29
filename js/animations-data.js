@@ -1,16 +1,12 @@
 // Pure Website Animations across 14 categorized sections
-// 01–36: Button Micro-Interactions (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH)
-// 37–43: Unique Signature UI Transitions (@theecommguy reel Dg_YniKNg2k)
-// 44–58: Landing Page, Transition, Scroll, Text, Cursor & Image FX (landing.love)
-// 59–74: Patterns curated from local projects (taste-skill, digital-suvidha, no borders, SmartLoneZone, bingeit-store)
-// 75–90: Hero, AI composer, gallery & shader-inspired patterns (superdesign.dev)
-// 91–132: Expanded sections covering Loaders, SVG, 3D, Ambient, Data Viz, Forms, Layout & more
-// 133–168: Curated web pack from landing.love, superdesign.dev, Magic UI, Aceternity UI,
-//          React Bits, Motion Primitives, emilkowal.ski & UI Layouts
-// 169–306: Extended web pack (animations-pack3.js) from Codrops, SpinKit, CSS Loaders,
-//          ldrs, Loading.io, KokonutUI, Cult UI, Eldora UI, Hover.dev, 21st.dev & Material 3
+// Core buttons (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH), signature UI transitions
+// (@theecommguy reel Dg_YniKNg2k), landing.love FX, local workspace patterns,
+// superdesign.dev patterns, expanded categories, Pack 2 curated web pack,
+// Pack 3 (animations-pack3.js), and Pack 4 fresh unique demos (animations-pack4.js).
+// Exported ANIMATIONS are sequentially numbered 01..N after deduplication.
 
 import { PACK3_ANIMATIONS } from './animations-pack3.js';
+import { PACK4_ANIMATIONS } from './animations-pack4.js';
 
 export const SECTIONS = [
   {
@@ -794,11 +790,6 @@ export const ANIMATIONS = [
     spec: 'Animated CSS @property angle driving a masked conic-gradient border beam (transparent 72%, #ef4423 90%, #fff 96%, transparent 100%) rotating linearly over 3.2s infinite.',
   },
   {
-    num: '113', id: 'gradient-mesh-drift', group: 'landing', tag: 'FX', name: 'Gradient Mesh Drift',
-    desc: 'Warm sunlit patches of cream, apricot, blue, and coral blend gently across the card like watercolor drying slowly on paper. Gives light themes gentle atmosphere.',
-    spec: 'Multiple overlapping radial-gradient layers animating subtle background-position/transform offsets over 9–12s ease-in-out infinite alternate behind high-contrast dark foreground type.',
-  },
-  {
     num: '114', id: 'floating-particles', group: 'landing', tag: 'FX', name: 'Floating Particles',
     desc: 'Tiny glowing specks drift lazily upward at varied speeds inside a deep charcoal frame, like warm dust motes in evening light. Quiet mood setter for dark banners.',
     spec: '10–14 lightweight absolutely positioned CSS dots animating translateY(20px→-90px) + opacity fade-in/out with staggered durations (3.5s–6.5s) and zero canvas overhead.',
@@ -1105,7 +1096,8 @@ export const ANIMATIONS = [
     spec: 'Flexbox row where the active aria-pressed="true" tile expands flex:2.6 while sibling slots compress to flex:1 over 380ms cubic-bezier(0.22,1,0.36,1).',
   },
   ...PACK3_ANIMATIONS,
-];
+  ...PACK4_ANIMATIONS,
+].map((anim, i) => ({ ...anim, num: String(i + 1).padStart(2, '0') }));
 
 export function buildSectionPrompt(section, items) {
   return [

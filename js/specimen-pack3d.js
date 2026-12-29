@@ -1,4 +1,4 @@
-// Pack 3D (274–306): DATA (+12), FRM (+9), LYT (+12) — 33 demos.
+// Pack 3D: DATA, FRM & LYT demos (dispatched by anim.id).
 export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
   let triggerDemo = () => {};
 
@@ -106,10 +106,6 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       btn.addEventListener('click', flip);
       wrap.append(btn);
       triggerDemo = flip;
-      break;
-    }
-    case 'equalizer-live-meter': {
-      wrap.innerHTML = '<div class="d3-eq" role="img" aria-label="Equalizer live bars"><i style="--d:0s"></i><i style="--d:-0.3s"></i><i style="--d:-0.6s"></i><i style="--d:-0.2s"></i></div>';
       break;
     }
     case 'split-donut-switch': {
@@ -281,22 +277,8 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = fire;
       break;
     }
-    case 'quantity-pill-flip': {
-      const box = document.createElement('div');
-      box.className = 'd3-qty';
-      box.innerHTML = '<button type="button" class="m">−</button><span>1</span><button type="button" class="p">+</button>';
-      const num = box.querySelector('span');
-      let q = 1;
-      const sync = () => { num.textContent = String(q); box.classList.toggle('is-zero', q === 0); };
-      box.querySelector('.m').addEventListener('click', () => { q = Math.max(0, q - 1); sync(); });
-      box.querySelector('.p').addEventListener('click', () => { q = Math.min(9, q + 1); sync(); });
-      sync();
-      wrap.append(box);
-      triggerDemo = () => { q = q >= 3 ? 0 : q + 1; sync(); };
-      break;
-    }
 
-    // ── 14 LYT (+12 → 21) ──────────────────────────────────────────────────
+    // ── 14 LYT ─────────────────────────────────────────────────────────────
     case 'command-palette-pop': {
       const f = document.createElement('div');
       f.className = 'lp-frame d3-cmd';
@@ -306,17 +288,6 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       f.querySelector('.pal').addEventListener('click', toggle);
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-open', 1020);
-      break;
-    }
-    case 'skeleton-line-reveal': {
-      const box = document.createElement('button');
-      box.type = 'button';
-      box.className = 'd3-slr';
-      box.innerHTML = '<div class="sk"><i></i><i style="width:70%"></i></div><div class="rl"><strong>Ready</strong><small>Content loaded</small></div>';
-      const toggle = () => box.classList.toggle('is-sk');
-      box.addEventListener('click', toggle);
-      wrap.append(box);
-      triggerDemo = () => pulseClass(box, 'is-sk', 960);
       break;
     }
     case 'kanban-card-hop': {
@@ -405,17 +376,6 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = () => f.classList.toggle('is-wide');
       break;
     }
-    case 'presence-avatar-pop': {
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = 'd3-pap';
-      row.innerHTML = '<i>A</i><i>B</i><i class="nw">C</i>';
-      const toggle = () => row.classList.toggle('is-on');
-      row.addEventListener('click', toggle);
-      wrap.append(row);
-      triggerDemo = toggle;
-      break;
-    }
     case 'timeline-node-expand': {
       const box = document.createElement('div');
       box.className = 'd3-tne';
@@ -446,6 +406,8 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = () => g.classList.toggle('is-alt');
       break;
     }
+    default:
+      return null;
   }
 
   return triggerDemo;
