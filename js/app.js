@@ -52,12 +52,16 @@ function scheduleRenderSections() {
   }, 90);
 }
 
+const ICON_PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>';
+const ICON_CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 8.5l3 3 6.5-6.5"/></svg>';
+const ICON_CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5"/></svg>';
+
 function syncAddButton(btn, anim) {
   const inCart = state.cart.has(anim.id);
   btn.setAttribute('aria-pressed', String(inCart));
   btn.setAttribute('aria-label', inCart ? `Remove ${anim.name} from cart` : `Add ${anim.name} to cart`);
   btn.title = inCart ? 'Remove from cart' : 'Add to cart';
-  btn.textContent = inCart ? '✓' : '+';
+  btn.innerHTML = inCart ? ICON_CHECK : ICON_PLUS;
 }
 
 function cartItems() {
@@ -104,7 +108,7 @@ function syncCartUI(bump = false) {
         const rm = document.createElement('button');
         rm.type = 'button';
         rm.className = 'cart-item-rm';
-        rm.textContent = '×';
+        rm.innerHTML = ICON_CLOSE;
         rm.setAttribute('aria-label', `Remove ${anim.name} from cart`);
         rm.addEventListener('click', () => toggleCartItem(anim));
         row.append(num, name, tag, rm);
@@ -528,6 +532,11 @@ function renderSections() {
       state.query = '';
       document.getElementById('anim-search').value = '';
       document.getElementById('search-clear').hidden = true;
+      const sw = document.getElementById('search-wrap');
+      const st = document.getElementById('search-toggle');
+      if (sw) sw.classList.remove('is-open');
+      if (st) { st.setAttribute('aria-expanded', 'false'); st.setAttribute('aria-label', 'Open search'); }
+      document.getElementById('anim-search').setAttribute('tabindex', '-1');
       syncFilterUI(false);
       renderSections();
     });
@@ -727,14 +736,45 @@ function init() {
   renderSections();
   wireChromeEffects();
 
-  // Search
+  // Search Expand (#35) — icon on right expands smoothly leftward
+  const sw = document.getElementById('search-wrap');
+  const st = document.getElementById('search-toggle');
   const inp = document.getElementById('anim-search');
   const clr = document.getElementById('search-clear');
+  const setSearchOpen = (open, focusInput = false) => {
+    sw.classList.toggle('is-open', open);
+    st.setAttribute('aria-expanded', String(open));
+    st.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+    inp.setAttribute('tabindex', open ? '0' : '-1');
+    if (open && focusInput) setTimeout(() => inp.focus(), reduced() ? 0 : 90);
+  };
   let t = null;
+  st.addEventListener('click', () => {
+    const open = sw.classList.contains('is-open');
+    if (!open) {
+      setSearchOpen(true, true);
+    } else if (!inp.value.trim()) {
+      setSearchOpen(false);
+    } else {
+      inp.focus();
+    }
+  });
   inp.addEventListener('input', () => {
     clr.hidden = !inp.value;
     clearTimeout(t);
     t = setTimeout(() => { state.query = inp.value; renderSections(); }, 100);
+  });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (inp.value) {
+        inp.value = '';
+        clr.hidden = true;
+        state.query = '';
+        renderSections();
+      }
+      setSearchOpen(false);
+      st.focus();
+    }
   });
   clr.addEventListener('click', () => {
     inp.value = '';
@@ -742,6 +782,11 @@ function init() {
     state.query = '';
     renderSections();
     inp.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (sw.classList.contains('is-open') && !sw.contains(e.target) && !inp.value.trim()) {
+      setSearchOpen(false);
+    }
   });
 
   // Auto wave toggle (left toolbar button) with #03 Jelly effect

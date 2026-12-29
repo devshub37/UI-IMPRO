@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/specimen.css?v=23">
-  <link rel="stylesheet" href="/css/specimen-extra.css?v=23">
+  <link rel="stylesheet" href="/css/specimen.css?v=26">
+  <link rel="stylesheet" href="/css/specimen-extra.css?v=26">
 </head>
 <body id="top">
   <header class="site-header">
@@ -66,13 +66,17 @@
           <span id="wave-label">Auto wave: ON</span>
         </button>
 
-        <div class="search-wrap">
+        <div class="search-wrap" id="search-wrap">
+          <button type="button" class="search-toggle" id="search-toggle" aria-expanded="false" aria-controls="anim-search" aria-label="Open search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+          </button>
           <label for="anim-search" class="sr-only">Search animations</label>
-          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-          </svg>
-          <input id="anim-search" class="search-input" type="search" autocomplete="off" placeholder="Search animations (jelly, chart, otp, 3d, drawer)…">
-          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
+          <input id="anim-search" class="search-input" type="search" autocomplete="off" tabindex="-1" placeholder="Search animations…">
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5"/></svg>
+          </button>
         </div>
       </div>
 
@@ -94,7 +98,9 @@
         <h2 class="cart-title" id="cart-title">Your cart</h2>
         <p class="cart-sub" id="cart-sub">0 selected</p>
       </div>
-      <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">×</button>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5"/></svg>
+      </button>
     </div>
     <div class="cart-body" id="cart-body"></div>
     <div class="cart-foot">
@@ -105,6 +111,6 @@
 
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js?v=23"></script>
+  <script type="module" src="/js/app.js?v=26"></script>
 </body>
 </html>

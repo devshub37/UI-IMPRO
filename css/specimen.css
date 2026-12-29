@@ -499,17 +499,17 @@ button { cursor: pointer; }
   flex-shrink: 0;
 }
 
-.cell-tag[data-tag="BTN"] { background: rgba(239, 68, 35, 0.11); border-color: rgba(239, 68, 35, 0.22); color: #a82810; }
-.cell-tag[data-tag="UI"]  { background: #d2e8bf; border-color: rgba(27, 78, 43, 0.2); color: #1b4e2b; }
-.cell-tag[data-tag="TRN"] { background: #c7e2e7; border-color: rgba(20, 88, 130, 0.2); color: #164b5c; }
-.cell-tag[data-tag="TXT"] { background: #edde91; border-color: rgba(92, 67, 8, 0.2); color: #543d07; }
+.cell-tag[data-tag="BTN"] { background: #d63516; border-color: #d63516; color: #fffdf6; }
+.cell-tag[data-tag="UI"]  { background: #1b7847; border-color: #1b7847; color: #fffdf6; }
+.cell-tag[data-tag="TRN"] { background: #2a67ee; border-color: #2a67ee; color: #fffdf6; }
+.cell-tag[data-tag="TXT"] { background: #eab01e; border-color: #d19b12; color: #1a1406; }
 .cell-tag[data-tag="SCR"],
 .cell-tag[data-tag="IMG"],
-.cell-tag[data-tag="CUR"] { background: #dbc1da; border-color: rgba(82, 42, 82, 0.2); color: #4d264d; }
+.cell-tag[data-tag="CUR"] { background: #c2316b; border-color: #c2316b; color: #fffdf6; }
 .cell-tag[data-tag="LDR"],
 .cell-tag[data-tag="SVG"],
 .cell-tag[data-tag="3D"],
-.cell-tag[data-tag="FX"]  { background: #c9b8ff; border-color: rgba(58, 36, 125, 0.2); color: #362078; }
+.cell-tag[data-tag="FX"]  { background: #6d3be8; border-color: #6d3be8; color: #fffdf6; }
 
 .poster-foot {
   padding: 16px clamp(18px, 3vw, 32px);
