@@ -119,7 +119,9 @@ function renderGrid() {
     name.textContent = anim.name;
     const tag = document.createElement('span');
     tag.className = 'cell-tag';
-    tag.textContent = anim.tag || (anim.group === 'transition' ? 'UI' : 'BTN');
+    const tagText = anim.tag || (anim.group === 'transition' ? 'UI' : 'BTN');
+    tag.textContent = tagText;
+    tag.dataset.tag = tagText;
     footRow.append(name, tag);
 
     const desc = document.createElement('p');
