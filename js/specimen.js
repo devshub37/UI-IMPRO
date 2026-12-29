@@ -53,7 +53,9 @@ export function buildSpecimenControl(anim) {
       };
       b.addEventListener('click', (e) => {
         const r = b.getBoundingClientRect();
-        spawn(e.clientX - r.left, e.clientY - r.top);
+        const sx = b.offsetWidth ? r.width / b.offsetWidth : 1;
+        const sy = b.offsetHeight ? r.height / b.offsetHeight : 1;
+        spawn((e.clientX - r.left) / sx, (e.clientY - r.top) / sy);
       });
       wrap.append(b);
       triggerDemo = () => spawn(56, 22);
@@ -675,15 +677,15 @@ export function buildSpecimenControl(anim) {
       const tabs = [...wrap.querySelectorAll('.tg-tab')];
       let curL = 0, idx = 0;
       const move = (target, instant = false) => {
-        const tr = track.getBoundingClientRect(), r = target.getBoundingClientRect();
-        if (!tr.width) return;
-        const left = r.left - tr.left;
+        if (!target.offsetWidth) return;
+        const left = target.offsetLeft;
+        const width = target.offsetWidth;
         const right = left >= curL;
         curL = left;
         pill.style.transition = instant || reduced() ? 'none' : right
           ? 'left 300ms 75ms cubic-bezier(0.22,1,0.36,1), width 240ms cubic-bezier(0.22,1,0.36,1)'
           : 'left 230ms cubic-bezier(0.22,1,0.36,1), width 300ms 75ms cubic-bezier(0.22,1,0.36,1)';
-        pill.style.left = `${left}px`; pill.style.width = `${r.width}px`;
+        pill.style.left = `${left}px`; pill.style.width = `${width}px`;
       };
       requestAnimationFrame(() => move(tabs[0], true));
       tabs.forEach((t, i) => t.addEventListener('click', () => {

@@ -687,7 +687,13 @@ function renderSections() {
       const stage = document.createElement('div');
       stage.className = 'cell-stage';
       const { element, triggerDemo } = buildSpecimenControl(anim);
-      stage.append(element);
+      const slot = document.createElement('div');
+      slot.className = 'cell-stage-slot';
+      const fit = document.createElement('div');
+      fit.className = 'cell-stage-fit';
+      fit.append(element);
+      slot.append(fit);
+      stage.append(slot);
 
       const foot = document.createElement('div');
       foot.className = 'cell-meta';
@@ -745,7 +751,53 @@ function renderSections() {
   });
 
   root.append(frag);
+  fitAllStages();
   observeReveals(revealedNodes);
+}
+
+// Scales oversized specimen demos down to fit inside narrow 3-column mobile/tablet cells
+function fitAllStages() {
+  const slots = document.querySelectorAll('#sections-root .cell-stage-slot');
+  if (!slots.length) return;
+  const vw = window.innerWidth;
+  const maxH = vw <= 380 ? 78 : vw <= 640 ? 90 : Infinity;
+  const padX = vw <= 640 ? 10 : 8;
+
+  // Batch write reset -> read natural sizes -> batch write scaled boxes (no layout thrash)
+  const items = [];
+  for (const slot of slots) {
+    const stage = slot.parentElement;
+    const fit = slot.firstElementChild;
+    if (!stage || !fit) continue;
+    slot.style.width = '';
+    slot.style.height = '';
+    fit.style.width = '';
+    fit.style.height = '';
+    fit.style.transform = '';
+    items.push({ stage, slot, fit });
+  }
+
+  const metrics = items.map(({ stage, slot, fit }) => {
+    const child = fit.firstElementChild;
+    const natW = Math.max(fit.offsetWidth, child ? child.offsetWidth : 0);
+    const natH = Math.max(fit.offsetHeight, child ? child.offsetHeight : 0);
+    const availW = Math.max(0, stage.clientWidth - padX);
+    return { slot, fit, natW, natH, availW };
+  });
+
+  for (const { slot, fit, natW, natH, availW } of metrics) {
+    if (!availW || !natW || !natH) continue;
+    const scaleW = availW / natW;
+    const scaleH = Number.isFinite(maxH) ? maxH / natH : 1;
+    const scale = Math.min(1, scaleW, scaleH);
+    if (scale < 0.995) {
+      slot.style.width = `${Math.ceil(natW * scale)}px`;
+      slot.style.height = `${Math.ceil(natH * scale)}px`;
+      fit.style.width = `${natW}px`;
+      fit.style.height = `${natH}px`;
+      fit.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+  }
 }
 
 // Asynchronous wave playback across visible interactive cells
@@ -883,6 +935,27 @@ function init() {
 
   // Cart drawer (replaces Copy all prompts)
   wireCartDrawer();
+
+  // Keep 3-column mobile/tablet stages fitted cleanly on resize and font load
+  const rootEl = document.getElementById('sections-root');
+  let fitTimer = null;
+  let lastRootW = rootEl ? rootEl.clientWidth : 0;
+  const scheduleFit = (force = false) => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => {
+      const nextW = rootEl ? rootEl.clientWidth : window.innerWidth;
+      if (!force && Math.abs(nextW - lastRootW) < 1) return;
+      lastRootW = nextW;
+      fitAllStages();
+    }, 60);
+  };
+  window.addEventListener('resize', () => scheduleFit(false));
+  if (rootEl && 'ResizeObserver' in window) {
+    new ResizeObserver(() => scheduleFit(false)).observe(rootEl);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => fitAllStages());
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
