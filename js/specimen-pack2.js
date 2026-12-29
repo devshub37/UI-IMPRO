@@ -4,6 +4,8 @@ import { buildPack3BDemo } from './specimen-pack3b.js';
 import { buildPack3CDemo } from './specimen-pack3c.js';
 import { buildPack3DDemo } from './specimen-pack3d.js';
 import { buildPack4Demo } from './specimen-pack4.js';
+import { buildPack5ADemo } from './specimen-pack5a.js';
+import { buildPack5BDemo } from './specimen-pack5b.js';
 
 export function buildPack2SpecimenControl(anim, wrap, helpers) {
   const { uid, reduced, finePtr, pulseClass } = helpers;
@@ -694,6 +696,8 @@ export function buildPack2SpecimenControl(anim, wrap, helpers) {
         buildPack3CDemo(anim, wrap, helpers) ??
         buildPack3DDemo(anim, wrap, helpers) ??
         buildPack4Demo(anim, wrap, helpers) ??
+        buildPack5ADemo(anim, wrap, helpers) ??
+        buildPack5BDemo(anim, wrap, helpers) ??
         (() => {});
       break;
     }

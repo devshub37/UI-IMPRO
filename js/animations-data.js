@@ -2,11 +2,12 @@
 // Core buttons (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH), signature UI transitions
 // (@theecommguy reel Dg_YniKNg2k), landing.love FX, local workspace patterns,
 // superdesign.dev patterns, expanded categories, Pack 2 curated web pack,
-// Pack 3 (animations-pack3.js), and Pack 4 fresh unique demos (animations-pack4.js).
+// Pack 3 (animations-pack3.js), Pack 4 (animations-pack4.js), and Pack 5 (animations-pack5.js).
 // Exported ANIMATIONS are sequentially numbered 01..N after deduplication.
 
 import { PACK3_ANIMATIONS } from './animations-pack3.js';
 import { PACK4_ANIMATIONS } from './animations-pack4.js';
+import { PACK5_ANIMATIONS } from './animations-pack5.js';
 
 export const SECTIONS = [
   {
@@ -1097,6 +1098,7 @@ export const ANIMATIONS = [
   },
   ...PACK3_ANIMATIONS,
   ...PACK4_ANIMATIONS,
+  ...PACK5_ANIMATIONS.map((anim) => ({ ...anim, isNew: true })),
 ].map((anim, i) => ({ ...anim, num: String(i + 1).padStart(2, '0') }));
 
 export function buildSectionPrompt(section, items) {

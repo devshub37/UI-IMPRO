@@ -592,7 +592,7 @@ function renderSections() {
     const allInSec = sectionItems(sec);
     const items = q
       ? allInSec.filter((a) =>
-          `${a.num} ${a.name} ${a.tag} ${sec.title} ${sec.shortTitle} ${a.desc || ''} ${a.spec} ${a.quote || ''}`
+          `${a.num} ${a.name} ${a.tag} ${a.isNew ? 'new' : ''} ${sec.title} ${sec.shortTitle} ${a.desc || ''} ${a.spec} ${a.quote || ''}`
             .toLowerCase()
             .includes(q)
         )
@@ -679,10 +679,20 @@ function renderSections() {
       syncAddButton(addBtn, anim);
       addBtn.addEventListener('click', () => toggleCartItem(anim, addBtn));
 
+      const numWrap = document.createElement('div');
+      numWrap.className = 'cell-num-wrap';
+      numWrap.append(num);
+      if (anim.isNew) {
+        const newTag = document.createElement('span');
+        newTag.className = 'cell-new';
+        newTag.textContent = 'New';
+        numWrap.append(newTag);
+      }
+
       const actionsWrap = document.createElement('div');
       actionsWrap.className = 'cell-actions';
       actionsWrap.append(addBtn, copyBtn);
-      top.append(num, actionsWrap);
+      top.append(numWrap, actionsWrap);
 
       const stage = document.createElement('div');
       stage.className = 'cell-stage';
