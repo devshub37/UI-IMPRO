@@ -117,7 +117,7 @@ The page itself runs on curated effects from its own catalog:
 | Area | Effect |
 | :--- | :--- |
 | **Header** | **Magnetic (`#04`)** brand mark · **Press Down (`#01`) + Shine (`#09`)** on **Your cart** · **Day / Night (`#31`)** sun↔moon morph switch with circular iris reveal · **Scroll Progress Bar (`#52`)** |
-| **Hero & Navigation** | **Split Text Reveal (`#47`)** headline · **Search Expand (`#35`)** pill · **Chip Scroll Snap** gliding coral section rail with **`More`** mega menu (`#86`, `#41`, `#71`, `#14`) |
+| **Hero & Navigation** | **Split Text Reveal (`#47`)** headline · **Search Expand (`#35`)** pill · **Tab Pill Glide (`#38`)** single-row filter bar with **`More`** mega menu (`#86`, `#41`, `#71`, `#14`) |
 | **Floating & Drawers** | Compact bottom-left **`Auto`** pill (**Jelly `#03` + Live Pulse Beacon `#66`**) · **Drawer Slide-Over (`#94`)** cart · **Toast Slide Stack (`#127`)** notifications |
 | **Sheets & Accessibility** | **List Item Slide-In (`#128`)** card sheets · **Text Roll (`#13`)** `↑ Top` links · full `prefers-reduced-motion` guard |
 
