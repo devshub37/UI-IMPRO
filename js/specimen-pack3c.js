@@ -4,19 +4,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
 
   switch (anim.id) {
     // ── 09 SVG (+9 → 18) ───────────────────────────────────────────────────
-    case 'sun-to-moon-morph': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'c3-sm';
-      btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('aria-label', 'Toggle sun to moon');
-      btn.innerHTML = '<svg viewBox="0 0 48 48"><g class="rays"><line x1="24" y1="4" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="44"/><line x1="4" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="34" y1="34" x2="38" y2="38"/><line x1="38" y1="10" x2="34" y2="14"/><line x1="14" y1="34" x2="10" y2="38"/></g><circle class="disk" cx="24" cy="24" r="9"/><circle class="cut" cx="38" cy="14" r="8"/></svg>';
-      const toggle = () => { const on = btn.classList.toggle('is-moon'); btn.setAttribute('aria-pressed', String(on)); };
-      btn.addEventListener('click', toggle);
-      wrap.append(btn);
-      triggerDemo = toggle;
-      break;
-    }
     case 'lock-shackle-snap': {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -161,14 +148,6 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
     }
     case 'scanline-crt-beam': {
       wrap.innerHTML = '<div class="lp-frame c3-crt"><i class="bar"></i><span>READY_</span></div>';
-      break;
-    }
-    case 'geometric-confetti-float': {
-      wrap.innerHTML = '<div class="lp-frame c3-gcf"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><span>Drift</span></div>';
-      break;
-    }
-    case 'soft-breath-blob': {
-      wrap.innerHTML = '<div class="c3-sbb"></div>';
       break;
     }
     case 'starfield-warp-lines': {

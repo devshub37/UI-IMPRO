@@ -824,6 +824,10 @@ const STAGE_RESERVE = {
   'perspective-lean-text': { w: 132, h: 56 },
   'breadcrumb-expand': { w: 162, h: 38 },
   'button-progress': { w: 158, h: 54 },
+  'citation-source-pop': { w: 214, h: 48 },
+  'shredder-action-btn': { w: 120, h: 92 },
+  'pocket-map-unfold': { w: 96, h: 82 },
+  'gyroscope-rings-spin': { w: 88, h: 88 },
 };
 
 // Scales oversized specimen demos down to fit inside narrow mobile/tablet cells

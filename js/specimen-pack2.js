@@ -6,6 +6,8 @@ import { buildPack3DDemo } from './specimen-pack3d.js';
 import { buildPack4Demo } from './specimen-pack4.js';
 import { buildPack5ADemo } from './specimen-pack5a.js';
 import { buildPack5BDemo } from './specimen-pack5b.js';
+import { buildPack6Demo } from './specimen-pack6.js';
+import { buildPack7Demo } from './specimen-pack7.js';
 
 export function buildPack2SpecimenControl(anim, wrap, helpers) {
   const { uid, reduced, finePtr, pulseClass } = helpers;
@@ -554,40 +556,7 @@ export function buildPack2SpecimenControl(anim, wrap, helpers) {
     }
 
     // ── 13 FRM: FORMS & INPUTS (+3 → 9) ────────────────────────────────────
-    case 'copy-command-pill': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p2-cmd';
-      const copySvg = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.6"/><path d="M10.5 5.5V3.9A1.4 1.4 0 0 0 9.1 2.5H3.9A1.4 1.4 0 0 0 2.5 3.9v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/></svg>';
-      const checkSvg = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
-      btn.innerHTML = `<code>npm i motion</code><span class="p2-cmd-ico">${copySvg}</span>`;
-      const ico = btn.querySelector('.p2-cmd-ico');
-      const run = () => {
-        btn.classList.add('is-ok');
-        ico.innerHTML = checkSvg;
-        clearTimeout(Number(btn.dataset.ct || 0));
-        btn.dataset.ct = String(setTimeout(() => { btn.classList.remove('is-ok'); ico.innerHTML = copySvg; }, 1050));
-      };
-      btn.addEventListener('click', run);
-      wrap.append(btn);
-      triggerDemo = run;
-      break;
-    }
 
-    case 'credit-card-flip': {
-      const box = document.createElement('div');
-      box.className = 'p2-cc';
-      box.setAttribute('role', 'button');
-      box.setAttribute('tabindex', '0');
-      box.setAttribute('aria-label', 'Flip payment card to view CVV');
-      box.innerHTML = '<div class="p2-cc-in"><div class="p2-cc-f"><small>UI PAY</small><span>•••• 4242</span></div><div class="p2-cc-b"><i class="p2-cc-mag"></i><span>CVV 814</span></div></div>';
-      const flip = () => box.classList.toggle('is-back');
-      box.addEventListener('click', flip);
-      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-      wrap.append(box);
-      triggerDemo = () => { box.classList.add('is-back'); setTimeout(() => box.classList.remove('is-back'), 980); };
-      break;
-    }
 
     case 'char-limit-ring': {
       const box = document.createElement('div');
@@ -698,6 +667,8 @@ export function buildPack2SpecimenControl(anim, wrap, helpers) {
         buildPack4Demo(anim, wrap, helpers) ??
         buildPack5ADemo(anim, wrap, helpers) ??
         buildPack5BDemo(anim, wrap, helpers) ??
+        buildPack6Demo(anim, wrap, helpers) ??
+        buildPack7Demo(anim, wrap, helpers) ??
         (() => {});
       break;
     }

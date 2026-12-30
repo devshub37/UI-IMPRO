@@ -12,10 +12,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       wrap.innerHTML = '<div class="p5-rdia"><i></i></div>';
       break;
     }
-    case 'equalizer-mirror-bars': {
-      wrap.innerHTML = '<div class="p5-eqm">' + [0, 1, 2, 3, 4].map((i) => `<i style="animation-delay:${i * 120}ms"></i>`).join('') + '</div>';
-      break;
-    }
     case 'jumping-square-shadow': {
       wrap.innerHTML = '<div class="p5-hcr"><i class="bx"></i><b class="sh"></b></div>';
       break;
@@ -30,10 +26,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
     }
     case 'typing-pencil-scribble': {
       wrap.innerHTML = '<div class="p5-pen"><i></i><b></b></div>';
-      break;
-    }
-    case 'dashed-border-march-box': {
-      wrap.innerHTML = '<div class="p5-dbox"><svg viewBox="0 0 112 44"><rect x="2" y="2" width="108" height="40" rx="12"/></svg><span>Syncing</span></div>';
       break;
     }
     case 'indeterminate-rail': {
@@ -141,41 +133,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       btn.addEventListener('click', flip);
       wrap.append(btn);
       triggerDemo = flip;
-      break;
-    }
-    case 'playing-card-deal': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-deal';
-      btn.innerHTML = '<i class="c1">A</i><i class="c2">K</i><i class="c3">Q</i>';
-      const flip = () => btn.classList.toggle('is-fan');
-      btn.addEventListener('click', flip);
-      wrap.append(btn);
-      triggerDemo = flip;
-      break;
-    }
-    case 'isometric-bar-pop': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-iso4';
-      btn.innerHTML = '<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i>';
-      const flip = () => btn.classList.toggle('is-up');
-      btn.addEventListener('click', flip);
-      wrap.append(btn);
-      triggerDemo = () => pulseClass(btn, 'is-up', 950);
-      break;
-    }
-    case 'prism-triangle-spin': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-prism';
-      btn.innerHTML = '<div class="dr"><b class="f1">A</b><b class="f2">B</b><b class="f3">C</b></div>';
-      const dr = btn.querySelector('.dr');
-      let deg = 0;
-      const turn = () => { deg -= 120; dr.style.transform = `rotateY(${deg}deg)`; };
-      btn.addEventListener('click', turn);
-      wrap.append(btn);
-      triggerDemo = turn;
       break;
     }
     case 'pop-up-stage-card': {
@@ -350,27 +307,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = flip;
       break;
     }
-    case 'semi-ring-gauge-fill': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-sarc';
-      btn.innerHTML = '<svg viewBox="0 0 112 64"><path class="bg" pathLength="100" d="M12 54 A44 44 0 0 1 100 54"/><path class="fg" pathLength="100" d="M12 54 A44 44 0 0 1 100 54"/></svg><span>74%</span>';
-      const fg = btn.querySelector('.fg');
-      const lbl = btn.querySelector('span');
-      const vals = [74, 42, 92];
-      let idx = 0;
-      const paint = () => {
-        const v = vals[idx];
-        fg.style.strokeDashoffset = String(100 - v);
-        lbl.textContent = `${v}%`;
-      };
-      paint();
-      const next = () => { idx = (idx + 1) % vals.length; paint(); };
-      btn.addEventListener('click', next);
-      wrap.append(btn);
-      triggerDemo = next;
-      break;
-    }
     case 'histogram-bell-curve': {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -523,31 +459,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = () => pulseClass(btn, 'is-rev', 1100);
       break;
     }
-    case 'rating-half-scale': {
-      const box = document.createElement('div');
-      box.className = 'p5-nps';
-      let score = 3;
-      const btns = [1, 2, 3, 4, 5].map((n) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = String(n);
-        b.style.transitionDelay = `${n * 28}ms`;
-        b.addEventListener('click', () => set(n));
-        box.append(b);
-        return b;
-      });
-      const set = (n) => {
-        score = n;
-        btns.forEach((b, k) => {
-          b.classList.toggle('is-on', k < score);
-          b.setAttribute('aria-pressed', String(k + 1 === score));
-        });
-      };
-      set(3);
-      wrap.append(box);
-      triggerDemo = () => set(score >= 5 ? 2 : score + 1);
-      break;
-    }
 
     // ── 14 LYT (+9 → 30) ───────────────────────────────────────────────────
     case 'view-mode-grid-list': {
@@ -578,17 +489,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = flip;
       break;
     }
-    case 'step-wizard-pane': {
-      const box = document.createElement('button');
-      box.type = 'button';
-      box.className = 'p5-wiz';
-      box.innerHTML = '<i class="pg"></i><div class="trk"><span>Step 1</span><span>Step 2 ✓</span></div>';
-      const flip = () => box.classList.toggle('is-s2');
-      box.addEventListener('click', flip);
-      wrap.append(box);
-      triggerDemo = flip;
-      break;
-    }
     case 'floating-dock-peek': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-dock';
@@ -608,17 +508,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       box.querySelector('.y').addEventListener('click', () => { box.classList.remove('is-ask'); pulseClass(box, 'is-done', 600); });
       wrap.append(box);
       triggerDemo = () => pulseClass(box, 'is-ask', 1050);
-      break;
-    }
-    case 'announcement-bar-dismiss': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-tbar';
-      f.innerHTML = '<div class="bar"><span>v2 Live</span><button type="button" aria-label="Dismiss banner">×</button></div><div class="pg">Content</div>';
-      const flip = () => f.classList.toggle('is-gone');
-      f.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); flip(); });
-      f.addEventListener('click', flip);
-      wrap.append(f);
-      triggerDemo = () => pulseClass(f, 'is-gone', 1050);
       break;
     }
     case 'tab-badge-dismiss-strip': {

@@ -170,20 +170,6 @@ export function buildSpecimenControl(anim) {
       break;
     }
 
-    case 'spotlight': {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sb sb--solid b-spot';
-      b.innerHTML = '<span>Look</span>';
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        b.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
-      wrap.append(b);
-      triggerDemo = () => pulseClass(b, 'is-active', 820);
-      break;
-    }
 
     case 'liquid-fill': {
       const b = document.createElement('button');
@@ -215,17 +201,6 @@ export function buildSpecimenControl(anim) {
       break;
     }
 
-    case 'flip': {
-      wrap.className = 'flip-wrap';
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sb b-flip';
-      b.innerHTML = '<span class="flip-face flip-front">Buy</span><span class="flip-face flip-back">Thanks!</span>';
-      b.addEventListener('click', () => b.classList.toggle('is-flipped'));
-      wrap.append(b);
-      triggerDemo = () => pulseClass(b, 'is-active', 960);
-      break;
-    }
 
     case 'peel': {
       wrap.className = 'peel-wrap';

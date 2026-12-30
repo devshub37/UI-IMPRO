@@ -2,15 +2,20 @@
 // Core buttons (@builtbyzeroth / @AWEG_IO reel Dhe3LcHRSDH), signature UI transitions
 // (@theecommguy reel Dg_YniKNg2k), landing.love FX, local workspace patterns,
 // superdesign.dev patterns, expanded categories, Pack 2 curated web pack,
-// Pack 3 (animations-pack3.js), Pack 4 (animations-pack4.js), and Pack 5 (animations-pack5.js).
+// Pack 3 (animations-pack3.js), Pack 4 (animations-pack4.js), Pack 5 (animations-pack5.js),
+// Pack 6 (animations-pack6.js), and Pack 7 (animations-pack7.js: 33 unique web patterns -> 471 total).
 // Exported ANIMATIONS are sequentially numbered 01..N after deduplication.
 
 import { PACK3_ANIMATIONS } from './animations-pack3.js';
 import { PACK4_ANIMATIONS } from './animations-pack4.js';
 import { PACK5_ANIMATIONS } from './animations-pack5.js';
+import { PACK6_ANIMATIONS } from './animations-pack6.js';
+import { PACK7_ANIMATIONS } from './animations-pack7.js';
 
 export const NEW_BADGE_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const PACK5_ADDED_AT = '2026-12-29T16:16:14Z';
+export const PACK6_ADDED_AT = '2026-12-30T14:10:58Z';
+export const PACK7_ADDED_AT = '2026-12-30T14:28:00Z';
 
 export function isAnimationNew(anim, now = Date.now()) {
   if (!anim?.addedAt) return false;
@@ -259,11 +264,6 @@ export const ANIMATIONS = [
     spec: 'Overlay an 8×2 grid of tiny square cells inside overflow:hidden pill; stagger scale(0→1) opacity(0→1) across cells in coral-orange (#ef4423) to create a playful mosaic fill on click/hover.',
   },
   {
-    num: '11', id: 'spotlight', group: 'button', tag: 'BTN', name: 'Spotlight',
-    desc: 'A warm flashlight glow follows your mouse inside the dark button right behind the text. Subtle enough to feel classy, responsive enough to feel alive.',
-    spec: 'Track cursor inside dark pill via CSS custom properties --mx/--my and render a soft radial-gradient(circle 48px at var(--mx) var(--my), #ef4423, transparent) glow behind the crisp label.',
-  },
-  {
     num: '12', id: 'liquid-fill', group: 'button', tag: 'BTN', name: 'Liquid Fill',
     desc: 'Warm color gently pours up inside the button like filling a cup, turning the text crisp white as it rises. Feels soft, natural, and easy on the eyes.',
     spec: 'Rise a coral-orange (#ef4423) liquid layer with an undulating SVG wave top edge from bottom to top inside the outlined pill on hover/click while text flips to white.',
@@ -277,11 +277,6 @@ export const ANIMATIONS = [
     num: '14', id: 'arrow-slide', group: 'button', tag: 'BTN', name: 'Arrow Slide',
     desc: 'The little arrow leans slightly forward and lights up in accent color when you hover. A tiny nudge that gently invites people to keep going.',
     spec: 'Shift the trailing → arrow +6px rightward and transition its color to coral-orange (#ef4423) on hover with cubic-bezier(0.22,1,0.36,1).',
-  },
-  {
-    num: '15', id: 'flip', group: 'button', tag: 'BTN', name: 'Flip',
-    desc: 'Tap the button and it flips over like a playing card to say “Thanks!” on the back. Turns a routine click into a small, warm surprise.',
-    spec: '3D card-flip button (transform-style: preserve-3d, backface-visibility: hidden) rotating rotateX(180deg) on click to reveal a coral-orange (#ef4423) back face reading “Thanks!”.',
   },
   {
     num: '16', id: 'peel', group: 'button', tag: 'BTN', name: 'Peel',
@@ -1077,16 +1072,6 @@ export const ANIMATIONS = [
 
   // Forms & Inputs (+3 → 9)
   {
-    num: '163', id: 'copy-command-pill', group: 'transition', tag: 'FRM', name: 'Copy Command Pill',
-    desc: 'A crisp terminal command pill flips its tiny copy icon to a reassuring green check and rim on tap so developers feel instant confirmation.',
-    spec: 'Dark monospace pill button swapping copy glyph to ✓, coloring badge + border #1b7847 green with spring scale(1.12), then cleanly resetting after 1s.',
-  },
-  {
-    num: '164', id: 'credit-card-flip', group: 'transition', tag: 'FRM', name: 'Credit Card Flip',
-    desc: 'Flip the compact payment card smoothly in 3D to peek at the magnetic stripe and CVV code on the reverse side.',
-    spec: 'Preserve-3d card container rotating rotateY(180deg) over 520ms cubic-bezier(0.22,1,0.36,1) with backface-visibility:hidden front/back faces.',
-  },
-  {
     num: '165', id: 'char-limit-ring', group: 'transition', tag: 'FRM', name: 'Char Limit Ring',
     desc: 'As you type, the mini circular gauge fills from green to amber to coral and gives a gentle shake the moment zero characters remain.',
     spec: 'Live input length updates SVG circle stroke-dashoffset (pathLength=100) and remaining count; switch color tokens at <=4 left and trigger shake at 0.',
@@ -1111,6 +1096,8 @@ export const ANIMATIONS = [
   ...PACK3_ANIMATIONS,
   ...PACK4_ANIMATIONS,
   ...PACK5_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK5_ADDED_AT })),
+  ...PACK6_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK6_ADDED_AT })),
+  ...PACK7_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK7_ADDED_AT })),
 ].map((anim, i) => ({ ...anim, num: String(i + 1).padStart(2, '0') }));
 
 export function buildSectionPrompt(section, items) {

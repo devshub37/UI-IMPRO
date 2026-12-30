@@ -376,20 +376,6 @@ export function buildPack3ADemo(anim, wrap, { uid, finePtr, pulseClass }) {
     }
 
     // ── 04 SCR ─────────────────────────────────────────────────────────────
-    case 'reading-progress-ring': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame a3-rpr-f';
-      const sid = uid('rpr');
-      f.innerHTML = `<div class="a3-rpr-doc"><i></i><i style="width:72%"></i><i style="width:88%"></i></div><svg class="a3-rpr-svg" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="13"/><circle class="fg" pathLength="100" cx="18" cy="18" r="13"/></svg><label for="${sid}" class="sr-only">Scroll progress</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="40">`;
-      const fg = f.querySelector('.fg');
-      const inp = f.querySelector('input');
-      const setP = (v) => { fg.style.strokeDashoffset = String(100 - v); };
-      setP(40);
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      wrap.append(f);
-      triggerDemo = () => { inp.value = '100'; setP(100); setTimeout(() => { inp.value = '40'; setP(40); }, 950); };
-      break;
-    }
     case 'split-curtain-scroll': {
       const f = document.createElement('div');
       f.className = 'lp-frame a3-scs-f';

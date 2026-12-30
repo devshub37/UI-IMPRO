@@ -15,31 +15,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       triggerDemo = () => pulseClass(box, 'is-open', 980);
       break;
     }
-    case 'pagination-pill-jump': {
-      const box = document.createElement('div');
-      box.className = 'p4-pag';
-      const thumb = document.createElement('i');
-      thumb.className = 'th';
-      box.append(thumb);
-      let idx = 0;
-      const btns = [1, 2, 3, 4].map((n, k) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = String(n);
-        b.addEventListener('click', () => set(k));
-        box.append(b);
-        return b;
-      });
-      const set = (k) => {
-        idx = k % 4;
-        thumb.style.transform = `translateX(${idx * 34}px)`;
-        btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === idx)));
-      };
-      set(0);
-      wrap.append(box);
-      triggerDemo = () => set(idx + 1);
-      break;
-    }
     case 'speed-dial-stack': {
       const box = document.createElement('div');
       box.className = 'p4-sds';
@@ -51,30 +26,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
     }
 
     // ── 03 TXT ─────────────────────────────────────────────────────────────
-    case 'typewriter-backspace-loop': {
-      const el = document.createElement('div');
-      el.className = 'p4-tw';
-      el.innerHTML = '<span>Design</span><i></i>';
-      const txt = el.querySelector('span');
-      const words = ['Design', 'Build', 'Ship'];
-      let wi = 0, ci = 6, del = false, hold = 7;
-      if (!reduced()) {
-        setInterval(() => {
-          if (hold > 0) { hold--; return; }
-          const w = words[wi];
-          if (del) {
-            ci--;
-            if (ci <= 1) { del = false; wi = (wi + 1) % words.length; ci = 1; }
-          } else {
-            ci++;
-            if (ci >= w.length) { del = true; hold = 8; }
-          }
-          txt.textContent = words[wi].slice(0, Math.max(1, ci));
-        }, 160);
-      }
-      wrap.append(el);
-      break;
-    }
     case 'mirror-reflection-text': {
       wrap.innerHTML = '<div class="p4-mir"><strong>ECHO</strong><span aria-hidden="true">ECHO</span></div>';
       break;
@@ -261,46 +212,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       triggerDemo = () => { pull(0.88, 0.25); setTimeout(() => pull(0.5, 0.5), 680); };
       break;
     }
-    case 'card-depth-parallax': {
-      const card = document.createElement('div');
-      card.className = 'p4-cdp';
-      card.innerHTML = '<i class="ring"></i><strong>DEPTH</strong><b class="dot"></b>';
-      const set = (px, py) => {
-        card.style.setProperty('--cx', (px - 0.5).toFixed(2));
-        card.style.setProperty('--cy', (py - 0.5).toFixed(2));
-      };
-      card.addEventListener('pointermove', (e) => { if (!finePtr()) return; const r = card.getBoundingClientRect(); set((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
-      card.addEventListener('pointerleave', () => set(0.5, 0.5));
-      wrap.append(card);
-      triggerDemo = () => { set(0.92, 0.2); setTimeout(() => set(0.5, 0.5), 760); };
-      break;
-    }
-    case 'hover-underline-track': {
-      const nav = document.createElement('div');
-      nav.className = 'p4-hut';
-      const ln = document.createElement('i');
-      nav.append(ln);
-      let idx = 0;
-      const items = ['Work', 'Lab', 'Bio'].map((t, k) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = t;
-        b.addEventListener('pointerenter', () => { if (finePtr()) move(k); });
-        b.addEventListener('click', () => move(k));
-        nav.append(b);
-        return b;
-      });
-      const move = (k) => {
-        idx = k % 3;
-        const b = items[idx];
-        ln.style.left = `${b.offsetLeft}px`;
-        ln.style.width = `${b.offsetWidth}px`;
-      };
-      requestAnimationFrame(() => move(0));
-      wrap.append(nav);
-      triggerDemo = () => move(idx + 1);
-      break;
-    }
 
     // ── 07 IMG ─────────────────────────────────────────────────────────────
     case 'color-channel-split': {
@@ -352,10 +263,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
     }
 
     // ── 08 LDR ─────────────────────────────────────────────────────────────
-    case 'liquid-bottle-fill': {
-      wrap.innerHTML = '<div class="p4-lbf" role="status" aria-label="Filling"><i></i><span>64%</span></div>';
-      break;
-    }
     case 'pendulum-swing-dot': {
       wrap.innerHTML = '<div class="p4-pen" role="status" aria-label="Swinging"><i class="arm"><b></b></i></div>';
       break;
@@ -440,10 +347,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
     }
 
     // ── 11 FX ──────────────────────────────────────────────────────────────
-    case 'vhs-tracking-noise': {
-      wrap.innerHTML = '<div class="lp-frame p4-vhs"><i class="band"></i><span>REC ●</span></div>';
-      break;
-    }
     case 'matrix-rain-dots': {
       wrap.innerHTML = '<div class="lp-frame p4-mtx"><i style="left:16%"></i><i style="left:33%;animation-delay:-0.9s"></i><i style="left:50%;animation-delay:-1.7s"></i><i style="left:67%;animation-delay:-0.4s"></i><i style="left:84%;animation-delay:-1.2s"></i><span>01</span></div>';
       break;
@@ -483,23 +386,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       btn.addEventListener('click', replay);
       wrap.append(btn);
       triggerDemo = replay;
-      break;
-    }
-    case 'speedometer-arc-tick': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p4-spd';
-      btn.innerHTML = '<svg viewBox="0 0 110 66"><path class="g" d="M12 56 A43 43 0 0 1 38 16"/><path class="y" d="M40 15 A43 43 0 0 1 70 15"/><path class="r" d="M72 16 A43 43 0 0 1 98 56"/></svg><i class="ndl"></i><small>Mid</small>';
-      const ndl = btn.querySelector('.ndl');
-      const lbl = btn.querySelector('small');
-      const vals = [[-58, 'Eco'], [0, 'Mid'], [58, 'Peak']];
-      let i = 1;
-      const set = () => { ndl.style.transform = `translateX(-50%) rotate(${vals[i][0]}deg)`; lbl.textContent = vals[i][1]; };
-      set();
-      const next = () => { i = (i + 1) % 3; set(); };
-      btn.addEventListener('click', next);
-      wrap.append(btn);
-      triggerDemo = next;
       break;
     }
 
@@ -544,25 +430,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       nb.addEventListener('click', () => { nb.classList.add('is-on'); yb.classList.remove('is-on'); });
       wrap.append(row);
       triggerDemo = tapY;
-      break;
-    }
-    case 'toggle-switch-lock': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p4-lsw';
-      btn.setAttribute('role', 'switch');
-      btn.setAttribute('aria-checked', 'false');
-      btn.setAttribute('aria-label', 'Toggle lock switch');
-      btn.innerHTML = '<i class="kn">🔒</i>';
-      const kn = btn.querySelector('.kn');
-      const flip = () => {
-        const on = btn.getAttribute('aria-checked') !== 'true';
-        btn.setAttribute('aria-checked', String(on));
-        kn.textContent = on ? '🔓' : '🔒';
-      };
-      btn.addEventListener('click', flip);
-      wrap.append(btn);
-      triggerDemo = flip;
       break;
     }
 

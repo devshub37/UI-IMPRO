@@ -2779,6 +2779,10 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(239, 6
   background: rgba(35, 34, 31, 0.72);
   border-color: rgba(244, 239, 230, 0.26);
 }
+:root[data-theme="dark"] .seg-more-btn[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+}
 :root[data-theme="dark"] .seg-more-menu {
   background: #1a1917;
   border-color: rgba(244, 239, 230, 0.24);

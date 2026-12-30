@@ -15,16 +15,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = () => pulseClass(btn, 'is-stamped', 1050);
       break;
     }
-    case 'keycap-recess-press': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-keycap';
-      btn.textContent = 'ENTER ↵';
-      btn.addEventListener('click', () => pulseClass(btn, 'is-down', 200));
-      wrap.append(btn);
-      triggerDemo = () => pulseClass(btn, 'is-down', 240);
-      break;
-    }
     case 'expand-label-btn': {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -145,32 +135,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = fire;
       break;
     }
-    case 'badge-count-flip': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-bflip';
-      btn.innerHTML = '<span class="lbl">Inbox</span><span class="num"><b>3</b></span>';
-      const num = btn.querySelector('.num');
-      let count = 3;
-      const bump = () => {
-        count = count >= 9 ? 1 : count + 1;
-        const oldB = num.querySelector('b');
-        const nextB = document.createElement('b');
-        nextB.textContent = String(count);
-        nextB.className = 'is-in';
-        num.append(nextB);
-        if (oldB) oldB.classList.add('is-out');
-        pulseClass(btn, 'is-beat', 320);
-        setTimeout(() => {
-          oldB?.remove();
-          nextB.classList.remove('is-in');
-        }, 280);
-      };
-      btn.addEventListener('click', bump);
-      wrap.append(btn);
-      triggerDemo = bump;
-      break;
-    }
     case 'sort-arrow-swap': {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -245,18 +209,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       box.querySelector('.up').addEventListener('click', () => { lv = Math.min(2, lv + 1); paint(); });
       wrap.append(box);
       triggerDemo = () => { lv = (lv + 1) % 3; paint(); };
-      break;
-    }
-    case 'eye-blink-privacy': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-blink';
-      btn.setAttribute('aria-label', 'Blink eye');
-      btn.innerHTML = '<span class="scl"><i class="pup"></i><b class="lid"></b></span>';
-      const fire = () => pulseClass(btn, 'is-blink', 420);
-      btn.addEventListener('click', fire);
-      wrap.append(btn);
-      triggerDemo = fire;
       break;
     }
     case 'drawer-grab-pill': {
@@ -452,28 +404,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = () => setP(Number(inp.value) >= 45 ? 15 : 78);
       break;
     }
-    case 'scroll-step-breadcrumb': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-scrumb';
-      const sid = uid('scr');
-      f.innerHTML = `<div class="tr"><b>Intro</b><i><u></u></i><b>Spec</b><i><u></u></i><b>End</b></div><label for="${sid}" class="sr-only">Scroll breadcrumb progress</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="50">`;
-      const bars = [...f.querySelectorAll('u')];
-      const lbls = [...f.querySelectorAll('b')];
-      const inp = f.querySelector('input');
-      const setP = (v) => {
-        inp.value = String(v);
-        bars[0].style.transform = `scaleX(${Math.max(0, Math.min(1, v / 50))})`;
-        bars[1].style.transform = `scaleX(${Math.max(0, Math.min(1, (v - 50) / 50))})`;
-        lbls[0].classList.toggle('is-on', v >= 0);
-        lbls[1].classList.toggle('is-on', v >= 48);
-        lbls[2].classList.toggle('is-on', v >= 94);
-      };
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      setP(50);
-      wrap.append(f);
-      triggerDemo = () => setP(Number(inp.value) >= 80 ? 10 : Number(inp.value) >= 40 ? 96 : 52);
-      break;
-    }
     case 'scroll-split-counter': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-sdepth';
@@ -493,34 +423,8 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = () => setP(Number(inp.value) > 55 ? 12 : 88);
       break;
     }
-    case 'scroll-corner-fold-peek': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-speel';
-      const sid = uid('spl');
-      f.innerHTML = `<span class="txt">Keep reading…</span><i class="tab"></i><label for="${sid}" class="sr-only">Scroll corner peel</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="20">`;
-      const inp = f.querySelector('input');
-      const setP = (v) => {
-        inp.value = String(v);
-        f.classList.toggle('is-peek', v >= 50);
-      };
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      setP(20);
-      wrap.append(f);
-      triggerDemo = () => setP(Number(inp.value) >= 50 ? 18 : 85);
-      break;
-    }
 
     // ── 05 TRN (+9 → 27) ───────────────────────────────────────────────────
-    case 'venetian-blind-flip': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-vbf';
-      f.innerHTML = [0, 1, 2, 3].map((i) => `<div class="sl" style="--i:${i}"><b class="fa">A</b><b class="fb">B</b></div>`).join('');
-      const flip = () => f.classList.toggle('is-b');
-      f.addEventListener('click', flip);
-      wrap.append(f);
-      triggerDemo = flip;
-      break;
-    }
     case 'peel-stack-toss': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-toss';
@@ -529,16 +433,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.addEventListener('click', flip);
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-b', 1000);
-      break;
-    }
-    case 'corner-circle-bloom': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-cbl';
-      f.innerHTML = '<span class="a">A</span><span class="b">B</span>';
-      const flip = () => f.classList.toggle('is-b');
-      f.addEventListener('click', flip);
-      wrap.append(f);
-      triggerDemo = flip;
       break;
     }
     case 'step-stairs-wipe': {
@@ -564,16 +458,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = flip;
       break;
     }
-    case 'zoom-tunnel-swap': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-ztun';
-      f.innerHTML = '<span class="a">A</span><span class="b">B</span>';
-      const flip = () => f.classList.toggle('is-b');
-      f.addEventListener('click', flip);
-      wrap.append(f);
-      triggerDemo = flip;
-      break;
-    }
     case 'zigzag-tear-curtain': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-wcur';
@@ -594,34 +478,8 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       triggerDemo = flip;
       break;
     }
-    case 'split-quad-converge': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-quad';
-      f.innerHTML = [0, 1, 2, 3].map((i) => `<i style="--i:${i}"><b>${i === 0 ? 'A' : ''}</b><u>${i === 3 ? 'B' : ''}</u></i>`).join('');
-      const flip = () => f.classList.toggle('is-b');
-      f.addEventListener('click', flip);
-      wrap.append(f);
-      triggerDemo = flip;
-      break;
-    }
 
     // ── 06 CUR (+6 → 27) ───────────────────────────────────────────────────
-    case 'compass-arrow-pointer': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-cptr';
-      f.innerHTML = '<span class="arr">➤</span>';
-      const arr = f.querySelector('.arr');
-      f.addEventListener('pointermove', (e) => {
-        if (!finePtr() || reduced()) return;
-        const r = f.getBoundingClientRect();
-        const deg = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
-        arr.style.transform = `rotate(${deg.toFixed(1)}deg)`;
-      });
-      let a = 0;
-      triggerDemo = () => { a = (a + 125) % 360; arr.style.transform = `rotate(${a}deg)`; };
-      wrap.append(f);
-      break;
-    }
     case 'eye-pupil-tracker': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-eyes';
@@ -641,34 +499,6 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.addEventListener('pointerleave', () => pups.forEach((p) => { p.style.transform = ''; }));
       let side = 1;
       triggerDemo = () => { side *= -1; pups.forEach((p) => { p.style.transform = `translate(${side * 5}px, -1px)`; }); };
-      wrap.append(f);
-      break;
-    }
-    case 'hover-ruler-readout': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p5-ruler';
-      f.innerHTML = '<i class="gx"></i><i class="gy"></i><b class="rd">84, 46</b>';
-      const gx = f.querySelector('.gx');
-      const gy = f.querySelector('.gy');
-      const rd = f.querySelector('.rd');
-      const setXY = (x, y) => {
-        const cx = Math.max(4, Math.min(f.clientWidth - 4 || 160, x));
-        const cy = Math.max(4, Math.min(f.clientHeight - 4 || 80, y));
-        gx.style.left = `${cx}px`;
-        gy.style.top = `${cy}px`;
-        rd.textContent = `${Math.round(cx)}, ${Math.round(cy)}`;
-      };
-      f.addEventListener('pointermove', (e) => {
-        if (!finePtr() || reduced()) return;
-        const r = f.getBoundingClientRect();
-        setXY(e.clientX - r.left, e.clientY - r.top);
-      });
-      let step = 0;
-      triggerDemo = () => {
-        step = (step + 1) % 3;
-        const pts = [[46, 28], [122, 54], [84, 42]];
-        setXY(pts[step][0], pts[step][1]);
-      };
       wrap.append(f);
       break;
     }
