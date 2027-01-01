@@ -8,6 +8,7 @@ import { buildPack5ADemo } from './specimen-pack5a.js';
 import { buildPack5BDemo } from './specimen-pack5b.js';
 import { buildPack6Demo } from './specimen-pack6.js';
 import { buildPack7Demo } from './specimen-pack7.js';
+import { buildPack8Demo } from './specimen-pack8.js';
 
 export function buildPack2SpecimenControl(anim, wrap, helpers) {
   const { uid, reduced, finePtr, pulseClass } = helpers;
@@ -298,6 +299,7 @@ export function buildPack2SpecimenControl(anim, wrap, helpers) {
       });
       row.addEventListener('pointerleave', reset);
       row.addEventListener('click', () => { scatter(3); setTimeout(reset, 640); });
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scatter(3); setTimeout(reset, 640); } });
       wrap.append(row);
       triggerDemo = () => { scatter(3); setTimeout(reset, 760); };
       break;
@@ -669,6 +671,7 @@ export function buildPack2SpecimenControl(anim, wrap, helpers) {
         buildPack5BDemo(anim, wrap, helpers) ??
         buildPack6Demo(anim, wrap, helpers) ??
         buildPack7Demo(anim, wrap, helpers) ??
+        buildPack8Demo(anim, wrap, helpers) ??
         (() => {});
       break;
     }

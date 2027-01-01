@@ -16,7 +16,6 @@ export const PACK7_ANIMATIONS = [
 
   // ── 04 SCR (+3 → 30) ─────────────────────────────────────────────────────
   { num: 'p7-07', id: 'scroll-shape-morph', group: 'landing', tag: 'SCR', name: 'Scroll Polygon Morph', desc: 'As you scrub forward, a rounded coral square continuously sharpens and blooms into a crisp 8-point starburst polygon.', spec: 'Interpolate 16 polygon vertex points smoothly from square→octagon→8-point star inside clip-path:polygon() bound to scrub progress.' },
-  { num: 'p7-08', id: 'scroll-exploded-layers', group: 'landing', tag: 'SCR', name: 'Exploded Stack Scroll', desc: 'Scrubbing upward separates three tightly stacked dark and coral UI plates smoothly apart in perspective to inspect each layer.', spec: 'Map scroll progress 0..100 to opposing Y-axis layer offsets (-22px, 0, +22px) inside tilted perspective stage revealing layer tags.' },
   { num: 'p7-09', id: 'scroll-video-scrub', group: 'landing', tag: 'SCR', name: 'Frame-by-Frame Scrub', desc: 'Dragging the scrubber steps a miniature illustrated orb cleanly through six notched keyframes with a live frame counter.', spec: 'Quantize continuous scrub range into 6 discrete keyframes stepping arc coordinates and updating F01–F06 indicator pills.' },
 
   // ── 05 TRN (+3 → 27) ─────────────────────────────────────────────────────

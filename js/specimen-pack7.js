@@ -149,29 +149,6 @@ export function buildPack7Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       triggerDemo = () => { inp.value = '100'; setP(100); setTimeout(() => { inp.value = '0'; setP(0); }, 950); };
       break;
     }
-    case 'scroll-exploded-layers': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p7-exp';
-      const sid = uid('exp');
-      f.innerHTML = `<div class="stk"><i class="l3"><b>3D</b></i><i class="l2"><b>FX</b></i><i class="l1"><b>UI</b></i></div><label for="${sid}" class="sr-only">Separate stacked layers</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="15">`;
-      const l1 = f.querySelector('.l1');
-      const l2 = f.querySelector('.l2');
-      const l3 = f.querySelector('.l3');
-      const inp = f.querySelector('input');
-      const setP = (v) => {
-        const t = v / 100;
-        const d = Math.round(t * 22);
-        l1.style.transform = `translateY(${-d}px) rotateX(48deg) rotateZ(-28deg)`;
-        l2.style.transform = `translateY(0px) rotateX(48deg) rotateZ(-28deg)`;
-        l3.style.transform = `translateY(${d}px) rotateX(48deg) rotateZ(-28deg)`;
-        f.classList.toggle('is-open', t > 0.35);
-      };
-      setP(15);
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      wrap.append(f);
-      triggerDemo = () => { inp.value = '95'; setP(95); setTimeout(() => { inp.value = '15'; setP(15); }, 960); };
-      break;
-    }
     case 'scroll-video-scrub': {
       const f = document.createElement('div');
       f.className = 'lp-frame p7-frms';

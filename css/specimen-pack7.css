@@ -61,15 +61,6 @@
 .p7-shm .poly { width: 52px; height: 52px; background: var(--coral); transition: transform 80ms linear; }
 .p7-shm .lbl { font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: var(--ink-2); }
 
-.p7-exp { background: #141414; padding-bottom: 22px; perspective: 380px; }
-.p7-exp .stk { position: relative; width: 64px; height: 56px; display: grid; place-items: center; transform-style: preserve-3d; }
-.p7-exp .stk i { position: absolute; width: 52px; height: 34px; border-radius: 6px; border: 1.5px solid #fffdf6; transition: transform 90ms linear; display: flex; justify-content: flex-end; align-items: center; padding-right: 5px; }
-.p7-exp .l1 { background: var(--coral); z-index: 3; }
-.p7-exp .l2 { background: #2a67ee; z-index: 2; }
-.p7-exp .l3 { background: #23221f; z-index: 1; }
-.p7-exp .stk b { font-family: var(--font-mono); font-size: 8px; font-style: normal; color: #fff; opacity: 0; transition: opacity 180ms ease; }
-.p7-exp.is-open .stk b { opacity: 1; }
-
 .p7-frms { background: #fffdf6; padding-bottom: 22px; gap: 8px; }
 .p7-frms .track { position: relative; width: 176px; height: 42px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 10px 4px; }
 .p7-frms .track i { width: 7px; height: 7px; border-radius: 50%; background: rgba(20,20,20,0.2); transition: background 140ms ease; }

@@ -12,7 +12,6 @@ export const PACK4_ANIMATIONS = [
   { num: 'p4-07', id: 'kinetic-quote-pull', group: 'landing', tag: 'TXT', name: 'Kinetic Quote Pull', desc: 'A bold coral quotation mark swings gently open beside a short phrase as both lock cleanly into editorial balance.', spec: 'Rotate/scale oversized opening quote mark (-18deg→0deg) alongside subtle horizontal slide-in of quote text.' },
 
   // ── 04 SCR (+5 → 24) ─────────────────────────────────────────────────────
-  { num: 'p4-08', id: 'scroll-timeline-dots', group: 'landing', tag: 'SCR', name: 'Scroll Timeline Dots', desc: 'As you scrub down, the active side indicator smoothly elongates into a coral capsule while neighbors stay tiny dots.', spec: 'Map scrub progress to active dot index; transition height 8px→22px and color ink→coral over 260ms spring easing.' },
   { num: 'p4-09', id: 'sticky-table-header', group: 'landing', tag: 'SCR', name: 'Sticky Table Header', desc: 'Scroll the compact ledger and the dark column header holds firm with a soft shadow as rows glide cleanly underneath.', spec: 'Translate rows inside clipped frame beneath sticky top bar toggling drop-shadow depth once scrolled past 10px.' },
   { num: 'p4-10', id: 'scroll-linked-rotation', group: 'landing', tag: 'SCR', name: 'Scroll-Linked Rotation', desc: 'A crisp coral starburst turns smoothly through a full 360-degree spin driven directly by scroll progress.', spec: 'Bind SVG starburst transform:rotate(v * 3.6deg) continuously to scrub/scroll progress with zero lag.' },
   { num: 'p4-11', id: 'rubber-band-overscroll', group: 'landing', tag: 'SCR', name: 'Rubber-Band Overscroll', desc: 'Pulling past the edge stretches the card strip with rubbery resistance before springing neatly back into bounds.', spec: 'Map overscroll slider delta through dampened non-linear scaleY/translateY offset with elastic spring snap-back.' },
@@ -35,7 +34,6 @@ export const PACK4_ANIMATIONS = [
 
   // ── 08 LDR (+3 → 24) ─────────────────────────────────────────────────────
   { num: 'p4-25', id: 'pendulum-swing-dot', group: 'transition', tag: 'LDR', name: 'Pendulum Swing Dot', desc: 'A single weighted coral bob swings smoothly left and right on a thin dark wire like a calm studio metronome.', spec: 'Top-hinged rod+dot rotating -34deg↔34deg with ease-in-out alternate over 1.1s infinite.' },
-  { num: 'p4-26', id: 'tri-ring-chase', group: 'transition', tag: 'LDR', name: 'Tri-Ring Chase', desc: 'Three nested partial arcs spin around the same center at harmonic speeds in ink, coral, and calm blue.', spec: 'Three concentric SVG/border partial rings rotating continuously at 1.2s, 1.8s (reverse), and 2.4s linearly.' },
 
   // ── 09 SVG (+4 → 21) ─────────────────────────────────────────────────────
   { num: 'p4-27', id: 'paper-plane-loop', group: 'landing', tag: 'SVG', name: 'Paper Plane Loop', desc: 'A crisp tiny coral airplane glides smoothly around a rounded dashed SVG flight loop in perpetual slow motion.', spec: 'Animate arrow polygon along CSS offset-path:path(...) rotating auto from offset-distance 0%→100% over 3.2s linear.' },

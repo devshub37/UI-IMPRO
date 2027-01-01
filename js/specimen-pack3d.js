@@ -298,6 +298,7 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       f.setAttribute('aria-label', 'Move kanban task');
       f.innerHTML = '<div class="col"><small>Todo</small></div><div class="col"><small>Done</small></div><div class="tk"><i></i>Ship</div>';
       f.addEventListener('click', () => f.classList.toggle('is-done'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-done'); } });
       wrap.append(f);
       triggerDemo = () => f.classList.toggle('is-done');
       break;
@@ -360,6 +361,7 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       box.setAttribute('aria-label', 'Fan alert stack');
       box.innerHTML = '<i class="a1">Saved</i><i class="a2">Copied</i><i class="a3">3 notes</i>';
       box.addEventListener('click', () => box.classList.toggle('is-fan'));
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.classList.toggle('is-fan'); } });
       wrap.append(box);
       triggerDemo = () => pulseClass(box, 'is-fan', 960);
       break;
@@ -372,6 +374,7 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       f.setAttribute('aria-label', 'Toggle split pane width');
       f.innerHTML = '<div class="l">Nav</div><i class="dv"></i><div class="r">Doc</div>';
       f.addEventListener('click', () => f.classList.toggle('is-wide'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-wide'); } });
       wrap.append(f);
       triggerDemo = () => f.classList.toggle('is-wide');
       break;
@@ -402,6 +405,7 @@ export function buildPack3DDemo(anim, wrap, { uid, pulseClass }) {
       g.setAttribute('aria-label', 'Shuffle masonry heights');
       g.innerHTML = '<i class="t1"></i><i class="t2"></i>';
       g.addEventListener('click', () => g.classList.toggle('is-alt'));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.classList.toggle('is-alt'); } });
       wrap.append(g);
       triggerDemo = () => g.classList.toggle('is-alt');
       break;

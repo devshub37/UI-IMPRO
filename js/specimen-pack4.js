@@ -60,25 +60,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
     }
 
     // ── 04 SCR ─────────────────────────────────────────────────────────────
-    case 'scroll-timeline-dots': {
-      const f = document.createElement('div');
-      f.className = 'lp-frame p4-std';
-      const sid = uid('std');
-      f.innerHTML = `<div class="dots"><i></i><i></i><i></i><i></i></div><span class="lbl">Sec 02</span><label for="${sid}" class="sr-only">Scroll section</label><input id="${sid}" class="p2-range" type="range" min="0" max="100" value="35">`;
-      const dots = [...f.querySelectorAll('i')];
-      const lbl = f.querySelector('.lbl');
-      const inp = f.querySelector('input');
-      const setP = (v) => {
-        const idx = Math.min(3, Math.floor((v / 100) * 4));
-        dots.forEach((d, k) => d.classList.toggle('is-on', k === idx));
-        lbl.textContent = `Sec 0${idx + 1}`;
-      };
-      setP(35);
-      inp.addEventListener('input', () => setP(Number(inp.value)));
-      wrap.append(f);
-      triggerDemo = () => { inp.value = '88'; setP(88); setTimeout(() => { inp.value = '35'; setP(35); }, 900); };
-      break;
-    }
     case 'sticky-table-header': {
       const f = document.createElement('div');
       f.className = 'lp-frame p4-sth';
@@ -117,6 +98,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.innerHTML = '<div class="cards"><i>01</i><i>02</i></div>';
       const fire = () => pulseClass(f, 'is-pull', 720);
       f.addEventListener('click', fire);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
       wrap.append(f);
       triggerDemo = fire;
       break;
@@ -151,6 +133,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Sweep circular fan wipe');
       f.innerHTML = '<div class="a">A</div><div class="b">B</div>';
       f.addEventListener('click', () => f.classList.toggle('is-b'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-b'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-b', 1000);
       break;
@@ -163,6 +146,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Unfold origami note');
       f.innerHTML = '<div class="ghost"><span>Unfold</span></div><div class="sh">UNFOLDED</div>';
       f.addEventListener('click', () => f.classList.toggle('is-open'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-open'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-open', 1000);
       break;
@@ -175,6 +159,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Push slide carousel');
       f.innerHTML = '<div class="trk"><span class="s1">A</span><span class="s2">B</span></div>';
       f.addEventListener('click', () => f.classList.toggle('is-b'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-b'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-b', 960);
       break;
@@ -233,6 +218,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Unroll ribbon poster');
       f.innerHTML = '<i class="p1"></i><i class="p2"></i><i class="p3"></i>';
       f.addEventListener('click', () => f.classList.toggle('is-roll'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-roll'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-roll', 960);
       break;
@@ -245,6 +231,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Toggle crop frame');
       f.innerHTML = '<div class="box"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>';
       f.addEventListener('click', () => f.classList.toggle('is-crop'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-crop'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-crop', 960);
       break;
@@ -257,6 +244,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Fade halftone dots');
       f.innerHTML = '<span class="art">CLEAR</span><i class="scr"></i>';
       f.addEventListener('click', () => f.classList.toggle('is-clear'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-clear'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-clear', 960);
       break;
@@ -267,11 +255,6 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       wrap.innerHTML = '<div class="p4-pen" role="status" aria-label="Swinging"><i class="arm"><b></b></i></div>';
       break;
     }
-    case 'tri-ring-chase': {
-      wrap.innerHTML = '<div class="p4-trc" role="status" aria-label="Loading"><i class="r1"></i><i class="r2"></i><i class="r3"></i></div>';
-      break;
-    }
-
     // ── 09 SVG ─────────────────────────────────────────────────────────────
     case 'paper-plane-loop': {
       wrap.innerHTML = '<div class="p4-ppl"><svg viewBox="0 0 120 58"><path d="M26 29 C26 8, 56 8, 60 29 C64 50, 94 50, 94 29 C94 8, 64 8, 60 29 C56 50, 26 50, 26 29"/></svg><i>➤</i></div>';
@@ -285,6 +268,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.setAttribute('aria-label', 'Open envelope');
       f.innerHTML = '<i class="card">Hi!</i><i class="bod"></i><i class="flap"></i>';
       f.addEventListener('click', () => f.classList.toggle('is-open'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-open'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-open', 980);
       break;
@@ -309,6 +293,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.innerHTML = '<i class="ln"></i><i class="cv"></i><b>✂</b>';
       const fire = () => pulseClass(f, 'is-cut', 900);
       f.addEventListener('click', fire);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
       wrap.append(f);
       triggerDemo = fire;
       break;
@@ -323,6 +308,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       box.setAttribute('aria-label', 'Tip domino chain');
       box.innerHTML = Array.from({ length: 5 }, (_, k) => `<i style="transition-delay:${k * 70}ms"></i>`).join('');
       box.addEventListener('click', () => box.classList.toggle('is-fall'));
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.classList.toggle('is-fall'); } });
       wrap.append(box);
       triggerDemo = () => pulseClass(box, 'is-fall', 1050);
       break;
@@ -461,6 +447,7 @@ export function buildPack4Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
       f.innerHTML = '<div class="arc">Synced ✓</div><span class="lbl">Tap to pull ↓</span>';
       const fire = () => pulseClass(f, 'is-pull', 1050);
       f.addEventListener('click', fire);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
       wrap.append(f);
       triggerDemo = fire;
       break;

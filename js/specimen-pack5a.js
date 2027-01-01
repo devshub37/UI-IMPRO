@@ -428,9 +428,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'peel-stack-toss': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-toss';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toss front card to reveal Scene B');
       f.innerHTML = '<div class="bk">B</div><div class="fr">A</div>';
       const flip = () => f.classList.toggle('is-b');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-b', 1000);
       break;
@@ -438,9 +442,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'step-stairs-wipe': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-stair';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Trigger staircase step wipe');
       f.innerHTML = '<span class="base">A</span>' + [0, 1, 2, 3].map((i) => `<i style="--i:${i};top:${i * 25}%"></i>`).join('') + '<span class="top">B</span>';
       const flip = () => f.classList.toggle('is-b');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -448,12 +456,16 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'ripple-ring-crossfade': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-rxf';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Trigger wave ripple swap');
       f.innerHTML = '<span class="a">A</span><span class="b">B</span><i class="r1"></i><i class="r2"></i>';
       const flip = () => {
         f.classList.toggle('is-b');
         pulseClass(f, 'is-ring', 620);
       };
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -461,9 +473,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'zigzag-tear-curtain': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-wcur';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Trigger twin wave curtain');
       f.innerHTML = '<span class="a">A</span><div class="wv"><svg viewBox="0 0 24 100" preserveAspectRatio="none"><path d="M24 0 H6 Q18 12 6 25 Q-4 37 6 50 Q18 62 6 75 Q-4 87 6 100 H24 Z"/></svg><b>B</b></div>';
       const flip = () => f.classList.toggle('is-b');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -471,9 +487,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'squeeze-accordion-swap': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-sqz';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Trigger squash fold swap');
       f.innerHTML = '<span class="a">A</span><span class="b">B</span>';
       const flip = () => f.classList.toggle('is-b');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -561,6 +581,9 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'scratch-reveal-dots': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-bfade';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Light brush fade dots');
       const cells = Array.from({ length: 18 }, () => {
         const i = document.createElement('i');
         const light = () => pulseClass(i, 'is-lit', 680);
@@ -569,8 +592,10 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
         f.append(i);
         return i;
       });
+      const wave = () => cells.forEach((c, k) => setTimeout(() => pulseClass(c, 'is-lit', 520), (k % 6) * 65));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wave(); } });
       wrap.append(f);
-      triggerDemo = () => cells.forEach((c, k) => setTimeout(() => pulseClass(c, 'is-lit', 520), (k % 6) * 65));
+      triggerDemo = wave;
       break;
     }
 
@@ -578,9 +603,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'duotone-color-shift': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-duo';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toggle duotone tint wash');
       f.innerHTML = '<svg viewBox="0 0 160 80"><rect width="160" height="80" class="bg"/><circle cx="118" cy="24" r="14" class="sn"/><path d="M0 80 L46 32 L86 64 L118 40 L160 80 Z" class="mt"/></svg>';
       const flip = () => f.classList.toggle('is-color');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -588,9 +617,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'frame-mat-zoom': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-mat';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toggle gallery mat expand');
       f.innerHTML = '<div class="art"><span>ART</span></div>';
       const flip = () => f.classList.toggle('is-mat');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -598,9 +631,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'loupe-magnifier-card': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-loupe';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toggle magnifier loupe');
       f.innerHTML = '<span class="base">UI</span><i class="glass"><span>UI</span></i>';
       const flip = () => f.classList.toggle('is-on');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-on', 1000);
       break;
@@ -619,9 +656,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'panorama-pan-window': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-pano';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Pan panorama skyline');
       f.innerHTML = '<svg viewBox="0 0 280 76"><rect width="280" height="76" fill="#141414"/><circle cx="70" cy="24" r="10" fill="#edde91"/><circle cx="220" cy="22" r="12" fill="#ef4423"/><path d="M0 76 L36 38 L78 62 L120 26 L168 58 L210 34 L250 56 L280 42 V76 Z" fill="#f5f1ea" opacity="0.9"/></svg>';
       const flip = () => f.classList.toggle('is-pan');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;
@@ -641,9 +682,13 @@ export function buildPack5ADemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
     case 'spotlight-band-scan': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-slit';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Run slit scan reveal');
       f.innerHTML = '<span class="dim">SCAN</span><span class="lit" aria-hidden="true">SCAN</span><i class="beam"></i>';
       const fire = () => pulseClass(f, 'is-scan', 900);
       f.addEventListener('click', fire);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
       wrap.append(f);
       triggerDemo = fire;
       break;

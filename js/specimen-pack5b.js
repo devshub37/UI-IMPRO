@@ -426,40 +426,6 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
       triggerDemo = () => pulseClass(box, 'is-foc', 950);
       break;
     }
-    case 'inline-onoff-switch': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'switch';
-      btn.className = 'p5-olsw';
-      btn.setAttribute('aria-checked', 'false');
-      btn.innerHTML = '<b class="on">ON</b><b class="off">OFF</b><i class="kn"></i>';
-      const flip = () => {
-        const on = btn.getAttribute('aria-checked') !== 'true';
-        btn.setAttribute('aria-checked', String(on));
-      };
-      btn.addEventListener('click', flip);
-      wrap.append(btn);
-      triggerDemo = flip;
-      break;
-    }
-    case 'copy-secret-mask': {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p5-sec';
-      btn.innerHTML = '<span class="t">•••• ••••</span><b>Show</b>';
-      const t = btn.querySelector('.t');
-      const b = btn.querySelector('b');
-      const flip = () => {
-        const on = btn.classList.toggle('is-rev');
-        t.textContent = on ? 'sk_live_42x' : '•••• ••••';
-        b.textContent = on ? 'Hide' : 'Show';
-      };
-      btn.addEventListener('click', flip);
-      wrap.append(btn);
-      triggerDemo = () => pulseClass(btn, 'is-rev', 1100);
-      break;
-    }
-
     // ── 14 LYT (+9 → 30) ───────────────────────────────────────────────────
     case 'view-mode-grid-list': {
       const box = document.createElement('button');
@@ -492,9 +458,13 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
     case 'floating-dock-peek': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-dock';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toggle bottom dock');
       f.innerHTML = '<span class="lbl">Tap tray</span><div class="dk"><i></i><i></i><i></i><i></i></div>';
       const flip = () => f.classList.toggle('is-open');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-open', 1000);
       break;
@@ -525,9 +495,13 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
     case 'sticky-chat-bubble-pop': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-chat';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Pop outgoing chat reply');
       f.innerHTML = '<span class="in">Ready?</span><span class="out">Sent!</span>';
       const flip = () => f.classList.toggle('is-sent');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-sent', 1050);
       break;
@@ -535,9 +509,13 @@ export function buildPack5BDemo(anim, wrap, { uid, pulseClass }) {
     case 'corner-beta-sash': {
       const f = document.createElement('div');
       f.className = 'lp-frame p5-rib';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toggle corner beta sash');
       f.innerHTML = '<span class="hd">Feature</span><b>BETA</b>';
       const flip = () => f.classList.toggle('is-on');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-on', 1050);
       break;

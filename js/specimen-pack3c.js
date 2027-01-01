@@ -69,6 +69,7 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       f.setAttribute('aria-label', 'Slide vinyl record out');
       f.innerHTML = '<i class="disc"><b></b></i><div class="slv">LP</div>';
       f.addEventListener('click', () => f.classList.toggle('is-out'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-out'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-out', 1050);
       break;
@@ -97,6 +98,7 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       box.setAttribute('aria-label', 'Tilt filing tabs upright');
       box.innerHTML = '<i>01</i><i>02</i><i>03</i>';
       box.addEventListener('click', () => box.classList.toggle('is-up'));
+      box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.classList.toggle('is-up'); } });
       wrap.append(box);
       triggerDemo = () => pulseClass(box, 'is-up', 960);
       break;
@@ -109,6 +111,7 @@ export function buildPack3CDemo(anim, wrap, { pulseClass }) {
       f.setAttribute('aria-label', 'Flip mailbox flag');
       f.innerHTML = '<div class="box">MAIL</div><i class="flg"></i>';
       f.addEventListener('click', () => f.classList.toggle('is-up'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-up'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-up', 940);
       break;

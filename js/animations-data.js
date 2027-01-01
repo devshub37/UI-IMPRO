@@ -3,7 +3,7 @@
 // (@theecommguy reel Dg_YniKNg2k), landing.love FX, local workspace patterns,
 // superdesign.dev patterns, expanded categories, Pack 2 curated web pack,
 // Pack 3 (animations-pack3.js), Pack 4 (animations-pack4.js), Pack 5 (animations-pack5.js),
-// Pack 6 (animations-pack6.js), and Pack 7 (animations-pack7.js: 33 unique web patterns -> 471 total).
+// Pack 6 (animations-pack6.js), Pack 7 (animations-pack7.js), and Pack 8 (animations-pack8.js: 57 unique web patterns -> 522 total).
 // Exported ANIMATIONS are sequentially numbered 01..N after deduplication.
 
 import { PACK3_ANIMATIONS } from './animations-pack3.js';
@@ -11,11 +11,13 @@ import { PACK4_ANIMATIONS } from './animations-pack4.js';
 import { PACK5_ANIMATIONS } from './animations-pack5.js';
 import { PACK6_ANIMATIONS } from './animations-pack6.js';
 import { PACK7_ANIMATIONS } from './animations-pack7.js';
+import { PACK8_ANIMATIONS } from './animations-pack8.js';
 
 export const NEW_BADGE_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const PACK5_ADDED_AT = '2026-12-29T16:16:14Z';
 export const PACK6_ADDED_AT = '2026-12-30T14:10:58Z';
 export const PACK7_ADDED_AT = '2026-12-30T14:28:00Z';
+export const PACK8_ADDED_AT = '2027-01-01T09:50:00Z';
 
 export function isAnimationNew(anim, now = Date.now()) {
   if (!anim?.addedAt) return false;
@@ -1098,6 +1100,7 @@ export const ANIMATIONS = [
   ...PACK5_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK5_ADDED_AT })),
   ...PACK6_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK6_ADDED_AT })),
   ...PACK7_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK7_ADDED_AT })),
+  ...PACK8_ANIMATIONS.map((anim) => ({ ...anim, addedAt: PACK8_ADDED_AT })),
 ].map((anim, i) => ({ ...anim, num: String(i + 1).padStart(2, '0') }));
 
 export function buildSectionPrompt(section, items) {

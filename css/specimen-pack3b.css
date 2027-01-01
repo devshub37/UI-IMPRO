@@ -2,8 +2,6 @@
 .b3-sa, .b3-sb { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 26px; font-weight: 700; }
 .b3-sa { background: #fffdf6; color: var(--ink); }
 .b3-sb { background: var(--coral); color: #fff; transition: clip-path 420ms var(--ease), transform 420ms var(--ease), opacity 340ms ease; }
-.b3-diag .b3-sb { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
-.b3-diag.is-b .b3-sb { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); }
 .b3-diam .b3-sb { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
 .b3-diam.is-b .b3-sb { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); }
 .b3-hdoor .b3-sa { background: var(--coral); color: #fff; }

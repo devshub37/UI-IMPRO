@@ -220,9 +220,13 @@ export function buildPack6Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
     case 'blend-mode-headline': {
       const f = document.createElement('div');
       f.className = 'lp-frame p6-blnd';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Trigger blend invert sweep');
       f.innerHTML = '<i class="slab"></i><span>CONTRAST</span>';
       const flip = () => f.classList.toggle('is-alt');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-alt', 980);
       break;
@@ -232,9 +236,13 @@ export function buildPack6Demo(anim, wrap, { uid, reduced, finePtr, pulseClass }
     case 'view-transition-card-morph': {
       const f = document.createElement('div');
       f.className = 'lp-frame p6-vtm';
+      f.setAttribute('role', 'button');
+      f.setAttribute('tabindex', '0');
+      f.setAttribute('aria-label', 'Toggle shared element morph');
       f.innerHTML = '<i class="hero"></i><b class="ttl">Case Study</b><span class="sub">Smooth morph</span>';
       const flip = () => f.classList.toggle('is-det');
       f.addEventListener('click', flip);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
       wrap.append(f);
       triggerDemo = flip;
       break;

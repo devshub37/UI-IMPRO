@@ -4,12 +4,10 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
 
   switch (anim.id) {
     // ── 05 TRN (+9 → 18) ───────────────────────────────────────────────────
-    case 'diagonal-slice-wipe':
     case 'diamond-clip-reveal':
     case 'horizontal-split-doors':
     case 'blurred-zoom-swap': {
       const cls = {
-        'diagonal-slice-wipe': 'b3-diag',
         'diamond-clip-reveal': 'b3-diam',
         'horizontal-split-doors': 'b3-hdoor',
         'blurred-zoom-swap': 'b3-bzoom',
@@ -208,6 +206,7 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.setAttribute('aria-label', 'Sharpen pixelated image');
       f.innerHTML = '<div class="b3-pxu-art"></div><div class="b3-pxu-mos"></div>';
       f.addEventListener('click', () => f.classList.toggle('is-sharp'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-sharp'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-sharp', 980);
       break;
@@ -220,6 +219,7 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.setAttribute('aria-label', 'Fold paper corner');
       f.innerHTML = '<span>Page</span><i class="b3-pcf-flap"></i>';
       f.addEventListener('click', () => f.classList.toggle('is-fold'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-fold'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-fold', 940);
       break;
@@ -232,6 +232,7 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.setAttribute('aria-label', 'Toggle focus ring');
       f.innerHTML = '<span class="b3-vfr-dot">●</span><i class="b3-vfr-mask"></i>';
       f.addEventListener('click', () => f.classList.toggle('is-zoom'));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('is-zoom'); } });
       wrap.append(f);
       triggerDemo = () => pulseClass(f, 'is-zoom', 920);
       break;
@@ -256,6 +257,7 @@ export function buildPack3BDemo(anim, wrap, { uid, reduced, finePtr, pulseClass 
       f.innerHTML = '<i class="slot"></i><div class="card"><b></b></div>';
       const fire = () => pulseClass(f, 'is-print', 1200);
       f.addEventListener('click', fire);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); } });
       wrap.append(f);
       triggerDemo = fire;
       break;
